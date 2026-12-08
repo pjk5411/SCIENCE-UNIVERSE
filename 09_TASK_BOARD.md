@@ -4,6 +4,7 @@
 - **버전**: 1.0
 - **상태**: DRAFT / NEEDS_REVIEW
 - **작성일**: 2026-12-08
+- **최종 갱신**: 2026-12-09
 
 ---
 
@@ -48,13 +49,13 @@
 | `01_PROJECT_CHARTER` 작성 및 업로드 | P0 | `REVIEW` |
 | `02_MASTER_DESIGN` 작성 및 업로드 | P0 | `REVIEW` |
 | `03_DECISION_LOG` 작성 및 업로드 | P0 | `REVIEW` |
-| `04_ROADMAP` 작성 및 업로드 | P0 | `BACKLOG` |
-| `05_AI_WORK_RULES` 작성 및 업로드 | P0 | `BACKLOG` |
-| `06_DATA_SCHEMA` 작성 및 업로드 | P0 | `BACKLOG` |
-| `07_CONTENT_STANDARDS` 작성 및 업로드 | P0 | `BACKLOG` |
-| `08_CHANGELOG` 작성 및 업로드 | P0 | `BACKLOG` |
-| `09_TASK_BOARD` 작성 및 업로드 | P0 | `BACKLOG` |
-| 문서 간 일관성 검토 | P0 | `BACKLOG` |
+| `04_ROADMAP` 작성 및 업로드 | P0 | `REVIEW` |
+| `05_AI_WORK_RULES` 작성 및 업로드 | P0 | `REVIEW` |
+| `06_DATA_SCHEMA` 작성 및 업로드 | P0 | `REVIEW` |
+| `07_CONTENT_STANDARDS` 작성 및 업로드 | P0 | `REVIEW` |
+| `08_CHANGELOG` 작성 및 업로드 | P0 | `REVIEW` |
+| `09_TASK_BOARD` 작성 및 업로드 | P0 | `REVIEW` |
+| 문서 간 일관성 검토 | P0 | `REVIEW` |
 | 핵심 기준 최종 승인 | P0 | `BACKLOG` |
 
 ## 6. Phase 1 — 데이터 구조 설계
