@@ -1,9 +1,11 @@
 # SCIENCE UNIVERSE — CONTENT STANDARDS
 
 - **문서명**: `07_CONTENT_STANDARDS.md`
-- **버전**: 1.0
-- **상태**: DRAFT / NEEDS_REVIEW
+- **버전**: 1.1
+- **문서 상태**: `REVIEW_PENDING`
 - **작성일**: 2026-12-08
+- **최종 수정일**: 2026-12-09
+- **프로젝트 소유자**: pjk5411
 
 ---
 
@@ -50,6 +52,8 @@
 - 현재 설명의 한계는 무엇인가?
 
 모든 현상이 동일한 분량과 구조를 가질 필요는 없다.
+
+이 3단계는 `06_DATA_SCHEMA.md` §6 현상 데이터의 `observation` / `core_mechanism` / `deep_dive` 필드에 대응한다. 오개념 4요소와 비유의 범위·한계도 같은 문서 §7의 구조로 기록한다.
 
 ## 4. 수준별 설명 기준
 

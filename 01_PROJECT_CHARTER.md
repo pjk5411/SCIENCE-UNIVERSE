@@ -1,11 +1,11 @@
 # SCIENCE UNIVERSE — PROJECT CHARTER
 
 - **문서명**: `01_PROJECT_CHARTER.md`
-- **버전**: 1.0
-- **상태**: DRAFT / NEEDS_REVIEW
+- **버전**: 1.1
+- **문서 상태**: `REVIEW_PENDING`
 - **작성일**: 2026-12-08
+- **최종 수정일**: 2026-12-09
 - **프로젝트 소유자**: pjk5411
-- **상위 기준 문서**: `00_START_HERE.md`
 
 ---
 
@@ -172,7 +172,7 @@ SCIENCE UNIVERSE는 다음의 서비스 요소를 중심으로 구성한다.
 
 하나의 현상을 시작부터 끝까지 완성하여 SCIENCE UNIVERSE의 핵심 경험이 제대로 작동하는지 검증하는 것이다.
 
-첫 번째 대표 현상은 무지개를 우선 검토한다.
+첫 번째 대표 현상은 무지개다(D-020 `APPROVED`, 2026-12-09).
 
 ### 5-2. 초기 구현 대상
 
@@ -295,18 +295,25 @@ AI가 제안한 아이디어는 승인 전까지 확정된 프로젝트 기준�
 
 ## 11. 현재 프로젝트 상태
 
-- 프로젝트 시작 안내서: `00_START_HERE.md` — 저장소 등록
-- 프로젝트 헌장: `01_PROJECT_CHARTER.md` — 작성 중
-- 마스터 설계: `02_MASTER_DESIGN.md` — 기존 설계안 기반 검토 필요
-- 의사결정 기록: `03_DECISION_LOG.md` — 작성 예정
-- 로드맵: `04_ROADMAP.md` — 작성 예정
-- AI 작업 규칙: `05_AI_WORK_RULES.md` — 작성 예정
-- 데이터 규격: `06_DATA_SCHEMA.md` — 작성 예정
-- 콘텐츠 기준: `07_CONTENT_STANDARDS.md` — 작성 예정
-- 변경 이력: `08_CHANGELOG.md` — 작성 예정
-- 작업 보드: `09_TASK_BOARD.md` — 작성 예정
+2026-12-09 기준, 기준 문서 10종이 모두 저장소에 반영되어 있고 문서 간 교차 검토와 1차 정비를 마쳤다. 문서 내용의 최종 승인은 소유자 확인을 기다린다. 작업 상태의 정본은 `09_TASK_BOARD.md` §5다.
 
-현재 문서의 상태는 DRAFT / NEEDS_REVIEW이며, 소유자의 검토와 승인을 거쳐 확정한다.
+| 문서 | 저장소 반영 | 문서 상태 |
+| --- | --- | --- |
+| `00_START_HERE.md` | 반영 완료 | `REVIEW_PENDING` |
+| `01_PROJECT_CHARTER.md` | 반영 완료 | `REVIEW_PENDING` |
+| `02_MASTER_DESIGN.md` | 반영 완료 | `REVIEW_PENDING` |
+| `03_DECISION_LOG.md` | 반영 완료 | `REVIEW_PENDING` |
+| `04_ROADMAP.md` | 반영 완료 | `REVIEW_PENDING` |
+| `05_AI_WORK_RULES.md` | 반영 완료 | `REVIEW_PENDING` |
+| `06_DATA_SCHEMA.md` | 반영 완료 | `REVIEW_PENDING` |
+| `07_CONTENT_STANDARDS.md` | 반영 완료 | `REVIEW_PENDING` |
+| `08_CHANGELOG.md` | 반영 완료 | `REVIEW_PENDING` |
+| `09_TASK_BOARD.md` | 반영 완료 | `REVIEW_PENDING` |
+
+- 문서 간 교차 검토와 ① 충돌 15건 1차 정비: 완료(`08_CHANGELOG.md` `LOG-002`)
+- 핵심 기준 최종 승인: 소유자(`pjk5411`) 확인 대기
+
+문서 상태는 검수 상태 어휘(`DRAFT` / `REVIEW_PENDING` / `REVIEWED`)만 쓴다. 결정 항목의 상태(`APPROVED` 등)는 `03_DECISION_LOG.md`에 기록한다.
 
 ---
 
