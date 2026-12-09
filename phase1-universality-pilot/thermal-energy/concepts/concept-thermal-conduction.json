@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "열전도",
   "definition": "물질을 이루는 입자가 이웃 입자와 충돌하며 에너지를 전달해 열이 이동하는 과정. 물질 자체가 이동하지 않고 에너지만 옮겨 간다.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "energy-thermal",
   "secondary_domains": [
     "matter-microscopic"

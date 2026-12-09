@@ -6,7 +6,8 @@
   "primary_domain": "life-complex-system",
   "secondary_domains": [
     "energy-thermal",
-    "matter-microscopic"
+    "matter-microscopic",
+    "earth-space"
   ],
   "cross_principles": [
     "crosspr-conservation-symmetry",

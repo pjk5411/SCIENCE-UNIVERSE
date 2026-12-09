@@ -2,8 +2,8 @@
   "id": "concept-diffusion",
   "type": "concept",
   "title": "확산",
-  "definition": "입자가 무작위 운동으로 농도가 높은 곳에서 낮은 곳으로 퍼져 나가는 현상. 온도가 높을수록 빠르며, 생명체에서는 기체 교환과 물질 이동의 기본 과정이다.",
-  "category": "PRINCIPLE",
+  "definition": "입자가 무작위 운동으로 농도가 높은 곳에서 낮은 곳으로 퍼져 나가는 과정. 온도가 높을수록 빠르며, 생명체에서는 기체 교환과 물질 이동의 기본 과정이다.",
+  "category": "PROCESS",
   "primary_domain": "matter-microscopic",
   "secondary_domains": [
     "life-complex-system"

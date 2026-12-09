@@ -3,12 +3,13 @@
 
 표준 라이브러리만 사용한다(외부 의존성 없음). 검사 5종:
 
-  ① 6대 영역 enum 유효성, secondary_domains 최대 2개·primary 중복 금지,
+  ① 6대 영역 enum 유효성, secondary_domains 최대 3개·primary 중복 금지,
      cross_principles 독립 필드·레지스트리(id·name·definition·status) 검사
   ② Edge direction 자동 규칙 일치, EXPLAINS concept→phenomenon 전용, undirected 역방향 중복,
+     PRECEDES 양 끝점 PROCESS·순환 금지, Edge conditions 문자열 배열,
      존재하지 않는 참조 ID, observation_conditions·safety_notes 형식,
      modules의 start_module_id·next_ids·next_options 일치, 도달 불가능한 모듈·고아 노드 검사
-  ③ concept category 6종이 실제 데이터에서 모두 사용되고 정의와 부합하는지 검사
+  ③ concept category 7종이 실제 데이터에서 모두 사용되고 정의와 부합하는지 검사
   ④ modules 배열만 수정했을 때 탐험 순서·분기 경로가 코드 수정 없이 바뀌는지 시뮬레이션
   ⑤ 타 현상 재사용성 스모크 테스트(번개·오로라·일식·소리·자석)
 
@@ -39,12 +40,16 @@ DOMAINS = (
     "life-complex-system",
     "earth-space",
 )
-CATEGORIES = ("OBJECT", "CONCEPT", "PRINCIPLE", "LAW", "THEORY", "MODEL")
+CATEGORIES = ("OBJECT", "CONCEPT", "PROCESS", "PRINCIPLE", "LAW", "THEORY", "MODEL")
+# PROCESS는 범용성 파일럿(life-science·thermal-energy)에서 도입된 분류라 무지개 파일럿에는 예시가 없다.
+# 무지개에서는 기존 6종의 예시가 그대로 남아 있는지만 확인한다(D-032).
+LEGACY_CATEGORIES = ("OBJECT", "CONCEPT", "PRINCIPLE", "LAW", "THEORY", "MODEL")
 CATEGORY_KO = {
     "OBJECT": "관찰·측정·이론적으로 특정할 수 있는 물리적 실체 또는 대상",
     "CONCEPT": "물리량·성질·상태 등 과학적 사고의 대상이 되는 개념",
-    "PRINCIPLE": "자연현상의 작동 메커니즘이나 설명 원리",
-    "LAW": "실험적으로 검증된 규칙적 관계",
+    "PROCESS": "시간에 따라 물질·에너지·상태·정보가 이동·변환·조절되는 동적 과정",
+    "PRINCIPLE": "여러 현상과 과정에 공통으로 적용되는 일반적인 작동 원리",
+    "LAW": "경험적·실험적으로 반복 검증되어 보편적으로 성립하는 자연의 규칙적 관계, 보존 조건, 또는 방향성 제약",
     "THEORY": "여러 현상·원리·법칙을 통합적으로 설명하는 이론 체계",
     "MODEL": "실제 대상을 특정 목적에 맞게 단순화하거나 이상화한 표현",
 }
@@ -53,9 +58,13 @@ REL_TYPES = {
     "COMPOSED_OF": "directed",
     "EXPLAINS": "directed",
     "PREREQUISITE": "directed",
+    "PRECEDES": "directed",
+    "REGULATES": "directed",
     "SHARES_MATH": "undirected",
     "ANALOGY": "undirected",
 }
+# LAW는 식(equation)으로 제시할 수 없는 보존·방향성 법칙도 포함한다(D-032).
+LAW_DIRECTION_HINTS = ("보존", "방향", "제약", "감소하지 않")
 MODULE_TYPES = ("observe", "question", "mechanism", "experiment", "deep_dive", "extension")
 PRINCIPLE_TAGS = ("from-phenomenon", "understand-investigate", "connect-extend")
 LEVELS = ("preschool", "elementary", "middle", "high", "university", "advanced")
@@ -360,7 +369,7 @@ def check_text_list(obj: dict, key: str, label: str, check: Check) -> None:
 
 # ------------------------------------------------------------------ ① 영역
 def check_domains(data: Data) -> Check:
-    check = Check(1, "6대 영역 분류 · secondary 최대 2개 · cross_principles 독립 필드")
+    check = Check(1, "6대 영역 분류 · secondary 최대 3개 · cross_principles 독립 필드")
     cross_ids = {c.get("id") for c in data.cross_principles}
 
     for path, obj in data.phenomena + data.concepts:
@@ -372,8 +381,8 @@ def check_domains(data: Data) -> Check:
         if not isinstance(secondary, list):
             check.fail(f"{label}: secondary_domains가 배열이 아니다")
             secondary = []
-        if len(secondary) > 2:
-            check.fail(f"{label}: secondary_domains가 {len(secondary)}개 (최대 2개)")
+        if len(secondary) > 3:
+            check.fail(f"{label}: secondary_domains가 {len(secondary)}개 (최대 3개)")
         if len(set(secondary)) != len(secondary):
             check.fail(f"{label}: secondary_domains에 중복 값 {secondary}")
         for sec in secondary:
@@ -557,6 +566,34 @@ def check_modules(phenomenon: dict, label: str, data: Data, check: Check) -> Non
         check.fail(f"{label}: 종료 모듈(next_ids가 빈 모듈)이 없어 탐험이 끝나지 않는다")
 
 
+def check_precedes_cycles(edges: list[dict], check: Check) -> None:
+    """PRECEDES 관계의 순환 사이클(A → B → A)을 찾는다(D-032)."""
+    graph: dict[str, list[str]] = {}
+    for edge in edges:
+        if edge.get("relation_type") != "PRECEDES":
+            continue
+        src, tgt = edge.get("source_id"), edge.get("target_id")
+        if isinstance(src, str) and isinstance(tgt, str):
+            graph.setdefault(src, []).append(tgt)
+
+    state: dict[str, int] = {}  # 1 = 방문 중, 2 = 완료
+
+    def visit(node: str, path: list[str]) -> None:
+        state[node] = 1
+        for nxt in graph.get(node, []):
+            if state.get(nxt) == 1:
+                start = path.index(nxt) if nxt in path else 0
+                cycle = path[start:] + [nxt]
+                check.fail(f"PRECEDES에 순환 사이클이 생겼다: {' → '.join(cycle)}")
+            elif state.get(nxt) is None:
+                visit(nxt, path + [nxt])
+        state[node] = 2
+
+    for node in list(graph):
+        if state.get(node) is None:
+            visit(node, [node])
+
+
 def check_edges_and_refs(data: Data) -> Check:
     check = Check(2, "Edge 규칙 · 참조 ID · modules 그래프(도달 불가·고립)")
     for message in data.load_errors:
@@ -604,10 +641,20 @@ def check_edges_and_refs(data: Data) -> Check:
                 )
             else:
                 undirected_pairs[key] = eid
-        check_ref_list(edge.get("conditions", []), f"{label}.conditions", ("source",), data, check)
+        check_text_list(edge, "conditions", label, check)
         check_ref_list(edge.get("source_ids", []), f"{label}.source_ids", ("source",), data, check)
+        if relation == "PRECEDES":
+            for role, node_id, node_kind in (("source_id", src, src_kind), ("target_id", tgt, tgt_kind)):
+                category = data.index.get(node_id, {}).get("obj", {}).get("category") if node_kind == "concept" else None
+                if node_kind != "concept" or category != "PROCESS":
+                    check.fail(
+                        f"{label}: PRECEDES는 양 끝점이 모두 PROCESS여야 한다 — "
+                        f"{role} '{node_id}'의 유형이 {node_kind}, category가 {category}"
+                    )
         if edge.get("review_status") not in REVIEW_STATES:
             check.fail(f"{label}: review_status 허용값 아님 {edge.get('review_status')!r}")
+
+    check_precedes_cycles(data.edges, check)
 
     # 노드별 참조
     for path, obj in data.phenomena:
@@ -723,7 +770,7 @@ def edge_type_counts(edges: list[dict]) -> str:
 
 # ------------------------------------------------------------------ ③ category
 def check_categories(data: Data) -> Check:
-    check = Check(3, "concept category 6종 사용·정의 부합")
+    check = Check(3, "concept category 7종 사용·정의 부합")
     used: dict[str, list[str]] = {c: [] for c in CATEGORIES}
     rainbow_used: set[str] = set()
 
@@ -745,8 +792,9 @@ def check_categories(data: Data) -> Check:
         if category == "LAW":
             equations = [v.get("equation") for v in obj.get("level_content", {}).values()
                          if isinstance(v, dict) and v.get("equation")]
-            if not equations:
-                check.fail(f"{label}: LAW인데 어떤 수준에도 equation이 없다(규칙적 관계를 식으로 제시해야 한다)")
+            directional = any(hint in definition for hint in LAW_DIRECTION_HINTS)
+            if not equations and not directional:
+                check.fail(f"{label}: LAW인데 equation이 없다 — 어떤 수준에도 식이 없고 정의에도 보존 조건·방향성 제약 서술이 없다")
             if status != "ESTABLISHED":
                 check.fail(f"{label}: LAW의 scientific_status가 ESTABLISHED가 아니다 ({status})")
         if category == "MODEL":
@@ -779,9 +827,13 @@ def check_categories(data: Data) -> Check:
     missing_all = [c for c, items in used.items() if not items]
     if missing_all:
         check.fail(f"파일럿 전체에서 사용되지 않은 category: {missing_all}")
-    missing_rainbow = [c for c in CATEGORIES if c not in rainbow_used]
+    missing_rainbow = [c for c in LEGACY_CATEGORIES if c not in rainbow_used]
     if missing_rainbow:
         check.fail(f"무지개 파일럿 개념에서 사용되지 않은 category: {missing_rainbow}")
+    if "PROCESS" not in rainbow_used:
+        check.note("무지개 파일럿에는 PROCESS 예시가 없다 — PROCESS는 범용성 파일럿에서 도입된 분류라 무지개에서는 기존 6종만 확인한다(D-032)")
+    else:
+        check.note("무지개 파일럿 PROCESS 예시: " + ", ".join(used["PROCESS"][:3]))
 
     check.note("category 사용: " + ", ".join(f"{c}={len(used[c])}" for c in CATEGORIES))
     for category in CATEGORIES:

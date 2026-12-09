@@ -2,8 +2,8 @@
   "id": "concept-boiling",
   "type": "concept",
   "title": "끓음",
-  "definition": "액체의 증기압이 외부 압력과 같아져 액체 표면뿐 아니라 내부에서도 기포가 생기며 기화가 일어나는 상태 변화. 끓는 동안 온도는 일정하다.",
-  "category": "PRINCIPLE",
+  "definition": "액체의 증기압이 외부 압력과 같아져 액체 표면뿐 아니라 내부에서도 기포가 생기며 기화가 일어나는 과정. 끓는 동안 온도는 일정하다.",
+  "category": "PROCESS",
   "primary_domain": "energy-thermal",
   "secondary_domains": [
     "matter-microscopic"

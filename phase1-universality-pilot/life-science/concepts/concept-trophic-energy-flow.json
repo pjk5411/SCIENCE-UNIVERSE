@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "생태계의 에너지 흐름",
   "definition": "빛에너지가 광합성으로 화학 에너지가 되고, 먹이 연쇄를 따라 이동하며 각 단계에서 호흡으로 일부가 열로 방출되어 다시 빛으로 되돌아가지 않는 한 방향 흐름.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [
     "energy-thermal",

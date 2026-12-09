@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "전자전달계와 산화적 인산화",
   "definition": "미토콘드리아 내막(원핵생물은 세포막)에서 전자가 여러 단백질 복합체를 거치며 양성자 기울기를 만들고, ATP 합성효소가 그 기울기를 이용해 ATP를 만드는 과정.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [
     "energy-thermal"

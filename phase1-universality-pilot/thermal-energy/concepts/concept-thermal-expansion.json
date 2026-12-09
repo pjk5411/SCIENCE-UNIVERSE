@@ -2,8 +2,8 @@
   "id": "concept-thermal-expansion",
   "type": "concept",
   "title": "열팽창",
-  "definition": "물체의 온도가 높아질 때 입자의 평균 운동이 활발해져 입자 사이 평균 거리가 늘어나고, 그 결과 길이나 부피가 커지는 현상.",
-  "category": "PRINCIPLE",
+  "definition": "물체의 온도가 높아질 때 입자의 평균 운동이 활발해져 입자 사이 평균 거리가 늘어나고, 그 결과 길이나 부피가 커지는 과정.",
+  "category": "PROCESS",
   "primary_domain": "energy-thermal",
   "secondary_domains": [
     "matter-microscopic"

@@ -30,10 +30,69 @@ def m_domain_enum(data):
     node(data.concepts, "concept-refraction")["primary_domain"] = "optics"
 
 
-def m_secondary_three(data):
+def m_secondary_four(data):
     node(data.phenomena, "phen-rainbow")["secondary_domains"] = [
-        "earth-space", "energy-thermal", "matter-microscopic",
+        "earth-space", "energy-thermal", "matter-microscopic", "force-motion",
     ]
+
+
+def m_edge_conditions_not_list(data):
+    next(e for e in data.edges if e["id"] == "edge-refraction-rainbow")["conditions"] = "빛이 공기 중 물방울을 지날 때"
+
+
+def m_edge_conditions_empty_item(data):
+    next(e for e in data.edges if e["id"] == "edge-refraction-rainbow")["conditions"].append("   ")
+
+
+def m_precedes_not_process(data):
+    data.edges.append({
+        "id": "edge-snell-law-dispersion",
+        "type": "edge",
+        "source_id": "concept-snell-law",
+        "target_id": "concept-dispersion",
+        "relation_type": "PRECEDES",
+        "description": "LAW·PRINCIPLE는 PROCESS가 아니므로 PRECEDES 끝점이 될 수 없다.",
+        "conditions": [],
+        "source_ids": [],
+        "review_status": "DRAFT",
+    })
+
+
+def m_precedes_cycle(data):
+    for edge_id, src, tgt in (
+        ("edge-charge-separation-dielectric-breakdown", "concept-charge-separation", "concept-dielectric-breakdown"),
+        ("edge-dielectric-breakdown-charge-separation", "concept-dielectric-breakdown", "concept-charge-separation"),
+    ):
+        data.edges.append({
+            "id": edge_id,
+            "type": "edge",
+            "source_id": src,
+            "target_id": tgt,
+            "relation_type": "PRECEDES",
+            "description": "서로 반대 방향 PRECEDES로 순환 사이클을 만든다.",
+            "conditions": [],
+            "source_ids": [],
+            "review_status": "DRAFT",
+        })
+
+
+def m_regulates_undirected(data):
+    data.edges.append({
+        "id": "edge-refraction-dispersion",
+        "type": "edge",
+        "source_id": "concept-refraction",
+        "target_id": "concept-dispersion",
+        "relation_type": "REGULATES",
+        "direction": "undirected",
+        "description": "REGULATES는 directed인데 undirected로 저장했다.",
+        "conditions": [],
+        "source_ids": [],
+        "review_status": "DRAFT",
+    })
+
+
+def m_process_not_in_enum(data):
+    node(data.concepts, "concept-dispersion")["category"] = "PROCEDURE"
 
 
 def m_undirected_duplicate(data):
@@ -126,7 +185,14 @@ def m_level_content_missing_key(data):
 # ---------------------------------------------------------------- 사례 목록
 CASES = [
     ("영역 enum 위반", "primary_domain 허용값 아님", vp.check_domains, m_domain_enum),
-    ("secondary_domains 3개", "최대 2개", vp.check_domains, m_secondary_three),
+    ("secondary_domains 4개", "최대 3개", vp.check_domains, m_secondary_four),
+    ("Edge conditions 배열 아님", "conditions가 배열이 아니다", vp.check_edges_and_refs, m_edge_conditions_not_list),
+    ("Edge conditions 빈 항목", "conditions에 빈 항목", vp.check_edges_and_refs, m_edge_conditions_empty_item),
+    ("PRECEDES 끝점 PROCESS 아님", "PRECEDES는 양 끝점이 모두 PROCESS여야 한다",
+     vp.check_edges_and_refs, m_precedes_not_process),
+    ("PRECEDES 순환 사이클", "순환 사이클", vp.check_edges_and_refs, m_precedes_cycle),
+    ("REGULATES undirected 저장", "direction 'undirected'가 자동 규칙", vp.check_edges_and_refs, m_regulates_undirected),
+    ("허용값 아닌 category", "category 허용값 아님", vp.check_categories, m_process_not_in_enum),
     ("undirected 역방향 중복", "undirected 역방향 중복", vp.check_edges_and_refs, m_undirected_duplicate),
     ("분기 대상이 next_ids 밖", "next_ids에 없다", vp.check_edges_and_refs, m_branch_target_missing),
     ("도달 불가능한 모듈", "도달할 수 없는 모듈", vp.check_edges_and_refs, m_unreachable_module),
@@ -144,6 +210,33 @@ CASES = [
     ("레지스트리 status 오류", "레지스트리 status 허용값 아님", vp.check_domains, m_cross_registry_status),
     ("고아 개념 노드", "고아 노드", vp.check_edges_and_refs, m_orphan_concept),
     ("level_content 키 누락", "level_content 키 집합 불일치", vp.check_edges_and_refs, m_level_content_missing_key),
+]
+
+
+def p_law_direction_without_equation(data):
+    concept = node(data.concepts, "concept-snell-law")
+    for level in concept["level_content"].values():
+        level["equation"] = None
+    concept["definition"] = "빛이 두 매질의 경계를 지날 때 굴절되는 방향을 정하는, 실험적으로 반복 검증된 규칙적 제약."
+
+
+def p_precedes_process_to_process(data):
+    data.edges.append({
+        "id": "edge-charge-separation-dielectric-breakdown",
+        "type": "edge",
+        "source_id": "concept-charge-separation",
+        "target_id": "concept-dielectric-breakdown",
+        "relation_type": "PRECEDES",
+        "description": "구름 안 전하 분리가 먼저 쌓인 뒤 절연 파괴로 방전 통로가 열리는 순서 관계다.",
+        "conditions": ["전하가 만든 전기장이 공기의 절연 파괴값을 넘을 때 성립한다."],
+        "source_ids": [],
+        "review_status": "DRAFT",
+    })
+
+
+POSITIVE_CASES = [
+    ("방향성 LAW는 equation 없이 통과", vp.check_categories, p_law_direction_without_equation),
+    ("정상 PRECEDES(PROCESS → PROCESS) 통과", vp.check_edges_and_refs, p_precedes_process_to_process),
 ]
 
 
@@ -174,10 +267,25 @@ def main() -> int:
                 print(f"      (검출된 다른 오류) {error}")
 
     print("=" * 78)
+    positive_failures = 0
+    for index, (name, check_fn, mutate) in enumerate(POSITIVE_CASES, start=1):
+        data = copy.deepcopy(base)
+        mutate(data)
+        check = check_fn(data)
+        if check.errors:
+            positive_failures += 1
+            print(f"  P{index:02d}. FAIL  {name} — 통과해야 하는 데이터에서 오류가 났다")
+            for error in check.errors[:3]:
+                print(f"      (검출된 오류) {error}")
+        else:
+            print(f"  P{index:02d}. PASS  {name}")
+
+    print("=" * 78)
     print(f"음성 테스트 {len(CASES)}건 중 검출 {len(CASES) - failures}건, 미검출 {failures}건")
-    if failures:
+    print(f"양성 테스트 {len(POSITIVE_CASES)}건 중 통과 {len(POSITIVE_CASES) - positive_failures}건, 실패 {positive_failures}건")
+    if failures or positive_failures:
         return 1
-    print("판정: PASS — 모든 규칙 위반이 검출되었다.")
+    print("판정: PASS — 모든 규칙 위반이 검출되었고, 허용된 데이터가 통과했다.")
     return 0
 
 

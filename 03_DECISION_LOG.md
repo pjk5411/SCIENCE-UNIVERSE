@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — DECISION LOG
 
 - **문서명**: `03_DECISION_LOG.md`
-- **버전**: 1.2
+- **버전**: 1.3
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -52,16 +52,17 @@ AI의 제안은 프로젝트 소유자의 승인을 받기 전까지 `APPROVED`�
 - 승인되지 않은 항목은 `NEEDS_REVIEW` 또는 `PROPOSED`로 두고 `**검토 요청**: pjk5411 (결정 대기)`처럼 대기 상태를 남긴다.
 - 기존 항목의 상태나 승인 기록을 바꾸면 `08_CHANGELOG.md`에 함께 기록한다.
 
-2026-12-09 기준으로, 프로젝트 소유자 `pjk5411`이 승인한 항목은 **29건**이다(승인일 모두 2026-12-09).
+2026-12-09 기준으로, 프로젝트 소유자 `pjk5411`이 승인한 항목은 **30건**이다(승인일 모두 2026-12-09).
 
 - 기존 승인 6건: D-001, D-002, D-003, D-023, D-024, D-025
 - 1라운드 승인 7건: D-004, D-005, D-006, D-014, D-015, D-022, D-026
 - 2라운드 승인 6건: D-007, D-010, D-016, D-017, D-018, D-019
 - 수정안·보강안 확정 2건: D-011(수정안), D-012(보강안)
 - Phase 1 최종 확정 5건: D-027, D-028, D-029, D-030, D-031
+- Phase 1 후속 확정 1건: D-032
 - 4라운드 승인 3건: D-008(6대 과학 영역, 지구와 우주 포함), D-009(4대 교차 원리), D-020(첫 MVP 현상 무지개)
 
-나머지는 **`NEEDS_REVIEW` 1건**(D-013, ③ 단순 기본 화면+확장이 유력 후보, 프로토타입 검증 시까지 보류)과 **`DEFERRED` 1건**(D-021, 무지개 MVP 제작·검증 완료 시점에 재검토)이다. 총 31건이며 `PROPOSED`는 0건이다.
+나머지는 **`NEEDS_REVIEW` 1건**(D-013, ③ 단순 기본 화면+확장이 유력 후보, 프로토타입 검증 시까지 보류)과 **`DEFERRED` 1건**(D-021, 무지개 MVP 제작·검증 완료 시점에 재검토)이다. 총 32건이며 `PROPOSED`는 0건이다.
 
 이력: 같은 날 오전 `LOG-003`에서 승인 범위를 기존 6건으로 좁히고 D-004·D-005·D-006·D-007·D-010·D-014·D-015·D-016·D-017·D-018·D-019·D-020·D-022·D-026의 14건을 `NEEDS_REVIEW`로 되돌렸다. 이후 소유자가 1·2라운드 13건, D-011 수정안·D-012 보강안, 4라운드 3건(D-008·D-009·D-020)을 직접 승인하고 D-021을 보류로 정했다(`LOG-004`·`LOG-005`). 상태를 되돌리거나 올릴 때도 각 항목의 결정 내용·제안 내용·검토 사항은 삭제하지 않고 보존한다. 승인이 확인된 항목만 `**승인**: pjk5411, YYYY-MM-DD`를 남기고 `APPROVED`로 올린다.
 
@@ -100,8 +101,9 @@ AI의 제안은 프로젝트 소유자의 승인을 받기 전까지 `APPROVED`�
 | D-029 | `06` 스키마 정본 · `10` 설계 기록 | `APPROVED` | pjk5411, 2026-12-09 |
 | D-030 | 교차 원리 레지스트리 구조(목록 미확정) | `APPROVED` | pjk5411, 2026-12-09 |
 | D-031 | 무지개 파일럿 과학적·구조적 수정 | `APPROVED` | pjk5411, 2026-12-09 |
+| D-032 | Phase 1 후속 설계 확정(PROCESS·PRECEDES·REGULATES·보조 영역 3개·conditions) | `APPROVED` | pjk5411, 2026-12-09 |
 
-- `APPROVED` 29건, `NEEDS_REVIEW` 1건(D-013), `DEFERRED` 1건(D-021), `PROPOSED` 0건이다. 31건 전체가 위 표에 있다.
+- `APPROVED` 30건, `NEEDS_REVIEW` 1건(D-013), `DEFERRED` 1건(D-021), `PROPOSED` 0건이다. 32건 전체가 위 표에 있다.
 - `02_MASTER_DESIGN.md` §16은 이 표의 결정 상태를 인용하고, 그 결정을 전제로 남은 세부 설계 항목을 따로 적는다. 두 표가 어긋나면 이 표가 정본이다.
 
 ## 4. 프로젝트 정체성과 방향
@@ -495,6 +497,45 @@ AI별 역할은 작업 효율에 따라 조정할 수 있지만 프로젝트 소
   7. `concept-wave-theory`는 주무지개·쌍무지개의 기본 설명과 구분하고, 과잉무지개를 **간섭** 중심으로 설명한다. 띠 폭을 단순 회절로 설명하지 않으며, 회절의 역할은 별도 근거 확인 과제로 남긴다.
 - **근거**: 소유자 최종 결정(2026-12-09), 과학 검토 리포트 02. 노드 삭제 전 모든 Edge·모듈·활동·경로 참조를 확인하고 설명을 먼저 이관했다.
 - **관련 문서**: `pilot/rainbow/`, `pilot/rainbow/archive/ARCHIVE.md`, `pilot/reports/02`, `pilot/reports/04`.
+
+### D-032. Phase 1 후속 설계 확정 — `PROCESS`·`PRECEDES`·`REGULATES`·보조 영역 3개·`conditions`
+
+- **상태**: `APPROVED`
+- **승인**: pjk5411, 2026-12-09
+- **결정 내용**: 범용성 파일럿(`phase1-universality-pilot/`)이 제기한 Q-A~Q-E를 다음과 같이 확정한다.
+
+**Q-A. `PROCESS` category 신설 (7종 체계)**
+
+1. `category` 허용값을 `OBJECT`, `CONCEPT`, `PROCESS`, `PRINCIPLE`, `LAW`, `THEORY`, `MODEL` **7종**으로 한다.
+2. `PROCESS` 정의: **시간에 따라 물질·에너지·상태·정보가 이동·변환·조절되는 동적 과정**. 판정은 3대 필수 조건(시간성·변환/이동 실체·과정 서술 가능성)으로 하며, **최소 2단계 강제 조건은 폐기**한다(입력/출력·다단계·순환은 보조 조건).
+3. `PRINCIPLE` 정의 보완: **여러 현상과 과정에 공통으로 적용되는 일반적인 작동 원리**.
+4. `LAW` 정의 보완: **경험적·실험적으로 반복 검증되어 보편적으로 성립하는 자연의 규칙적 관계, 보존 조건, 또는 방향성 제약**. 검증기의 `LAW` 식 필수 규칙은 "식이 있거나 정의에 보존·방향 제약 서술이 있을 것"으로 완화한다.
+5. 기존 파일럿 개념 재분류: `concept-diffusion`·`concept-homeostasis`·`concept-evaporation`·`concept-boiling`·`concept-thermal-conduction`과 생명과학 5종(`concept-light-reaction`·`concept-calvin-cycle`·`concept-glycolysis`·`concept-citric-acid-cycle`·`concept-electron-transport-chain`)을 `PROCESS`로, `concept-thermal-equilibrium`을 `CONCEPT`(열적 상태)로 바꿈. `concept-free-fall-model`은 `MODEL` 유지.
+6. 정의가 명백히 동적 과정인 그 밖의 개념도 `PROCESS`로 재분류한다(같은 회차: `concept-thermal-expansion`·`concept-anaerobic-respiration`·`concept-carbon-cycle`·`concept-trophic-energy-flow`·`concept-light-absorption`·`concept-charge-separation`·`concept-dielectric-breakdown`·`concept-atomic-excitation`). 판정 근거와 전체 목록은 `08_CHANGELOG.md` `LOG-008`에 있다.
+
+**Q-B. `PRECEDES` Edge 신설 (`directed`, `PROCESS → PROCESS`)**
+
+7. 정의: 특정 자연적 작동 경로에서 상류 `PROCESS`가 하류 `PROCESS`보다 앞선 단계로 작동해, 상태 전환이나 산출물이 후속 `PROCESS`로 이어지는 순서 관계다. 양 끝점이 모두 `PROCESS`여야 한다.
+8. `PREREQUISITE`·`CAUSES`와 혼용하지 않는다. 동시 진행·조건부 분기는 `conditions`와 `description`에 명시하고, 순환 사이클(A → B → A)을 만들지 않는다.
+9. 대표 Edge 3건을 `phase1-universality-pilot/life-science/edges/life-science-edges.json`에 반영한다: `edge-light-reaction-calvin-cycle`(동시 진행 조건), `edge-glycolysis-citric-acid-cycle`, `edge-citric-acid-cycle-electron-transport-chain`(유산소 조건).
+
+**Q-C. `REGULATES` Edge 신설 (`directed`)**
+
+10. 정의: 발생(`CAUSES`)이 아니라 속도·방향·범위를 조절·촉매·억제·되먹임하는 관계다.
+11. 작동 장소(`OCCURS_IN`)는 Edge로 만들지 않고 노드 설명·`conditions`에 유지한다. `EXPLAINS` 세분화(`PARTICIPATES_IN` 등)는 현행 유지한다.
+12. Edge 유형은 총 8종(`CAUSES`, `COMPOSED_OF`, `EXPLAINS`, `PREREQUISITE`, `SHARES_MATH`, `ANALOGY`, `PRECEDES`, `REGULATES`)이다. 예시 2건(`edge-enzyme-glycolysis`, `edge-temperature-evaporation`)을 반영했다.
+
+**Q-D. `secondary_domains` 상한 3개**
+
+13. 상한을 2개에서 **3개**로 완화한다(`06` §5, 스키마, 검증기, `check_domains.py` 동시 반영). 모듈이 실제로 다루는 영역이라는 근거 규칙은 유지한다.
+14. `phen-photosynthesis`에 `matter-microscopic`, `phen-cellular-respiration`에 `earth-space`를 세 번째 보조 영역으로 보강한다.
+
+**Q-E. Edge `conditions` 타입 정정**
+
+15. `conditions`는 `source-` ID 배열이 아니라 **비어 있지 않은 문자열 배열**(`list[str]`)이다. `06`·`phase1.schema.json`과 검증기를 일치시킨다.
+
+- **근거**: 소유자 최종 승인(2026-12-09). 범용성 파일럿 `REPORT.md`의 제안 Q-A~Q-E와 지적 G-01·G-02·G-07·G-08.
+- **관련 문서**: `06` §5·§7·§10·§17·§18, `pilot/schema/phase1.schema.json`(v0.3), `pilot/validate_pilot.py`, `pilot/negative_tests.py`, `phase1-universality-pilot/check_domains.py`, `phase1-universality-pilot/life-science/edges/life-science-edges.json`, `phase1-universality-pilot/thermal-energy/edges/thermal-energy-edges.json`, `08` `LOG-008`.
 
 ## 12. 보류 및 후속 검토 항목
 

@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "전하 분리",
   "definition": "구름 안에서 얼음 알갱이와 물방울이 부딪히며 전하가 서로 다른 위치에 쌓이는 과정. 구름 위쪽은 양전하, 아래쪽은 음전하가 모이는 경우가 많다.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "earth-space",
   "secondary_domains": [
     "field-wave-em"

@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "명반응(빛 반응)",
   "definition": "엽록체의 틸라코이드 막에서 빛에너지로 물을 분해하고 전자를 전달해 ATP와 NADPH를 만들며 산소를 발생시키는 과정.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [
     "field-wave-em",

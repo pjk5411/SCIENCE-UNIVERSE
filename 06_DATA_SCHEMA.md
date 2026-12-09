@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — DATA SCHEMA
 
 - **문서명**: `06_DATA_SCHEMA.md`
-- **버전**: 1.2
+- **버전**: 1.3
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -103,7 +103,7 @@
 
 - 이 여섯 값은 D-008(`APPROVED`, 2026-12-09)로 확정한 분류다. 영역 명칭은 `지구와 우주`로 쓴다('지구·우주와 계'가 아니다).
 - `secondary_domains`에도 같은 값을 쓴다. `primary_domain`과 같은 값을 중복해 넣지 않는다.
-- `secondary_domains`는 **실제 탐험 모듈에서 다루는 영역에 한해 최대 2개** 지정한다(D-027, 2026-12-09 확정). 필수 입력이 아니며, 모듈이 다루지 않는 영역은 넣지 않는다. 자동 검증(§17)은 현상의 보조 영역마다 그 영역을 `primary_domain`으로 하는 개념을 모듈이 최소 1개 참조하는지 확인한다.
+- `secondary_domains`는 **실제 탐험 모듈에서 다루는 영역에 한해 최대 3개** 지정한다(D-027, 2026-12-09 확정. 상한은 D-032로 2개에서 3개로 완화). 필수 입력이 아니며, 모듈이 다루지 않는 영역은 넣지 않는다. 자동 검증(§17)은 현상의 보조 영역마다 그 영역을 `primary_domain`으로 하는 개념을 모듈이 최소 1개 참조하는지 확인한다.
 - 물리적 대상(OBJECT) 노드의 대표 영역 판정 기준(예: 대기 중 물방울을 `earth-space`로 두는 근거)은 아직 확정되지 않았다(§18).
 - 지구과학(대기·해양·지권·천체)은 `earth-space`로 둔다. 다만 무지개(대기광학)처럼 `field-wave-em`·`energy-thermal`에 걸치는 현상은 주·보조 영역으로 연결한다.
 - 영역은 지식을 가두는 분류가 아니라 탐색 출발점이다. 영역 간 중복·경계 규칙은 계속 검토해 본 문서에 반영한다(`02` §16).
@@ -233,7 +233,7 @@
 | `title` | ✔ | 문자열 | 이름 |
 | `summary` | ✔ | 문자열 | 한 문장 요약 |
 | `primary_domain` | ✔ | 영역 enum | 대표 영역 하나(§5) |
-| `secondary_domains` | ✔ | 영역 enum 배열, 최대 2개 | 실제 탐험 모듈이 다루는 보조 영역 |
+| `secondary_domains` | ✔ | 영역 enum 배열, 최대 3개 | 실제 탐험 모듈이 다루는 보조 영역 |
 | `cross_principles` | ✔ | `crosspr-` 배열 | 교차 원리 참조(§5-1). 영역 필드와 분리한다 |
 | `observation_conditions` | | 문자열 배열 | 관측이 가능한 조건(시간·위치·날씨·계절 등). **선택** |
 | `safety_notes` | | 문자열 배열 | 탐험 시작 전에 보여줄 안전 안내. **선택** |
@@ -380,32 +380,47 @@
 }
 ```
 
-### 개념 분류 (`category`) — 6종 확정
+### 개념 분류 (`category`) — 7종 확정
 
-`OBJECT`, `CONCEPT`, `PRINCIPLE`, `LAW`, `THEORY`, `MODEL` **6종을 확정한다**(D-028, 2026-12-09).
+`OBJECT`, `CONCEPT`, `PROCESS`, `PRINCIPLE`, `LAW`, `THEORY`, `MODEL` **7종을 확정한다**(D-028 6종 확정, 2026-12-09 → D-032로 `PROCESS` 추가·`PRINCIPLE`·`LAW` 정의 보완, 2026-12-09).
 
 | `category` | 정의 |
 | --- | --- |
 | `OBJECT` | 관찰·측정·이론적으로 특정할 수 있는 **물리적 실체 또는 대상** |
 | `CONCEPT` | **물리량, 성질, 상태** 등 과학적 사고의 대상이 되는 개념 |
-| `PRINCIPLE` | 자연현상의 **작동 메커니즘이나 설명 원리** |
-| `LAW` | **실험적으로 검증된 규칙적 관계** |
+| `PROCESS` | 시간에 따라 **물질·에너지·상태·정보가 이동·변환·조절되는 동적 과정**(반응 경로·순환·전달·상태 변화 등) |
+| `PRINCIPLE` | **여러 현상과 과정에 공통으로 적용되는 일반적인 작동 원리** |
+| `LAW` | 경험적·실험적으로 반복 검증되어 보편적으로 성립하는 **자연의 규칙적 관계, 보존 조건, 또는 방향성 제약** |
 | `THEORY` | 여러 현상·원리·법칙을 **통합적으로 설명하는 이론 체계** |
 | `MODEL` | 실제 대상을 특정 목적에 맞게 **단순화하거나 이상화한 표현** |
+
+**`PROCESS` 판정 — 3대 필수 조건**
+
+다음 세 조건을 모두 만족하면 `PROCESS`다(D-032).
+
+1. **시간성**: 일어나는 일을 시간의 흐름에 따라 서술할 수 있다.
+2. **변환·이동의 실체**: 이동·변환·조절되는 대상(물질·에너지·상태·정보)을 지목할 수 있다.
+3. **과정 서술 가능성**: "무엇이 → 어떻게 → 무엇으로" 바뀌는지 문장으로 설명할 수 있다.
+
+- **최소 2단계(입력→출력) 강제 조건은 폐기했다.** 열전도·증발처럼 단일 단계가 연속해 일어나는 이동도 `PROCESS`다. 입력/출력 구분·다단계·순환 구조는 **보조 조건**으로만 쓴다(단계가 여럿이면 `PRECEDES` Edge로 순서를 드러낸다).
+- 하나의 단계만 지목한 개념(예: `concept-activation-energy`의 에너지 장벽 높이)은 과정이 아니라 `CONCEPT`다.
+- 여러 현상에 공통으로 쓰는 작동 원리인지, 특정 경로의 단계인지가 `PROCESS`와 `PRINCIPLE`을 가르는 실질 기준이다. 경계 사례의 판정은 사람이 검토한다(§18).
 
 **판정 기준**
 
 | 헷갈리는 쌍 | 구별 질문 | 예 |
 | --- | --- | --- |
 | `OBJECT` vs `CONCEPT` | "특정할 수 있는 실체인가" vs "측정하는 양·성질인가" | 물방울 vs 파장 |
+| `CONCEPT` vs `PROCESS` | "값을 가진 양·상태인가" vs "일어나는 일인가" | 열평형 vs 열전도 |
+| `PROCESS` vs `PRINCIPLE` | "시간에 따라 무엇이 바뀌는가" vs "여러 현상에 공통으로 작용하는 원리인가" | 명반응 vs 굴절 |
 | `CONCEPT` vs `PRINCIPLE` | "값을 가진 양인가" vs "왜 그렇게 되는가" | 굴절률 vs 굴절 |
-| `PRINCIPLE` vs `LAW` | "메커니즘 설명인가" vs "검증된 규칙적 관계(식)인가" | 굴절 vs 스넬 법칙 |
+| `PRINCIPLE` vs `LAW` | "메커니즘 설명인가" vs "검증된 규칙적 관계·보존·방향 제약인가" | 굴절 vs 스넬 법칙 |
 | `THEORY` vs `MODEL` | "여러 현상을 통합 설명하는가" vs "목적에 맞게 단순화한 표현인가" | 전자기파 이론 vs 광선 모델 |
 | `LAW` vs `MODEL` | "실험적으로 검증된 관계인가" vs "근사적 표현인가" | 스넬 법칙 vs 광선 모델 |
 
 - 현상은 별도 데이터 유형이므로 `category` 값이 아니다. 현상 데이터에 `category`가 있으면 검증 오류다.
 - **학문 분야와 `category`를 혼동하지 않는다.** "물리학", "광학", "화학"은 `category`가 아니다.
-- 검증기가 확인하는 구조 규칙: `LAW`는 어떤 수준에든 식(`equation`)이 있어야 하고 `ESTABLISHED`다. `MODEL`은 `STANDARD_MODEL`/`APPROXIMATION`이고 정의에 단순화·이상화 표현이 있다. `THEORY`는 통합 설명 문구와 `ESTABLISHED`/`FRONTIER`다. `PRINCIPLE`·`OBJECT`는 `ESTABLISHED`다. 의미 판정(예: 굴절률은 `CONCEPT`인가 `PRINCIPLE`인가)은 사람이 검토한다.
+- 검증기가 확인하는 구조 규칙: `LAW`는 어떤 수준에든 식(`equation`)이 있거나, 정의에 보존 조건·방향성 제약(보존·방향·제약 서술)이 있어야 하고 `ESTABLISHED`다(D-032 완화: 방향성·규칙 법칙은 식 없이도 된다). `MODEL`은 `STANDARD_MODEL`/`APPROXIMATION`이고 정의에 단순화·이상화 표현이 있다. `THEORY`는 통합 설명 문구와 `ESTABLISHED`/`FRONTIER`다. `PRINCIPLE`·`OBJECT`는 `ESTABLISHED`다. `PROCESS`는 구조 규칙을 두지 않고 3대 필수 조건으로 사람이 판정한다. 의미 판정(예: 굴절률은 `CONCEPT`인가 `PRINCIPLE`인가)은 사람이 검토한다.
 
 ### 오개념·비유 필드 규칙
 
@@ -503,26 +518,45 @@
 - Edge ID는 `edge-` + 출발 ID의 접두어를 뗀 이름 + `-` + 도착 ID의 접두어를 뗀 이름이다. 위 예시는 `edge-refraction-rainbow`이며, 과거 §10 예시의 `edge-rainbow-refraction`(현상 → 개념)은 방향 규칙에 어긋나므로 고쳤다(C-01).
 - `EXPLAINS` Edge에는 그 개념이 현상의 어느 부분을 설명하는지 **담당 역할**을 `description`에 적는다. 여러 개념이 함께 설명하는 현상에서는 역할이 겹치지 않게 나눈다.
 
-### 10-1. 관계 유형 6종
+### 10-1. 관계 유형 8종
 
 | `relation_type` | 읽는 법 | `direction` | 쓰는 경우 | 쓰지 않는 경우 |
 | --- | --- | --- | --- | --- |
-| `CAUSES` | source가 target을 일으킨다 | `directed` | 실제 인과관계 | 단순 설명(→ `EXPLAINS`), 교육적 비유(→ `ANALOGY`) |
+| `CAUSES` | source가 target을 일으킨다 | `directed` | 실제 인과관계 | 단순 설명(→ `EXPLAINS`), 교육적 비유(→ `ANALOGY`), 속도·범위 조절(→ `REGULATES`) |
 | `COMPOSED_OF` | source가 target으로 구성된다 | `directed` | 전체 → 구성 요소 | 부분 → 전체(방향을 뒤집어 쓰지 않는다) |
 | `EXPLAINS` | source가 target을 설명한다 | `directed` | **개념·법칙·이론 → 현상** | 현상 → 개념, **개념 → 개념** |
 | `PREREQUISITE` | source가 target의 선수 지식이다 | `directed` | 학습 순서의 실질적 의존 | 단순 연관, 같은 단원이라는 이유 |
+| `PRECEDES` | source가 target보다 앞선 단계로 작동한다 | `directed` | **`PROCESS` → `PROCESS`** 자연적 작동 경로의 순서 | 학습 순서(→ `PREREQUISITE`), 인과(→ `CAUSES`), 순환(A→B→A) |
+| `REGULATES` | source가 target의 속도·방향·범위를 조절한다 | `directed` | 촉매·억제·되먹임 등 조절 관계 | 일어남 자체를 뜻할 때(→ `CAUSES`) |
 | `SHARES_MATH` | 두 항목이 수학적 구조를 공유한다 | `undirected` | 같은 변분·미분 구조 | 인과관계(→ `CAUSES`) |
 | `ANALOGY` | 두 항목이 교육적으로 유사하다 | `undirected` | 비유·대조 | 실제 물리적 인과로 오해될 관계 |
+
+**`PRECEDES`의 정의**(D-032)
+
+특정 자연적 작동 경로에서 상류 `PROCESS`가 하류 `PROCESS`보다 앞선 단계로 작동해, 상태 전환이나 산출물이 후속 `PROCESS`로 이어지는 순서 관계다.
+
+- **양 끝점(`source_id`·`target_id`)의 `category`가 모두 `PROCESS`여야 한다.** 하나라도 아니면 검증 오류다.
+- `PREREQUISITE`(학습 순서)·`CAUSES`(인과)와 혼용하지 않는다. 자연적 순서인지 학습 순서인지 먼저 구분한다.
+- 빛 반응과 캘빈 회로처럼 **동시에 진행**되는 경우, 또는 조건에 따라 갈리는 경우는 `conditions`와 `description`에 명시한다.
+- **순환 사이클(A → B → A)을 만들지 않는다.** 순환 경로 자체는 `PROCESS` 노드의 정의(예: 시트르산 회로)에서 설명하고, `PRECEDES`는 그 안의 한 방향 단계만 잇는다.
+
+**`REGULATES`의 정의**(D-032)
+
+발생(`CAUSES`)이 아니라 **속도·방향·범위를 조절·촉매·억제·되먹임**하는 관계다.
+
+- 온도가 증발의 속도를 정하는 경우, 효소가 반응 속도를 높이거나 억제되는 경우처럼 "일어남"과 "빠르기"가 다른 관계에 쓴다.
+- **작동 장소는 `OCCURS_IN` Edge를 만들지 않고** 노드 정의·`conditions`·모듈 설명에 유지한다(D-032: 장소 관계는 Edge 유형으로 세우지 않는다).
+- **`EXPLAINS`의 세분화(`PARTICIPATES_IN` 등)는 현행 유지**다. 새 관계 유형은 기존 8종으로 표현할 수 없는 사례를 근거와 함께 제안하고 승인을 받은 뒤 추가한다.
 
 ### 10-2. 방향·중복 규칙
 
 - `EXPLAINS`는 **`concept → phenomenon` 전용**이다(D-027, 2026-12-09 확정). `concept → concept`(예: 이론 → 원리) 설명 관계는 허용하지 않는다. 필요해지면 새 관계 유형을 제안하고 소유자 승인을 받은 뒤 이 절을 고친다. 검증기는 방향 위반을 오류로 보고한다.
 - `SHARES_MATH`·`ANALOGY`는 `undirected`로 저장하고 **역방향 중복을 만들지 않는다.** 같은 두 항목 사이에 같은 유형의 Edge는 하나만 둔다.
-- 나머지 네 유형은 `directed`다.
+- 나머지 여섯 유형(`CAUSES`·`COMPOSED_OF`·`EXPLAINS`·`PREREQUISITE`·`PRECEDES`·`REGULATES`)은 `directed`다.
 - `direction` 값은 `relation_type`에서 **시스템이 자동으로 정한다.** 파일에 적어 두었다면 자동 규칙과 같아야 하며, 다르면 검증 오류다. `direction`을 저장하지 않아도 된다.
 - **`activity`와 `curriculum_path`는 Edge의 끝점이 될 수 없다.** 이들은 `activity_ids`·`node_ids` 같은 자체 참조 필드를 쓴다.
 - 과학적 인과관계가 성립하지 않는다면 `CAUSES`를 만들지 않는다. 설명상 필요하다는 이유만으로 억지 Edge를 만들지 않는다. 예: 광선 모델은 실제로 인과 작용을 하는 대상이 아니므로 다른 개념을 `CAUSES`하는 출발점으로 쓰지 않는다.
-- 관계 유형을 새로 추가하려면 기존 6종으로 표현할 수 없는 사례를 근거와 함께 `03_DECISION_LOG.md`에 제안한다(D-027).
+- 관계 유형을 새로 추가하려면 기존 8종으로 표현할 수 없는 사례를 근거와 함께 `03_DECISION_LOG.md`에 제안한다(D-027, D-032).
 
 ## 11. Source 구조
 
@@ -705,7 +739,7 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 
 ## 17. 자동 검증 규칙
 
-자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`, D-027~D-030 반영).
+자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`, D-027~D-032 반영).
 
 - JSON 문법 오류
 - 필수 필드 누락
@@ -717,14 +751,16 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 - `direction`과 `relation_type`의 자동 규칙 불일치
 - `SHARES_MATH`·`ANALOGY`의 역방향 중복
 - **`EXPLAINS`가 `concept → phenomenon`이 아닌 경우(특히 `concept → concept`)**
-- 허용되지 않은 `primary_domain`·`secondary_domains` 값, 보조 영역 3개 이상, `primary_domain` 중복
+- 허용되지 않은 `primary_domain`·`secondary_domains` 값, 보조 영역 4개 이상, `primary_domain` 중복
 - 현상의 `secondary_domains`가 어떤 탐험 모듈에서도 다뤄지지 않는 경우
 - **교차 원리 레지스트리 구조(`id`·`name`·`definition`·`status`) 위반, 영역 필드 혼입, 개념 노드와의 중복 등록**
 - **`observation_conditions`·`safety_notes`가 문자열 배열이 아니거나 빈 항목·중복 항목이 있는 경우**
+- **Edge `conditions`가 문자열 배열이 아니거나 빈 항목이 있는 경우(출처 ID 배열로 쓰지 않는다)**
+- **`PRECEDES`의 양 끝점이 `PROCESS`가 아닌 경우, `PRECEDES`에 순환 사이클이 생기는 경우**
 - `modules` 필수 5필드 누락, `start_module_id` 불일치, `next_ids`·`next_options` 대상 오류, 도달 불가능한 모듈, 종료 모듈 없음
 - **어떤 모듈·활동·경로·Edge에서도 참조되지 않는 고아 노드**
 - 허용되지 않은 수준 ID와 `level_content`의 키 집합 불일치
-- `category` 6종 위반, 현상에 `category`가 들어간 경우, `category` 정의에 어긋나는 구조(`LAW`의 식 누락 등)
+- `category` 7종 위반, 현상에 `category`가 들어간 경우, `category` 정의에 어긋나는 구조(`LAW`의 식·보존·방향 제약 누락 등)
 - 잘못된 검수 상태·과학적 지위 값
 - 파일 경로 오류
 
@@ -738,6 +774,8 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 | --- | --- | --- |
 | 6대 영역 간 중복·경계 정리 규칙 (§5) | `NEEDS_REVIEW` | D-008 후속 (6대 영역·`earth-space`는 확정) |
 | 물리적 대상(OBJECT) 노드의 대표 영역 판정 기준 (§5) | `NEEDS_REVIEW` | D-027 후속 |
+| `PROCESS`·`PRINCIPLE` 경계 판정의 세부 기준 (§7) | `NEEDS_REVIEW` | D-032 후속 (3대 필수 조건까지만 확정) |
+| `REGULATES` 예시 범위 — 어떤 조절 관계까지 인정할지 (§10-1) | `NEEDS_REVIEW` | D-032 후속 |
 | 교차 원리의 최종 목록·개수 (§5-1) | `PROPOSED` | D-030 (구조만 확정) |
 | `title` 필수 여부 (§6-3) | `NEEDS_REVIEW` | D-027 후속 |
 | 모듈 본문을 담을 `body` 필드 신설 여부 (§6-3) | `NEEDS_REVIEW` | D-027 후속 |
@@ -750,7 +788,7 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 | `content-links/` 스키마 (§15) | `NEEDS_REVIEW` | D-005 후속 |
 | 학습 경로의 독립 데이터 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 후속 |
 
-2026-12-09 확정으로 해소된 항목: 관계 유형·방향 값 집합(§10, D-027), 개념 `category` 목록(§7, D-028), 현상 `modules` 구조와 고정 3필드 폐기(§6, D-027), `EXPLAINS` 방향과 §10 예시 ID(C-01), `observation_conditions`·`safety_notes` 도입(D-027).
+2026-12-09 확정으로 해소된 항목: 관계 유형·방향 값 집합(§10, D-027), 개념 `category` 목록(§7, D-028), 현상 `modules` 구조와 고정 3필드 폐기(§6, D-027), `EXPLAINS` 방향과 §10 예시 ID(C-01), `observation_conditions`·`safety_notes` 도입(D-027), `PROCESS` category와 `PRECEDES`·`REGULATES` Edge·보조 영역 상한 3개·Edge `conditions` 타입 정정(§5·§7·§10, D-032).
 
 ## 19. 변경 관리
 

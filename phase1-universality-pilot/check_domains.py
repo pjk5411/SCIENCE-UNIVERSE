@@ -5,7 +5,7 @@
 
 검사 구성
   ① 7개 주제 ID·필수 모듈 유형·분기/합류/도달 가능성 (파일럿 고유 검사)
-  ② 06_DATA_SCHEMA.md v1.2 §17 구조 규칙 전체(직접 검사)
+  ② 06_DATA_SCHEMA.md v1.3 §17 구조 규칙 전체(직접 검사)
   ③ 기존 pilot/validate_pilot.py의 데이터 일반 함수(check_domains·check_edges_and_refs·
      check_modules)를 수정 없이 재사용한 교차 검증
   ④ 7개 현상 modules 시뮬레이션(선택지 변경·order 반전·도달성)
@@ -75,12 +75,15 @@ DOMAINS = (
     "life-complex-system",
     "earth-space",
 )
-CATEGORIES = ("OBJECT", "CONCEPT", "PRINCIPLE", "LAW", "THEORY", "MODEL")
+CATEGORIES = ("OBJECT", "CONCEPT", "PROCESS", "PRINCIPLE", "LAW", "THEORY", "MODEL")
+LAW_DIRECTION_HINTS = ("보존", "방향", "제약", "감소하지 않")
 REL_TYPES = {
     "CAUSES": "directed",
     "COMPOSED_OF": "directed",
     "EXPLAINS": "directed",
     "PREREQUISITE": "directed",
+    "PRECEDES": "directed",
+    "REGULATES": "directed",
     "SHARES_MATH": "undirected",
     "ANALOGY": "undirected",
 }
@@ -355,6 +358,33 @@ def check_text_list(obj: dict, key: str, label: str, check: Check) -> None:
         check.fail(f"{label}: {key}에 중복 항목이 있다")
 
 
+def check_precedes_cycles(edges: list[dict], check: Check) -> None:
+    """PRECEDES 관계의 순환 사이클(A → B → A)을 찾는다(D-032)."""
+    graph: dict[str, list[str]] = {}
+    for edge in edges:
+        if edge.get("relation_type") != "PRECEDES":
+            continue
+        src, tgt = edge.get("source_id"), edge.get("target_id")
+        if isinstance(src, str) and isinstance(tgt, str):
+            graph.setdefault(src, []).append(tgt)
+
+    state: dict[str, int] = {}
+
+    def visit(node: str, path: list[str]) -> None:
+        state[node] = 1
+        for nxt in graph.get(node, []):
+            if state.get(nxt) == 1:
+                start = path.index(nxt) if nxt in path else 0
+                check.fail(f"PRECEDES에 순환 사이클이 생겼다: {' → '.join(path[start:] + [nxt])}")
+            elif state.get(nxt) is None:
+                visit(nxt, path + [nxt])
+        state[node] = 2
+
+    for node in list(graph):
+        if state.get(node) is None:
+            visit(node, [node])
+
+
 def check_modules(phenomenon: dict, label: str, data: Data, check: Check):
     modules = phenomenon.get("modules")
     if not isinstance(modules, list) or not modules:
@@ -510,7 +540,7 @@ def check_topics(data: Data) -> Check:
 
 # ---------------------------------------------------------------- ② 06 §17
 def check_schema(data: Data) -> Check:
-    check = Check(2, "06_DATA_SCHEMA.md v1.2 §17 구조 규칙")
+    check = Check(2, "06_DATA_SCHEMA.md v1.3 §17 구조 규칙")
     for message in data.load_errors:
         check.fail(message)
     cross_ids = {c.get("id") for c in data.cross}
@@ -543,8 +573,8 @@ def check_schema(data: Data) -> Check:
         if not isinstance(secondary, list):
             check.fail(f"{label}: secondary_domains가 배열이 아니다")
             secondary = []
-        if len(secondary) > 2:
-            check.fail(f"{label}: secondary_domains가 {len(secondary)}개 (최대 2개)")
+        if len(secondary) > 3:
+            check.fail(f"{label}: secondary_domains가 {len(secondary)}개 (최대 3개)")
         if len(set(secondary)) != len(secondary):
             check.fail(f"{label}: secondary_domains 중복 {secondary}")
         for sec in secondary:
@@ -589,8 +619,9 @@ def check_schema(data: Data) -> Check:
             if isinstance(v, dict) and v.get("equation")
         ]
         if category == "LAW":
-            if not equations:
-                check.fail(f"{label}: LAW인데 equation이 없다")
+            directional = any(hint in definition for hint in LAW_DIRECTION_HINTS)
+            if not equations and not directional:
+                check.fail(f"{label}: LAW인데 equation이 없고 정의에도 보존 조건·방향성 제약 서술이 없다")
             if status != "ESTABLISHED":
                 check.fail(f"{label}: LAW의 scientific_status가 ESTABLISHED가 아니다")
         if category == "MODEL":
@@ -619,8 +650,8 @@ def check_schema(data: Data) -> Check:
         if not isinstance(secondary, list):
             check.fail(f"{label}: secondary_domains가 배열이 아니다")
             secondary = []
-        if len(secondary) > 2:
-            check.fail(f"{label}: secondary_domains가 3개 이상")
+        if len(secondary) > 3:
+            check.fail(f"{label}: secondary_domains가 4개 이상")
         for sec in secondary:
             if sec not in DOMAINS or sec == obj.get("primary_domain"):
                 check.fail(f"{label}: secondary_domains 값 오류 {sec!r}")
@@ -690,10 +721,20 @@ def check_schema(data: Data) -> Check:
                 check.fail(f"{label}: undirected 역방향 중복 — '{undirected[key]}'와 같은 쌍")
             else:
                 undirected[key] = eid
-        check_refs(edge.get("conditions", []), f"{label}.conditions", ("source",), data, check)
+        check_text_list(edge, "conditions", label, check)
         check_refs(edge.get("source_ids", []), f"{label}.source_ids", ("source",), data, check)
+        if relation == "PRECEDES":
+            for role, node_id, node_kind in (("source_id", src, src_kind), ("target_id", tgt, tgt_kind)):
+                category = data.index.get(node_id, {}).get("obj", {}).get("category") if node_kind == "concept" else None
+                if node_kind != "concept" or category != "PROCESS":
+                    check.fail(
+                        f"{label}: PRECEDES는 양 끝점이 모두 PROCESS여야 한다 — "
+                        f"{role} '{node_id}'의 유형이 {node_kind}, category가 {category}"
+                    )
         if edge.get("review_status") not in REVIEW_STATES:
             check.fail(f"{label}: review_status 허용값 아님")
+
+    check_precedes_cycles(data.edges, check)
 
     for source in data.sources:
         label = f"source '{source.get('id')}'"
@@ -925,7 +966,7 @@ def main() -> int:
     if any(not c.passed for c in checks):
         print("  판정: FAIL — 위 오류를 수정해야 한다.")
         return 1
-    print("  판정: PASS — 7주제가 06 v1.2 구조와 기존 검증기 로직을 통과했다.")
+    print("  판정: PASS — 7주제가 06 v1.3 구조와 기존 검증기 로직을 통과했다.")
     print("  주의: 이 검사는 데이터 구조만 검사하며 과학적 정확성을 보증하지 않는다.")
     return 0
 

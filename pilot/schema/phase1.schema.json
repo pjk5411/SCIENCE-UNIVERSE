@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pjk5411/SCIENCE-UNIVERSE/pilot/schema/phase1.schema.json",
   "title": "SCIENCE UNIVERSE Phase 1 파일럿 데이터 스키마 초안",
-  "description": "안건 1~4의 확정 규칙과 2026-12-09 최종 결정(관계·필드 규칙, cross_principles 레지스트리, observation_conditions·safety_notes)을 파일럿 데이터(pilot/rainbow, pilot/reusability) 기준으로 정리한 JSON Schema. 스키마 파일은 문서·향후 도구용이며, pilot/validate_pilot.py가 표준 라이브러리로 같은 규칙을 직접 검사한다. 미결정 항목은 10_PHASE1_DATA_DESIGN.md §10을 따른다.",
-  "version": "0.2",
+  "description": "안건 1~4의 확정 규칙과 2026-12-09 최종 결정(관계·필드 규칙, cross_principles 레지스트리, observation_conditions·safety_notes) 및 후속 결정 Q-A~Q-E(D-032: PROCESS 7번째 category, PRECEDES·REGULATES Edge, secondary_domains 최대 3개, Edge conditions 문자열 배열)를 파일럿 데이터(pilot/rainbow, pilot/reusability, phase1-universality-pilot) 기준으로 정리한 JSON Schema. 스키마 파일은 문서·향후 도구용이며, pilot/validate_pilot.py가 표준 라이브러리로 같은 규칙을 직접 검사한다. 미결정 항목은 10_PHASE1_DATA_DESIGN.md §10을 따른다.",
+  "version": "0.3",
   "type": "object",
   "$defs": {
     "domain": {
@@ -285,7 +285,7 @@
         },
         "secondary_domains": {
           "type": "array",
-          "maxItems": 2,
+          "maxItems": 3,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/domain"
@@ -399,6 +399,7 @@
           "enum": [
             "OBJECT",
             "CONCEPT",
+            "PROCESS",
             "PRINCIPLE",
             "LAW",
             "THEORY",
@@ -410,7 +411,7 @@
         },
         "secondary_domains": {
           "type": "array",
-          "maxItems": 2,
+          "maxItems": 3,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/domain"
@@ -657,6 +658,8 @@
             "COMPOSED_OF",
             "EXPLAINS",
             "PREREQUISITE",
+            "PRECEDES",
+            "REGULATES",
             "SHARES_MATH",
             "ANALOGY"
           ]
@@ -673,9 +676,12 @@
         },
         "conditions": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
-            "type": "string"
-          }
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "관계가 성립하는 조건(동시 진행·산소 조건·온도 범위 등). 출처 ID 배열이 아니라 비어 있지 않은 문자열 배열이다. 비어 있으면 조건 없이 성립한다."
         },
         "source_ids": {
           "$ref": "#/$defs/sourceIds"
@@ -743,7 +749,9 @@
                   "CAUSES",
                   "COMPOSED_OF",
                   "EXPLAINS",
-                  "PREREQUISITE"
+                  "PREREQUISITE",
+                  "PRECEDES",
+                  "REGULATES"
                 ]
               }
             }
@@ -754,6 +762,21 @@
                 "const": "directed"
               }
             }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "relation_type"
+            ],
+            "properties": {
+              "relation_type": {
+                "const": "PRECEDES"
+              }
+            }
+          },
+          "then": {
+            "description": "PRECEDES는 PROCESS → PROCESS 전용이다. 양 끝점의 concept category가 PROCESS인지는 pilot/validate_pilot.py가 검사하며, 순환 사이클도 금지한다."
           }
         }
       ]

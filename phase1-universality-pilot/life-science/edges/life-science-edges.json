@@ -188,6 +188,73 @@
       "conditions": [],
       "source_ids": [],
       "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-light-reaction-calvin-cycle",
+      "type": "edge",
+      "source_id": "concept-light-reaction",
+      "target_id": "concept-calvin-cycle",
+      "relation_type": "PRECEDES",
+      "description": "빛 반응(틸라코이드 막)이 만든 ATP·NADPH가 스트로마의 캘빈 회로로 넘어가 탄소 고정이 이어지는 상류→하류 순서 관계다. 빛 반응이 먼저 돌아야 캘빈 회로가 쓸 에너지와 환원력이 생긴다.",
+      "conditions": [
+        "빛이 있는 동안 빛 반응과 캘빈 회로는 엽록체 안에서 동시에 진행되며, 순서 관계는 산출물(ATP·NADPH)의 공급 방향을 뜻한다.",
+        "빛이 끊기면 빛 반응이 먼저 멈추고 ATP·NADPH 공급이 줄어 캘빈 회로도 곧 느려진다."
+      ],
+      "source_ids": [
+        "source-campbell-biology",
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-glycolysis-citric-acid-cycle",
+      "type": "edge",
+      "source_id": "concept-glycolysis",
+      "target_id": "concept-citric-acid-cycle",
+      "relation_type": "PRECEDES",
+      "description": "세포질의 해당과정이 포도당을 피루브산으로 나눈 뒤, 그 산화 산물이 미토콘드리아 기질의 시트르산 회로로 들어가는 상류→하류 순서 관계다. 해당과정의 산출물이 다음 단계의 입력이 된다.",
+      "conditions": [
+        "산소가 충분해 피루브산이 미토콘드리아로 들어가 아세틸-CoA로 산화될 때 성립한다(유산소 조건).",
+        "산소가 부족하면 피루브산은 젖산 발효·알코올 발효로 가고 시트르산 회로는 진행되지 않는다."
+      ],
+      "source_ids": [
+        "source-campbell-biology",
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-citric-acid-cycle-electron-transport-chain",
+      "type": "edge",
+      "source_id": "concept-citric-acid-cycle",
+      "target_id": "concept-electron-transport-chain",
+      "relation_type": "PRECEDES",
+      "description": "시트르산 회로가 만든 NADH·FADH₂가 미토콘드리아 내막의 전자전달계로 전자를 넘기고, 그 흐름이 ATP 합성으로 이어지는 상류→하류 순서 관계다.",
+      "conditions": [
+        "산소가 최종 전자 수용체로 있을 때 전자전달계가 이어지고 산화적 인산화가 일어난다(유산소 조건).",
+        "회로가 먼저 돌아 NADH·FADH₂가 공급되어야 전자전달계가 전자를 받을 수 있다."
+      ],
+      "source_ids": [
+        "source-campbell-biology",
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-enzyme-glycolysis",
+      "type": "edge",
+      "source_id": "concept-enzyme",
+      "target_id": "concept-glycolysis",
+      "relation_type": "REGULATES",
+      "description": "해당과정을 일으키는 것은 효소가 아니라 포도당의 분해 자체이며, 효소는 각 단계의 활성화 에너지를 낮춰 반응 속도를 높이거나 억제 물질을 통해 늦춘다. 발생이 아니라 속도를 조절하는 관계다.",
+      "conditions": [
+        "효소 농도와 활성(예: 인산과당키나아제의 조절)에 따라 해당과정의 속도가 달라진다.",
+        "효소는 반응을 새로 만들지 않고 이미 가능한 반응의 속도만 바꾼다."
+      ],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
     }
   ]
 }

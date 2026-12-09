@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "엽록소의 빛 흡수",
   "definition": "엽록소 등 광합성 색소가 특정 파장의 빛(주로 가시광선의 청색과 적색)을 흡수해 전자를 들뜨게 하는 과정. 흡수된 빛 에너지가 화학 반응의 출발점이 된다.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [
     "field-wave-em"

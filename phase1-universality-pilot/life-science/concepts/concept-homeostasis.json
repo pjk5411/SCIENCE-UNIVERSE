@@ -2,8 +2,8 @@
   "id": "concept-homeostasis",
   "type": "concept",
   "title": "항상성",
-  "definition": "생물체가 체온·혈당·기체 농도 같은 내부 상태를 일정 범위로 유지하는 조절 작용. 목표값과 벗어난 정도를 감지해 반응을 조절하는 되먹임 구조를 가진다.",
-  "category": "PRINCIPLE",
+  "definition": "생물체가 체온·혈당·기체 농도 같은 내부 상태를 일정 범위로 유지하는 조절 과정. 목표값과 벗어난 정도를 감지해 반응을 조절하는 되먹임 구조를 가진다.",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [],
   "cross_principles": [

@@ -78,11 +78,11 @@
 | 작업 | 우선순위 | 상태 | 관련 결정 |
 | --- | --- | --- | --- |
 | 6대 과학 영역·4대 교차 원리 확정 | P0 | `DONE` | D-008·D-009 `APPROVED`(2026-12-09). 6대 영역에 `earth-space`(지구와 우주) 포함 |
-| 6대 영역 간 경계·중복 규칙 확정 | P0 | `DONE` | D-027(2026-12-09). `06` §5. 보조 영역은 실제 모듈에서 다루는 영역, 최대 2개 |
-| 관계 데이터 규격 확정 (유형·방향 값 집합) | P0 | `DONE` | D-027. `06` §10. 6종·방향 자동 규칙·`EXPLAINS` `concept → phenomenon` 전용 |
-| 개념 데이터 규격 확정 (`category` 목록) | P0 | `DONE` | D-028. `06` §7. 6종 확정 |
+| 6대 영역 간 경계·중복 규칙 확정 | P0 | `DONE` | D-027·D-032(2026-12-09). `06` §5. 보조 영역은 실제 모듈에서 다루는 영역, 최대 3개 |
+| 관계 데이터 규격 확정 (유형·방향 값 집합) | P0 | `DONE` | D-027·D-032. `06` §10. 8종·방향 자동 규칙·`EXPLAINS` 전용·`PRECEDES` `PROCESS → PROCESS` 전용 |
+| 개념 데이터 규격 확정 (`category` 목록) | P0 | `DONE` | D-028·D-032. `06` §7. 7종 확정(`PROCESS` 추가) |
 | 현상 데이터 규격 확정 (`modules` 배열 스키마) | P0 | `DONE` | D-027. `06` §6. 고정 3필드 폐기, `observation_conditions`·`safety_notes` 신설 |
-| JSON Schema 작성 | P0 | `DONE` | `pilot/schema/phase1.schema.json` v0.2. 검증기와 같은 규칙 |
+| JSON Schema 작성 | P0 | `DONE` | `pilot/schema/phase1.schema.json` v0.3. 검증기와 같은 규칙 |
 | 무지개 파일럿 확정 반영 | P0 | `DONE` | D-031. 노드 2건 은퇴·1건 대체, Edge 5건 삭제·1건 추가, 모듈·활동·경로 참조 정리(`ARCHIVE.md`) |
 | 자동 검증기 갱신·회귀 검증 | P0 | `DONE` | `validate_pilot.py` 5대 검사 PASS, `negative_tests.py` 17/17, 기존 5종 재사용성 PASS |
 | 활동 데이터 규격 확정 | P1 | `READY` | `06` §8. 파일럿 3종은 검증 통과, 규격 확정만 남음 |

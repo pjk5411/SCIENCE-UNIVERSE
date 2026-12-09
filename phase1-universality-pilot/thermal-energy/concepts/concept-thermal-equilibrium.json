@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "열평형",
   "definition": "접촉한 두 물체 사이의 온도가 같아져 순수한 열의 이동이 멈춘 상태. 미시적으로는 양쪽에서 오가는 에너지의 비율이 같아진 동적 평형이다.",
-  "category": "PRINCIPLE",
+  "category": "CONCEPT",
   "primary_domain": "energy-thermal",
   "secondary_domains": [
     "matter-microscopic"

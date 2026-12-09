@@ -2,8 +2,8 @@
   "id": "concept-evaporation",
   "type": "concept",
   "title": "증발",
-  "definition": "액체 표면에서 분자가 기체로 빠져나가는 현상. 끓는점보다 낮은 온도에서도 일어나며, 표면적이 넓을수록, 온도가 높을수록, 바람이 불수록 활발하다.",
-  "category": "PRINCIPLE",
+  "definition": "액체 표면에서 분자가 기체로 빠져나가는 과정. 끓는점보다 낮은 온도에서도 일어나며, 표면적이 넓을수록, 온도가 높을수록, 바람이 불수록 활발하다.",
+  "category": "PROCESS",
   "primary_domain": "energy-thermal",
   "secondary_domains": [
     "matter-microscopic"

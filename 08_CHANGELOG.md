@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — CHANGELOG
 
 - **문서명**: `08_CHANGELOG.md`
-- **버전**: 1.2
+- **버전**: 1.3
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -353,6 +353,58 @@ Phase 1 선행 확정 4건(6대 영역 간 경계·중복 규칙, 관계 유형�
 #### 후속 작업
 
 역학(자유낙하·힘과 운동)·열·에너지(끓음·열평형·열팽창)·생명과학(광합성·세포 호흡) 파일럿을 추가해 `category`·Edge 규칙이 다른 분야에서도 성립하는지 검증한다. 교차 원리 최종 목록, 대상(OBJECT) 영역 판정 기준, `body` 필드, 폴더 이름은 미결정으로 남긴다.
+
+### 2026-12-09 — Phase 1 후속 설계 Q-A~Q-E 일괄 반영 (`06` v1.3)
+
+- **변경 ID**: `LOG-008`
+- **유형**: `DATA`, `CODE`, `DOCS`, `CONTENT`
+- **상태**: `CHG-VERIFIED`
+- **작성자**: 피클
+- **승인자**: pjk5411 (Phase 1 후속 설계 결정 Q-A~Q-E 최종 승인, 2026-12-09)
+- **관련 결정 ID**: D-032 (`APPROVED`), D-027·D-028 보완
+
+#### 변경 내용
+
+**문서**
+
+- `06_DATA_SCHEMA.md` **v1.3**: `category` 7종에 `PROCESS`를 추가하고 3대 필수 조건·판정표를 넣었다(§7). `PRINCIPLE`·`LAW` 정의를 보완하고 `LAW`의 식 필수 규칙을 보존·방향 제약까지 허용하도록 완화했다. Edge 유형을 8종으로 늘리고 `PRECEDES`·`REGULATES`의 정의·사용 규칙을 §10-1에 추가했다. `secondary_domains` 상한을 3개로 바꿈(§5·§6-1). §17 검증 목록과 §18 미확정 항목( `PROCESS`·`PRINCIPLE` 경계, `REGULATES` 예시 범위)을 갱신했다.
+- `03_DECISION_LOG.md` **v1.3**: D-032를 추가하고 승인 집계를 `APPROVED` 30건/32건으로 갱신했다.
+- `02_MASTER_DESIGN.md`·`09_TASK_BOARD.md`: 관계 유형 6종·`category` 6종·보조 영역 2개 표기를 8종·7종·3개로 맞췄다.
+
+**스키마·검증기**
+
+- `pilot/schema/phase1.schema.json` **v0.3**: `category` enum에 `PROCESS`, `relation_type`에 `PRECEDES`·`REGULATES`, `secondary_domains` `maxItems` 3(현상·개념 두 곳), `conditions`를 비어 있지 않은 문자열 배열로 정정.
+- `pilot/validate_pilot.py`: `PRECEDES` 양 끝점 `PROCESS` 검사·순환 사이클 검지·Edge `conditions` 문자열 배열 검사(607행 버그 수정)·보조 영역 상한 3개·`category` 7종 검사·`LAW` 완화 반영.
+- `pilot/negative_tests.py`: 보조 영역 상한 사례를 3개→4개로 고치고, `conditions` 타입·`PRECEDES` 끝점·`PRECEDES` 순환·`REGULATES` 방향·`category` enum 음성 테스트 6건과 양성 테스트 2건을 추가.
+- `phase1-universality-pilot/check_domains.py`: 같은 규칙(7종 `category`, 8종 Edge, 상한 3개, `conditions`·`PRECEDES` 검사)을 직접 검사에도 반영.
+
+**데이터**
+
+- `PROCESS`로 재분류한 개념 18개(이 중 6개는 정의의 "현상·작용"을 "과정"으로 정정):
+  - 생명과학: `concept-light-reaction`, `concept-calvin-cycle`, `concept-glycolysis`, `concept-citric-acid-cycle`, `concept-electron-transport-chain`, `concept-homeostasis`, `concept-anaerobic-respiration`, `concept-carbon-cycle`, `concept-trophic-energy-flow`, `concept-light-absorption`
+  - 열·에너지: `concept-boiling`, `concept-evaporation`, `concept-thermal-conduction`, `concept-thermal-expansion`
+  - 공유·재사용성: `concept-diffusion`, `concept-charge-separation`, `concept-dielectric-breakdown`, `concept-atomic-excitation`
+- `CONCEPT`로 재분류: `concept-thermal-equilibrium`(열적 상태). `MODEL` 유지: `concept-free-fall-model`.
+- Edge 5건 추가: `edge-light-reaction-calvin-cycle`·`edge-glycolysis-citric-acid-cycle`·`edge-citric-acid-cycle-electron-transport-chain`(`PRECEDES`), `edge-enzyme-glycolysis`·`edge-temperature-evaporation`(`REGULATES`).
+- 보조 영역 보강: `phen-photosynthesis`에 `matter-microscopic`, `phen-cellular-respiration`에 `earth-space`를 세 번째로 추가(두 현상 모두 탐험 모듈이 해당 영역 개념을 참조해 근거를 충족).
+
+#### 변경 이유
+
+범용성 파일럿(`phase1-universality-pilot/reports/REPORT.md`)이 지적한 G-01(`PROCESS` 부재)·G-02(과정 순서 관계 부재)·G-07(Edge `conditions` 타입 불일치)·G-08(보조 영역 2개 상한)을 소유자가 Q-A~Q-E로 확정해, 문서·스키마·검증기·데이터를 한 번에 같은 규칙으로 맞추기 위해서다.
+
+#### 영향 파일
+
+`06_DATA_SCHEMA.md`, `03_DECISION_LOG.md`, `08_CHANGELOG.md`, `02_MASTER_DESIGN.md`, `09_TASK_BOARD.md`, `pilot/schema/phase1.schema.json`, `pilot/validate_pilot.py`, `pilot/negative_tests.py`, `pilot/reusability/concepts/*`(3개), `phase1-universality-pilot/{life-science,thermal-energy,shared}/concepts/*`, `phase1-universality-pilot/{life-science,thermal-energy}/edges/*`, `phase1-universality-pilot/life-science/phen-*.json`(2개), `phase1-universality-pilot/check_domains.py`.
+
+#### 검증 결과
+
+- `python3 pilot/validate_pilot.py`: 5대 검사 전부 **PASS**, 오류 0건(노드 40 · Edge 17 · category 7종).
+- `python3 pilot/negative_tests.py`: 음성 23/23 검출, 양성 2/2 통과, 실패 0건.
+- `python3 phase1-universality-pilot/check_domains.py`: 7검사 전부 **PASS**(현상 7 · 개념 49 · 활동 4 · Edge 59 · 출처 11, `PROCESS` 15개).
+
+#### 후속 작업
+
+`PROCESS`·`PRINCIPLE` 경계 판정의 세부 기준과 `REGULATES` 인정 범위는 `06` §18 미확정으로 남긴다. `10_PHASE1_DATA_DESIGN.md`·`phase1-universality-pilot/reports/REPORT.md`·`README.md`는 이번 변경 전 상태를 기록한 설계 기록이므로 수정하지 않았다.
 
 ## 7. 실제 변경 기록 관리
 

@@ -3,7 +3,7 @@
   "type": "concept",
   "title": "시트르산 회로(크렙스 회로)",
   "definition": "미토콘드리아 기질에서 아세틸-CoA가 산화되며 이산화탄소를 내보내고 NADH·FADH₂·ATP를 만드는 연속 순환 반응 경로.",
-  "category": "PRINCIPLE",
+  "category": "PROCESS",
   "primary_domain": "life-complex-system",
   "secondary_domains": [],
   "cross_principles": [],
