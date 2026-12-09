@@ -1,0 +1,65 @@
+{
+  "id": "concept-glucose",
+  "type": "concept",
+  "title": "포도당",
+  "definition": "탄소 6개를 가진 단당류 C₆H₁₂O₆. 광합성의 대표 생성물이며 세포 호흡의 주요 연료로, 화학 에너지를 결합에 저장한다.",
+  "category": "OBJECT",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [
+    "life-complex-system"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "식물이 만드는 달콤한 양분이에요. 우리 몸은 이것을 에너지원으로 써요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "포도당은 광합성으로 만들어지고 세포 호흡에서 분해되어 에너지를 낸다. 탄소·수소·산소로 이루어져 있다.",
+      "equation": "C₆H₁₂O₆",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "포도당 1분자는 세포 호흡에서 산화되어 이산화탄소와 물로 바뀌고, 그 과정에서 방출된 에너지로 ATP가 만들어진다. 광합성에서는 이산화탄소의 탄소가 포도당으로 고정된다.",
+      "equation": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 에너지",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "포도당은 해당과정에서 피루브산으로 분해되고, 이후 시트르산 회로와 산화적 인산화로 이어진다. 포도당 1분자당 ATP 수율은 경로와 세포 유형에 따라 다르다.",
+      "equation": "ΔG°' ≈ -2870 kJ/mol (연소)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "포도당은 광합성에서만 나온다.",
+      "why_wrong": "세포 호흡의 중간 산물과 다른 대사 경로에서도 포도당이 만들어지고 쓰인다.",
+      "correct_explanation": "광합성은 포도당을 만드는 대표 경로이고, 세포는 여러 경로로 포도당을 공급받는다.",
+      "check_question": "동물의 몸에서 포도당은 어디서 올까?"
+    },
+    {
+      "misconception": "포도당에는 에너지가 '들어 있다'.",
+      "why_wrong": "에너지는 결합 구조에 저장되어 있으며, 반응으로 더 안정한 물질이 될 때 방출된다.",
+      "correct_explanation": "포도당의 화학 에너지는 산화 반응에서 ATP와 열로 전환된다.",
+      "check_question": "포도당을 태우면 왜 열과 빛이 나올까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-openstax-chemistry-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성·세포 호흡을 잇는 물질 노드. '에너지가 물질에 담겨 있다'는 표현의 한계를 다룬다."
+}

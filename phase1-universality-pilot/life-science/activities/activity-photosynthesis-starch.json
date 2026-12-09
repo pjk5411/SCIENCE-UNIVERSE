@@ -1,0 +1,61 @@
+{
+  "id": "activity-photosynthesis-starch",
+  "type": "activity",
+  "title": "빛과 녹말 검출",
+  "purpose": "빛을 받은 잎에서 녹말이 만들어지는지 아이오딘 반응으로 확인한다.",
+  "question": "빛을 가린 잎과 빛을 받은 잎에서 녹말은 어떻게 다를까?",
+  "phenomenon_ids": [
+    "phen-photosynthesis"
+  ],
+  "concept_ids": [
+    "concept-light-absorption",
+    "concept-light-reaction",
+    "concept-glucose"
+  ],
+  "levels": [
+    "middle",
+    "high"
+  ],
+  "materials": [
+    "잎이 달린 식물",
+    "알루미늄박 또는 빛을 가리는 종이",
+    "아이오딘 용액",
+    "에탄올과 물중탕 기구",
+    "페트리 접시"
+  ],
+  "procedure": [
+    "실험 전날 식물의 한 잎을 알루미늄박으로 부분적으로 가린다.",
+    "빛을 받은 상태에서 잎을 따고, 가린 부분과 그렇지 않은 부분을 나눈다.",
+    "잎을 뜨거운 물에 담근 뒤 에탄올로 탈색한다.",
+    "아이오딘 용액을 떨어뜨려 색 변화를 비교한다."
+  ],
+  "variables": {
+    "manipulated": [
+      "빛이 닿는지 여부(가린 부분/그렇지 않은 부분)"
+    ],
+    "controlled": [
+      "같은 잎",
+      "같은 식물과 같은 시간",
+      "같은 온도"
+    ],
+    "measured": [
+      "아이오딘 반응으로 나타나는 색"
+    ]
+  },
+  "observation_points": [
+    "빛을 받은 부분은 청람색으로 변한다.",
+    "가린 부분은 색 변화가 거의 없다.",
+    "탈색 과정에서 엽록소가 빠져나와 잎이 옅어진다."
+  ],
+  "interpretation": "빛을 받은 부분에 녹말이 있으므로 광합성이 빛이 있을 때 일어나 당이 만들어진다고 해석한다.",
+  "scientific_explanation": "광합성에서 만들어진 당은 녹말로 저장되며, 아이오딘은 녹말과 반응해 청람색을 낸다. 빛을 받지 못한 부분에서는 명반응이 일어나지 않아 캘빈 회로가 진행되지 못한다.",
+  "safety_notes": [
+    "에탄올은 인화성이 있으므로 불꽃 가까이서 사용하지 않고 환기한다.",
+    "뜨거운 물과 에탄올로 진행되는 과정은 교사가 시범을 보인다."
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT"
+}

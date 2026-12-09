@@ -1,0 +1,252 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "edges": [
+    {
+      "id": "edge-boiling-boiling",
+      "type": "edge",
+      "source_id": "concept-boiling",
+      "target_id": "phen-boiling",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 액체 내부에서 기포가 생기며 기화하는 부분과 끓는 동안 온도가 일정한 이유를 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-vapor-pressure-boiling",
+      "type": "edge",
+      "source_id": "concept-vapor-pressure",
+      "target_id": "phen-boiling",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 액체 내부에 기포가 생기는 조건(증기압 = 외부 압력)을 제공한다. 외부 압력이 낮은 곳에서 낮은 온도에 끓는 이유도 이 개념이 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-boiling-point-boiling",
+      "type": "edge",
+      "source_id": "concept-boiling-point",
+      "target_id": "phen-boiling",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 물이 100°C에서 끓는 것은 1기압에서의 끓는점이며, 압력이 바뀌면 끓는 온도가 달라진다는 부분을 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-iupac-gold-book"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-latent-heat-boiling",
+      "type": "edge",
+      "source_id": "concept-latent-heat",
+      "target_id": "phen-boiling",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 끓는 동안 계속 열을 주어도 온도가 오르지 않는 부분을 설명한다. 공급된 열이 기화열로 저장된다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-chemistry-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-thermal-equilibrium-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-thermal-equilibrium",
+      "target_id": "phen-thermal-equilibrium",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 두 물체의 온도가 같아지는 상태와 그 상태에서 순 열이동이 0이라는 부분을 설명한다. 미시적 동적 평형도 포함한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-thermal-conduction-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-thermal-conduction",
+      "target_id": "phen-thermal-equilibrium",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 접촉한 두 물체 사이에서 열이 이동하는 경로와, 물질이 이동하지 않고 에너지만 전달되는 방식을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-energy-conservation-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-energy-conservation",
+      "target_id": "phen-thermal-equilibrium",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 잃은 열과 얻은 열의 합이 0이 되어 최종 온도가 정해지는 부분을 설명한다. 열은 에너지 전달 형태이고 내부 에너지는 상태량이라는 구분을 제공한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-second-law-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-second-law",
+      "target_id": "phen-thermal-equilibrium",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 섞인 물이 저절로 뜨거운 물과 찬물로 갈라지지 않는 비가역성을 설명한다. 에너지 보존만으로는 정해지지 않는 과정의 방향을 제공한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-thermal-expansion-thermal-expansion",
+      "type": "edge",
+      "source_id": "concept-thermal-expansion",
+      "target_id": "phen-thermal-expansion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 온도가 오를 때 길이와 부피가 늘어나는 현상 자체를 설명하고, 물의 0~4°C 예외도 이 개념의 범위 안에서 다룬다.",
+      "conditions": [],
+      "source_ids": [
+        "source-halliday-fundamentals"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-linear-expansion-law-thermal-expansion",
+      "type": "edge",
+      "source_id": "concept-linear-expansion-law",
+      "target_id": "phen-thermal-expansion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 늘어난 길이를 처음 길이와 온도 변화로 계산하는 정량 관계를 제공한다. 좁은 온도 범위의 근사라는 적용 조건도 함께 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-kinetic-molecular-theory-thermal-expansion",
+      "type": "edge",
+      "source_id": "concept-kinetic-molecular-theory",
+      "target_id": "phen-thermal-expansion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 입자의 평균 운동이 커져 입자 사이 거리가 늘어난다는 미시적 메커니즘을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-halliday-fundamentals"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-temperature-thermal-expansion",
+      "type": "edge",
+      "source_id": "concept-temperature",
+      "target_id": "concept-thermal-expansion",
+      "relation_type": "CAUSES",
+      "description": "온도가 높아지면 입자의 평균 운동 에너지가 커져 입자 사이 평균 거리가 늘어나고, 그 결과 물체가 팽창한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-halliday-fundamentals"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-heat-boiling",
+      "type": "edge",
+      "source_id": "concept-heat",
+      "target_id": "concept-boiling",
+      "relation_type": "CAUSES",
+      "description": "공급된 열이 액체의 온도를 끓는점까지 올리고, 그 뒤에는 기화열로 쓰여 끓음을 일으킨다. 외부 압력 조건이 함께 필요하다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-chemistry-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-temperature-heat",
+      "type": "edge",
+      "source_id": "concept-temperature",
+      "target_id": "concept-heat",
+      "relation_type": "PREREQUISITE",
+      "description": "온도와 온도 차이를 알아야 열이 이동하는 조건과 방향을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-temperature-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-temperature",
+      "target_id": "concept-thermal-equilibrium",
+      "relation_type": "PREREQUISITE",
+      "description": "온도가 같은 상태라는 것을 이해해야 열평형을 정의할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-kinetic-molecular-theory-boiling",
+      "type": "edge",
+      "source_id": "concept-kinetic-molecular-theory",
+      "target_id": "concept-boiling",
+      "relation_type": "PREREQUISITE",
+      "description": "입자의 운동과 증기압을 미시적으로 이해해야 끓음의 조건을 설명할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-kinetic-molecular-theory-thermal-equilibrium",
+      "type": "edge",
+      "source_id": "concept-kinetic-molecular-theory",
+      "target_id": "concept-thermal-equilibrium",
+      "relation_type": "PREREQUISITE",
+      "description": "입자 충돌과 평균 운동 에너지를 알아야 동적 평형을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-vapor-pressure-boiling-point",
+      "type": "edge",
+      "source_id": "concept-vapor-pressure",
+      "target_id": "concept-boiling-point",
+      "relation_type": "PREREQUISITE",
+      "description": "증기압 개념이 있어야 끓는점을 '증기압이 외부 압력과 같아지는 온도'로 정의할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-heat-latent-heat",
+      "type": "edge",
+      "source_id": "concept-heat",
+      "target_id": "concept-latent-heat",
+      "relation_type": "PREREQUISITE",
+      "description": "열이 에너지의 이동이라는 것을 알아야 상태 변화에 쓰이는 열을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-kinetic-molecular-theory-diffusion",
+      "type": "edge",
+      "source_id": "concept-kinetic-molecular-theory",
+      "target_id": "concept-diffusion",
+      "relation_type": "PREREQUISITE",
+      "description": "입자의 무작위 운동을 알아야 확산이 외부 흐름 없이 일어나는 이유를 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    }
+  ]
+}

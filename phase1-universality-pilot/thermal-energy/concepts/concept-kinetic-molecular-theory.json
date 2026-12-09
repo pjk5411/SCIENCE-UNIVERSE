@@ -1,0 +1,67 @@
+{
+  "id": "concept-kinetic-molecular-theory",
+  "type": "concept",
+  "title": "기체 분자 운동론",
+  "definition": "기체를 끊임없이 무작위로 운동하는 아주 작은 입자로 보고, 압력·온도·확산을 입자의 충돌과 운동 에너지로 설명하는 이론 체계.",
+  "category": "THEORY",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [
+    "crosspr-scale-proportion"
+  ],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "기체는 아주 작은 입자가 빠르게 움직이며 벽과 부딪혀 압력을 만든다. 온도가 높으면 입자가 더 빠르게 움직인다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "기체 분자 운동론은 입자의 평균 운동 에너지가 절대온도에 비례한다고 본다. 이 이론으로 보일 법칙과 샤를 법칙을 설명할 수 있다.",
+      "equation": "E_k,avg = (3/2)k_BT, PV = Nk_BT",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "맥스웰–볼츠만 분포로 입자 속력 분포를 기술하고, 충돌과 평균 자유 행정으로 수송 현상(확산·점성·열전도)을 설명한다. 이상 기체 근사는 낮은 압력·높은 온도에서 잘 맞는다.",
+      "equation": "f(v) ∝ v²exp(-mv²/2k_BT)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "실제 기체는 입자 간 상호작용이 있어 상태 방정식이 달라지며, 임계점 근처에서는 요동과 상전이 현상이 중요해진다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "기체 입자는 서로 부딪히면 멈춘다.",
+      "why_wrong": "이상 기체 모형에서 입자 충돌은 탄성 충돌로, 운동 에너지가 보존된다.",
+      "correct_explanation": "충돌 후에도 입자는 계속 운동하며, 온도가 일정하면 평균 운동 에너지가 유지된다.",
+      "check_question": "실온의 공기 분자는 왜 멈추지 않고 계속 움직일까?"
+    },
+    {
+      "misconception": "입자는 온도가 높으면 커진다.",
+      "why_wrong": "입자의 크기는 거의 변하지 않고 평균 속력이 커진다.",
+      "correct_explanation": "온도는 평균 운동 에너지, 곧 평균 속력의 제곱에 비례한다.",
+      "check_question": "뜨거운 기체의 입자와 차가운 기체의 입자는 무엇이 다를까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "끓음·열평형·열팽창·광합성의 미시 설명을 공유하는 THEORY. 입자 모델(MODEL)을 전제로 한다."
+}

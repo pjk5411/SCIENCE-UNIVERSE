@@ -1,0 +1,65 @@
+{
+  "id": "concept-temperature",
+  "type": "concept",
+  "title": "온도",
+  "definition": "물체를 이루는 입자들의 평균 운동 에너지를 나타내는 상태량. 접촉한 두 물체 사이에서 열이 이동하는 방향을 정한다.",
+  "category": "CONCEPT",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "뜨거운 것과 차가운 것을 손으로 느낄 수 있어요. 온도계로 재요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "온도는 얼마나 뜨거운지를 숫자로 나타낸 것이에요. 물은 100도에서 끓고 0도에서 얼어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "온도는 입자 운동의 활발한 정도를 나타낸다. 열은 온도가 높은 곳에서 낮은 곳으로 이동한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "기체의 경우 온도는 분자 평균 운동 에너지에 비례한다. 섭씨와 절대온도는 같은 간격을 쓰며, 절대온도 0 K는 입자 운동이 최소가 되는 극한이다.",
+      "equation": "E_k,avg = (3/2) k_B T",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "온도는 열역학 제0법칙으로 정의되는 상태량이며, 통계역학에서는 엔트로피의 에너지 미분으로 정의된다.",
+      "equation": "1/T = ∂S/∂U",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "온도와 열은 같은 것이다.",
+      "why_wrong": "온도는 상태량이고, 열은 온도 차이 때문에 이동하는 에너지다.",
+      "correct_explanation": "같은 온도의 물 한 컵과 한 양동이는 가진 내부 에너지가 다르다.",
+      "check_question": "같은 온도의 물 한 컵과 한 양동이 중 어느 쪽이 열에너지가 많을까?"
+    },
+    {
+      "misconception": "온도가 높으면 열도 많다.",
+      "why_wrong": "열은 이동하는 에너지이며, 물체가 가진 내부 에너지는 온도뿐 아니라 질량과 물질의 종류에도 달려 있다.",
+      "correct_explanation": "온도가 낮아도 양이 많으면 내부 에너지가 클 수 있다.",
+      "check_question": "미지근한 욕조와 끓는 물 한 컵 중 어느 쪽이 열을 더 많이 낼까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "끓음·열평형·열팽창의 공통 기초 상태량. 열과 구분해 쓴다."
+}

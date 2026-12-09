@@ -1,0 +1,64 @@
+{
+  "id": "concept-newton-third-law",
+  "type": "concept",
+  "title": "뉴턴 제3법칙(작용·반작용)",
+  "definition": "두 물체가 서로 힘을 주고받을 때, A가 B에 작용한 힘과 B가 A에 작용한 힘은 크기가 같고 방향이 반대라는, 실험적으로 검증된 규칙적 관계.",
+  "category": "LAW",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "벽을 밀면 벽도 나를 밀어요. 두 힘은 크기가 같고 방향이 반대예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "힘은 한 물체만 만드는 것이 아니라 두 물체가 주고받는 것이다. 내가 상자를 미는 만큼 상자도 나를 밀어낸다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "작용과 반작용은 서로 다른 물체에 작용하므로 한 물체의 알짜힘에서 상쇄되지 않는다. 그 점이 한 물체에 작용하는 두 힘이 평형을 이루는 것과 다르다.",
+      "equation": "F_AB = -F_BA",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "뉴턴 제3법칙은 운동량 보존의 근거다. 전자기력의 경우 장이 운동량을 나르므로 정지한 두 전하 사이에서도 장의 운동량을 함께 세어야 보존된다.",
+      "equation": "F_AB = -F_BA",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "작용과 반작용은 한 물체에 작용하므로 서로 상쇄된다.",
+      "why_wrong": "두 힘은 서로 다른 물체에 작용한다. 한 물체의 알짜힘을 구할 때 함께 더하지 않는다.",
+      "correct_explanation": "서로 다른 물체에 작용하는 힘이므로 상쇄되지 않는다.",
+      "check_question": "내가 벽을 밀 때 벽이 나를 미는 힘 때문에 내가 뒤로 밀리는 까닭은?"
+    },
+    {
+      "misconception": "큰 물체가 작은 물체를 밀 때 큰 물체의 힘이 더 크다.",
+      "why_wrong": "두 힘의 크기는 항상 같다. 가속도가 다를 뿐이다.",
+      "correct_explanation": "힘의 크기는 같고 질량이 작은 쪽의 가속도가 크다.",
+      "check_question": "트럭과 승용차가 부딪힐 때 서로 받는 힘의 크기는?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "crosspr-conservation-symmetry의 근거가 되는 상호작용 대칭 사례."
+}

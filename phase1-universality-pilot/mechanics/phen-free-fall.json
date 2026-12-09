@@ -1,0 +1,255 @@
+{
+  "id": "phen-free-fall",
+  "type": "phenomenon",
+  "title": "자유낙하",
+  "summary": "손에서 놓은 물체가 중력만 받아 아래로 떨어지며 점점 빨라지는 현상. 공기저항이 없으면 질량과 무관하게 같은 가속도로 떨어진다.",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-scale-proportion"
+  ],
+  "observation_conditions": [
+    "같은 높이에서 여러 물체를 동시에 놓아 떨어지는 모습을 볼 때",
+    "투명한 관에서 공기를 빼고 물체를 떨어뜨리는 시범 실험을 할 때",
+    "낙하산·스카이다이빙처럼 큰 거리를 실제로 낙하하는 장면을 볼 때"
+  ],
+  "safety_notes": [
+    "사람이 지나다니는 곳이나 높은 곳에서 물체를 떨어뜨리지 않는다.",
+    "진공관 실험은 교사가 시범을 보이고, 유리관이 깨지지 않도록 다룬다."
+  ],
+  "start_module_id": "mod-free-fall-observe",
+  "modules": [
+    {
+      "id": "mod-free-fall-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-free-fall-question"
+      ],
+      "title": "떨어지는 물체 관찰하기",
+      "learner_prompt": "공책과 지우개를 같은 높이에서 동시에 놓아 보세요. 어느 것이 먼저 바닥에 닿나요? 같은 물체를 더 높은 곳에서 놓으면 어떻게 달라지나요? 떨어지는 동안 물체의 빠르기는 어떻게 변하나요?",
+      "concept_ids": [
+        "concept-mass",
+        "concept-free-fall-model"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-free-fall-mass",
+        "mod-free-fall-speed",
+        "mod-free-fall-vacuum"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "자유낙하에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-heavy",
+          "label": "무거운 물체가 더 빨리 떨어질까?",
+          "target_id": "mod-free-fall-mass"
+        },
+        {
+          "option_id": "opt-speed",
+          "label": "떨어지는 동안 빠르기는 왜 점점 커질까?",
+          "target_id": "mod-free-fall-speed"
+        },
+        {
+          "option_id": "opt-vacuum",
+          "label": "공기가 없으면 어떻게 될까?",
+          "target_id": "mod-free-fall-vacuum"
+        }
+      ]
+    },
+    {
+      "id": "mod-free-fall-mass",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-free-fall-experiment"
+      ],
+      "title": "무거운 것이 먼저 떨어지지 않는 까닭",
+      "learner_prompt": "무거운 물체는 중력이 더 크지만, 가속도를 정하는 것은 중력을 질량으로 나눈 값입니다. 뉴턴 제2법칙에서 F = mg이므로 a = F/m = g가 되어 질량 m이 약분됩니다. 그래서 공기저항이 없으면 질량과 관계없이 같은 가속도로 떨어집니다. 일상에서 무거운 것이 먼저 떨어지는 것처럼 보이는 것은 공기저항 때문입니다.",
+      "concept_ids": [
+        "concept-mass",
+        "concept-gravitational-acceleration",
+        "concept-newton-second-law"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-speed",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-free-fall-experiment"
+      ],
+      "title": "속도가 점점 빨라지는 까닭",
+      "learner_prompt": "중력이 계속 작용하므로 떨어지는 물체의 속도는 시간에 비례해 커집니다. 일정한 가속도를 갖는 운동이므로 낙하 거리는 시간의 제곱에 비례합니다. 속도가 빨라지는 것과 가속도가 커지는 것은 다릅니다. 지표 근처에서 가속도는 거의 일정합니다.",
+      "concept_ids": [
+        "concept-velocity",
+        "concept-acceleration",
+        "concept-newton-second-law"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-vacuum",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-free-fall-experiment"
+      ],
+      "title": "공기저항이 없으면",
+      "learner_prompt": "공기 중에서는 물체가 공기 분자와 부딪혀 운동을 방해받습니다. 공기가 없는 진공에서는 이 저항이 사라져 모든 물체가 같은 가속도로 떨어집니다. 실제 낙하와 이상화한 자유낙하 모델을 구분해 생각해 보세요.",
+      "concept_ids": [
+        "concept-air-resistance",
+        "concept-free-fall-model",
+        "concept-gravity"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-experiment",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-free-fall-deep-question"
+      ],
+      "title": "낙하 시간 재어 보기",
+      "learner_prompt": "같은 높이에서 모양이 다른 물체를 떨어뜨려 낙하 시간을 재고, 물체의 겉넓이와 시간의 관계를 살펴보세요. 높이를 바꾸면 시간이 어떻게 변하는지도 비교해 보세요.",
+      "concept_ids": [
+        "concept-gravitational-acceleration",
+        "concept-air-resistance"
+      ],
+      "activity_ids": [
+        "activity-fall-time-measure"
+      ]
+    },
+    {
+      "id": "mod-free-fall-deep-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 70,
+      "next_ids": [
+        "mod-free-fall-terminal",
+        "mod-free-fall-equivalence"
+      ],
+      "title": "더 깊이 들어가기",
+      "learner_prompt": "어느 쪽을 더 알고 싶나요?",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-terminal",
+          "label": "실제 낙하는 왜 점점 빨라지지만은 않을까?",
+          "target_id": "mod-free-fall-terminal"
+        },
+        {
+          "option_id": "opt-equivalence",
+          "label": "우주정거장에서는 왜 무중력처럼 느껴질까?",
+          "target_id": "mod-free-fall-equivalence"
+        }
+      ]
+    },
+    {
+      "id": "mod-free-fall-terminal",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-free-fall-extension"
+      ],
+      "title": "종단속도와 실제 낙하",
+      "learner_prompt": "공기저항은 속력이 커질수록 함께 커집니다. 저항이 중력과 같아지면 알짜힘이 0이 되어 가속도가 사라지고, 물체는 더 이상 빨라지지 않고 일정한 속력으로 떨어집니다. 이 속력을 종단속도라고 합니다. 빗방울이 아주 빠르게 떨어지지 않는 것도 이 때문입니다. 자유낙하 모델은 이 구간을 설명하지 못하므로 실제 낙하와 구분해야 합니다.",
+      "concept_ids": [
+        "concept-air-resistance",
+        "concept-free-fall-model"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-equivalence",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-free-fall-extension"
+      ],
+      "title": "무중력은 중력이 없는 것일까",
+      "learner_prompt": "국제우주정거장에도 지구 중력이 작용합니다. 정거장과 그 안의 물체가 함께 자유낙하하기 때문에 서로에 대해 떠 있는 것처럼 보일 뿐입니다. 자유낙하하는 기준계에서는 중력의 효과가 사라져 보인다는 등가원리로 설명할 수 있습니다.",
+      "concept_ids": [
+        "concept-equivalence-principle",
+        "concept-gravity"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-free-fall-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "다른 행성과 낙하산",
+      "learner_prompt": "달에서는 중력가속도가 지구의 약 1/6이라 같은 높이에서 더 천천히 떨어집니다. 화성은 지구의 약 0.38배입니다. 낙하산은 공기저항을 크게 만들어 종단속도를 낮춥니다. 같은 원리가 다른 환경에서 어떻게 나타나는지 찾아보세요.",
+      "concept_ids": [
+        "concept-gravity",
+        "concept-gravitational-acceleration",
+        "concept-free-fall-model"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "손에서 놓은 공은 아래로 떨어져요. 공기가 없으면 무거운 것도 가벼운 것도 똑같이 떨어져요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "같은 높이에서 떨어뜨리면 공기가 없을 때는 모든 물체가 동시에 바닥에 닿아요. 공기가 있으면 종이처럼 넓은 것은 공기와 부딪혀 천천히 떨어져요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "떨어지는 물체는 중력으로 점점 빨라지며, 지표 근처에서 약 9.8 m/s²의 일정한 가속도를 가진다. 공기저항이 없으면 질량과 관계없이 같은 가속도다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "자유낙하는 공기저항을 무시한 이상화이며, 낙하 거리는 시간의 제곱에, 속도는 시간에 비례한다. 실제 낙하에서는 공기저항이 속력과 함께 커져 종단속도에 이르고, 그때 알짜힘은 0이다.",
+      "equation": "h = ½gt², v = gt",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "균일 중력장 근사는 낙하 거리가 지구 반지름에 비해 아주 작을 때 성립한다. 공기저항을 포함하면 속도에 대한 미분방정식이 되고, 종단속도는 저항 계수와 질량의 비로 정해진다. 등가원리에 따라 자유낙하 기준계에서는 국소적으로 중력이 사라진다.",
+      "equation": "m dv/dt = mg - kv, v_t = mg/k",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "정밀 낙하 실험과 위성 궤도 측정으로 등가원리와 중력의 미세한 효과를 검증한다. 지구 자전·조석·공기 밀도 변화는 실제 낙하 시간에 작은 보정을 만든다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [
+    "activity-fall-time-measure"
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals",
+    "source-nist-cuu"
+  ],
+  "review_status": "DRAFT",
+  "notes": "자유낙하 이상화(공기저항 무시)와 실제 낙하(종단속도)를 모듈로 분리했다. 무게·질량 혼동과 '힘이 있어야 운동이 유지된다'는 오개념은 각 개념 노드에서 다룬다."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "concept-acceleration",
+  "type": "concept",
+  "title": "가속도",
+  "definition": "단위 시간 동안 속도가 변한 정도. 속도의 크기가 변하거나 방향이 변할 때 0이 아니며, 단위는 m/s²이다.",
+  "category": "CONCEPT",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "자동차가 출발할 때 점점 빨라지는 것을 가속한다고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "가속도는 속도가 얼마나 빨리 바뀌는지를 나타내요. 빨라질 때도, 느려질 때도 가속도가 있어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "가속도는 일정한 시간 동안 속도가 얼마나 변했는지로 구한다. 속도–시간 그래프에서 기울기에 해당한다. 낙하하는 물체는 중력 때문에 아래쪽으로 가속된다.",
+      "equation": "a = Δv / Δt",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "가속도는 벡터이며 속도의 시간 미분이다. 등가속도 운동에서 위치·속도·가속도의 관계를 식으로 나타낼 수 있다.",
+      "equation": "v = v₀ + at",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "가속도는 속도 벡터의 시간 미분으로, 접선 성분과 법선 성분으로 나눌 수 있다. 법선 성분은 방향 변화(구심 가속도)를 만든다.",
+      "equation": "a = dv/dt",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "빠르게 움직이는 물체는 가속도가 크다.",
+      "why_wrong": "가속도는 속도의 변화율이다. 빠르게 움직여도 속도가 일정하면 가속도는 0이다.",
+      "correct_explanation": "등속 운동에서는 속도가 커도 가속도는 0이고, 정지 상태에서 출발할 때 가속도가 크다.",
+      "check_question": "고속도로를 일정한 속도로 달리는 자동차의 가속도는 얼마인가?"
+    },
+    {
+      "misconception": "느려지기만 하면 가속도가 없는 것이다.",
+      "why_wrong": "감속도 속도가 변하는 것이므로 가속도가 있는 운동이다.",
+      "correct_explanation": "속도의 변화가 있으면 가속도가 있고, 감속은 운동 방향과 반대 방향의 가속도다.",
+      "check_question": "브레이크를 밟아 멈추는 동안 가속도는 0일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "자유낙하의 '점점 빨라진다'와 뉴턴 제2법칙을 잇는 개념."
+}

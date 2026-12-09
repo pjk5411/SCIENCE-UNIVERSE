@@ -1,0 +1,59 @@
+{
+  "id": "concept-equivalence-principle",
+  "type": "concept",
+  "title": "등가원리",
+  "definition": "균일한 중력장 안에서 정지한 상태와 일정한 가속도로 움직이는 기준계가 국소적으로 구별되지 않는다는 원리. 자유낙하하는 기준계에서는 중력의 효과가 사라져 무중력처럼 보인다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "엘리베이터가 아래로 자유롭게 떨어지면 안에 있는 사람은 바닥에 닿지 않고 떠 있는 것처럼 느낀다. 중력과 가속도가 같은 효과를 내기 때문이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "관성 질량과 중력 질량이 같다는 사실이 등가원리의 근거다. 그래서 모든 물체가 같은 중력가속도로 떨어진다. 우주정거장의 무중력도 중력이 사라진 것이 아니라 함께 떨어지기 때문이다.",
+      "equation": "m_inertial = m_gravitational",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "아인슈타인은 등가원리를 출발점으로 중력을 시공간의 곡률로 설명하는 일반상대성이론을 세웠다. 약한 중력장에서는 뉴턴 중력과 같은 결과를 준다.",
+      "equation": "g_μν(x)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "등가원리의 강형과 약형 구분, 중력과 관성의 정밀 실험이 계속 검증되고 있다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "우주정거장에서는 중력이 0이기 때문에 물체가 뜬다.",
+      "why_wrong": "우주정거장에도 지구 중력이 작용한다. 정거장과 물체가 함께 자유낙하하기 때문에 서로에 대해 무중력처럼 보인다.",
+      "correct_explanation": "무중력처럼 느껴지는 것은 자유낙하 상태 때문이며 등가원리로 설명된다.",
+      "check_question": "국제우주정거장이 지구로 떨어지지 않는 까닭과 무중력은 어떤 관련이 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-halliday-fundamentals",
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "자유낙하 심화 모듈의 이론적 연결점. '무중력' 오개념 교정용."
+}

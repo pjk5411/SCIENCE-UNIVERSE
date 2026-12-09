@@ -1,0 +1,62 @@
+{
+  "id": "activity-fall-time-measure",
+  "type": "activity",
+  "title": "낙하 시간 측정",
+  "purpose": "물체의 모양과 높이에 따라 낙하 시간이 어떻게 달라지는지 측정하고, 공기저항의 영향을 확인한다.",
+  "question": "넓이가 다른 물체와 높이가 다른 낙하에서 시간은 어떻게 달라질까?",
+  "phenomenon_ids": [
+    "phen-free-fall"
+  ],
+  "concept_ids": [
+    "concept-gravitational-acceleration",
+    "concept-air-resistance",
+    "concept-mass"
+  ],
+  "levels": [
+    "elementary",
+    "middle",
+    "high"
+  ],
+  "materials": [
+    "같은 질량의 종이 두 장(펼친 것, 뭉친 것)",
+    "쇠구슬과 스티로폼 공",
+    "줄자",
+    "스마트폰 슬로모션 촬영 또는 스톱워치"
+  ],
+  "procedure": [
+    "바닥에서 1 m 높이를 표시하고, 같은 높이에서 두 물체를 동시에 놓는다.",
+    "떨어지는 모습을 슬로모션으로 촬영해 바닥에 닿는 순서를 확인한다.",
+    "종이를 펼친 것과 뭉친 것으로 같은 실험을 반복한다.",
+    "높이를 1 m, 1.5 m, 2 m로 바꾸어 낙하 시간을 세 번씩 재고 평균을 낸다."
+  ],
+  "variables": {
+    "manipulated": [
+      "물체의 겉넓이(펼친 종이/뭉친 종이)",
+      "낙하 높이"
+    ],
+    "controlled": [
+      "같은 위치에서 놓기",
+      "실내 공기 조건",
+      "같은 바닥"
+    ],
+    "measured": [
+      "낙하 시간",
+      "바닥에 닿는 순서"
+    ]
+  },
+  "observation_points": [
+    "펼친 종이는 뭉친 종이보다 늦게 떨어진다.",
+    "쇠구슬과 스티로폼 공은 같은 높이에서 거의 동시에 떨어지지만 공기저항의 영향은 다르다.",
+    "높이를 두 배로 하면 시간은 두 배가 아니라 약 1.4배가 된다."
+  ],
+  "interpretation": "겉넓이가 큰 물체는 공기저항이 커서 늦게 떨어지며, 높이와 시간의 관계는 자유낙하 모델의 h = ½gt²로 설명된다.",
+  "scientific_explanation": "공기저항이 없으면 모든 물체가 같은 가속도 g로 떨어진다. 실제 낙하에서는 저항력이 속력과 겉넓이에 따라 커져 시간이 달라진다. 높이–시간 관계가 제곱 관계인 것은 가속도가 일정하기 때문이다.",
+  "safety_notes": [
+    "사람이 지나다니는 곳을 피하고, 발밑을 확인한 뒤 물체를 떨어뜨린다.",
+    "높은 곳에 올라가 실험하지 않는다."
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "concept-evaporation",
+  "type": "concept",
+  "title": "증발",
+  "definition": "액체 표면에서 분자가 기체로 빠져나가는 현상. 끓는점보다 낮은 온도에서도 일어나며, 표면적이 넓을수록, 온도가 높을수록, 바람이 불수록 활발하다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "빨래가 마르는 것은 물이 표면에서 증발해 공기 중으로 사라지기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "증발은 액체 표면에서만 일어나고 끓는점보다 낮은 온도에서도 일어난다. 표면적이 넓거나 온도가 높으면 더 활발하다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "증발은 표면 근처에서 운동 에너지가 큰 분자가 액체를 빠져나가는 현상이다. 빠져나간 분자가 에너지를 가져가므로 남은 액체의 온도가 낮아진다(증발 냉각).",
+      "equation": "P_vap(T) < P_ext",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "증발은 액체–기체 계면에서의 분자 교환으로, 포화 증기압에 이르기 전까지 순 증발이 계속된다. 증발열은 온도와 물질에 따라 달라진다.",
+      "equation": "J = α(P_sat - P)/(2πmkT)^(1/2)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "증발과 끓음은 같은 현상이다.",
+      "why_wrong": "증발은 표면에서 끓는점 아래에서도 일어나고, 끓음은 액체 내부에서도 기포가 생기며 증기압이 외부 압력과 같을 때 일어난다.",
+      "correct_explanation": "증발은 모든 온도에서 표면에서, 끓음은 끓는점에서 액체 전체에서 일어난다.",
+      "check_question": "찬물도 증발할까, 끓을까?"
+    },
+    {
+      "misconception": "증발은 물이 끓어서 생기는 것이다.",
+      "why_wrong": "증발은 끓는점보다 훨씬 낮은 온도에서도 표면에서 일어난다.",
+      "correct_explanation": "빨래가 상온에서 마르는 것이 증발의 예이다.",
+      "check_question": "여름날 물웅덩이가 마르는 동안 물이 끓었을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-iupac-gold-book"
+  ],
+  "review_status": "DRAFT",
+  "notes": "끓음과의 대조가 핵심. 증발 냉각으로 열 개념과 연결된다."
+}

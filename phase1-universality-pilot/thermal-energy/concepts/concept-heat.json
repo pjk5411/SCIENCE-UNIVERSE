@@ -1,0 +1,63 @@
+{
+  "id": "concept-heat",
+  "type": "concept",
+  "title": "열",
+  "definition": "온도 차이가 있을 때 두 물체 사이를 이동하는 에너지. 온도가 같아지면 순수한 열의 이동은 멈춘다.",
+  "category": "CONCEPT",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "따뜻한 컵을 만지면 손이 따뜻해져요. 열이 손으로 온 거예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "열은 뜨거운 곳에서 차가운 곳으로 옮겨 가는 에너지예요. 차가운 물에 뜨거운 물을 섞으면 따뜻해져요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "열은 온도 차이가 있을 때만 이동한다. 이동한 열의 양은 질량과 물질의 비열, 온도 변화에 비례한다.",
+      "equation": "Q = mcΔT",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열은 에너지의 이동 형태이며, 가열·냉각에서 이동한 열량은 온도 변화나 상태 변화로 나타난다. 상태 변화 중에는 온도가 일정해도 열이 계속 이동한다.",
+      "equation": "Q = mcΔT, Q = mL",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "열은 온도 기울기에 의한 에너지 전달이며 열역학 제1법칙에서 Q로 표시한다. 열과 일은 모두 에너지 전달 방식이지 상태량이 아니다.",
+      "equation": "ΔU = Q - W",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "열은 물체 안에 담긴 뜨거운 물질이다.",
+      "why_wrong": "열은 칼로릭 같은 물질이 아니라 이동하는 에너지다.",
+      "correct_explanation": "물체가 가진 것은 내부 에너지이고, 열은 온도 차이로 이동하는 에너지다.",
+      "check_question": "차가운 얼음도 내부 에너지를 가지고 있을까?"
+    },
+    {
+      "misconception": "차가운 물체는 열을 전달하지 않는다.",
+      "why_wrong": "미시적으로는 양쪽에서 에너지가 교환된다. 다만 순 이동이 뜨거운 쪽에서 차가운 쪽으로 일어난다.",
+      "correct_explanation": "열평형에서도 분자 수준의 에너지 교환은 계속되지만 순 이동은 0이다.",
+      "check_question": "열평형 상태에서 두 물체 사이의 에너지 이동은 완전히 멈출까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-openstax-chemistry-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "열평형의 미시적 동적 평형과 끓음의 잠열 설명을 잇는 개념. 에너지 전달(열)과 상태량(내부 에너지)을 구분한다."
+}

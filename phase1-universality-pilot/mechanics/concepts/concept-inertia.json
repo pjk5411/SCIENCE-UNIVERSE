@@ -1,0 +1,62 @@
+{
+  "id": "concept-inertia",
+  "type": "concept",
+  "title": "관성",
+  "definition": "물체가 현재의 운동 상태를 그대로 유지하려는 성질. 알짜힘이 작용하지 않으면 정지한 물체는 정지한 채로, 움직이는 물체는 등속 직선 운동을 계속한다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "갑자기 멈춘 버스에서 몸이 앞으로 쏠려요. 몸이 계속 움직이려는 성질이 있기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "물체는 힘이 작용하지 않으면 운동 상태를 바꾸지 않는다. 이것을 관성이라고 한다. 질량이 클수록 운동 상태를 바꾸기 어렵다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "관성은 관성계에서 성립하는 원리이며 뉴턴 제1법칙으로 정식화된다. 알짜힘이 0이면 가속도가 0이다.",
+      "equation": "ΣF = 0 ⇒ a = 0",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "관성 법칙은 관성계를 정의하는 역할을 한다. 가속하는 좌표계에서는 관성력(겉보기 힘)을 도입해야 운동을 설명할 수 있다.",
+      "equation": "ΣF = 0 ⇒ a = 0",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "운동하는 물체는 힘이 계속 공급되어야 움직인다.",
+      "why_wrong": "마찰이나 공기저항이 없으면 힘 없이도 등속 직선 운동을 계속한다. 멈추는 것은 마찰 때문이다.",
+      "correct_explanation": "힘은 운동을 유지하는 것이 아니라 운동 상태를 바꾸는 원인이다.",
+      "check_question": "우주선이 엔진을 끄면 왜 계속 같은 속도로 날아갈까?"
+    },
+    {
+      "misconception": "갑자기 멈출 때 앞으로 쏠리는 것은 몸에 앞쪽으로 힘이 생겼기 때문이다.",
+      "why_wrong": "몸에 앞쪽으로 힘이 생긴 것이 아니라 몸이 원래 속도를 유지하려 하기 때문이다.",
+      "correct_explanation": "관성에 따라 몸의 속도가 갑자기 줄지 않아 앞으로 나아가는 것이다.",
+      "check_question": "급정거할 때 안전벨트가 몸을 잡아 주는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "힘과 운동에서 '힘이 있어야 운동이 유지된다'는 오개념을 차단하는 핵심 노드. 뉴턴 제1법칙은 LAW가 아니라 이 PRINCIPLE의 정식화로 두었다."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "concept-trophic-energy-flow",
+  "type": "concept",
+  "title": "생태계의 에너지 흐름",
+  "definition": "빛에너지가 광합성으로 화학 에너지가 되고, 먹이 연쇄를 따라 이동하며 각 단계에서 호흡으로 일부가 열로 방출되어 다시 빛으로 되돌아가지 않는 한 방향 흐름.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [
+    "energy-thermal",
+    "earth-space"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "식물이 만든 양분은 먹는 생물에게로 옮겨 가고, 그중 많은 에너지가 호흡과 열로 빠져나간다. 그래서 먹이 연쇄의 위로 갈수록 쓸 수 있는 에너지가 줄어든다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "생산자가 고정한 에너지가 소비자로 넘어갈 때마다 상당 부분이 호흡으로 열이 되어 빠져나간다. 에너지는 순환하지 않고 열로 흩어지므로 생태계에는 계속 빛이 공급되어야 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "영양 단계 전환 효율은 대략 10% 수준으로 알려져 있으며, 이는 먹이 사슬 길이와 개체군 구조를 제한한다. 에너지 흐름은 열역학 제2법칙과 일관된다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "에너지도 물질처럼 생태계를 순환한다.",
+      "why_wrong": "에너지는 먹이 단계를 지나며 열로 흩어져 다시 빛에너지로 돌아오지 않는다.",
+      "correct_explanation": "탄소 같은 물질은 순환하지만 에너지는 한 방향으로 흐르며 줄어든다.",
+      "check_question": "사자가 먹은 에너지는 다시 풀의 빛 에너지가 될 수 있을까?"
+    },
+    {
+      "misconception": "상위 포식자가 많을수록 생태계가 풍요롭다.",
+      "why_wrong": "에너지가 단계마다 줄어들므로 상위 단계로 갈수록 지지할 수 있는 개체 수가 줄어든다.",
+      "correct_explanation": "에너지 흐름의 한계가 영양 단계 구조를 정한다.",
+      "check_question": "먹이 사슬이 아주 길게 이어지기 어려운 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-campbell-biology",
+    "source-openstax-biology-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성·세포 호흡 확장 모듈이 공유하는 개념. 물질 순환(탄소)과 에너지 흐름을 구분하는 핵심 근거."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "concept-vapor-pressure",
+  "type": "concept",
+  "title": "증기압",
+  "definition": "밀폐된 공간에서 액체(또는 고체)가 증발해 만든 기체가 액체 표면에 가하는 압력. 일정 온도에서 액체와 증기가 동적 평형을 이룰 때의 값을 포화 증기압이라 한다.",
+  "category": "CONCEPT",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "액체 표면에서는 분자가 계속 증발한다. 밀폐된 용기에서는 증기가 쌓여 압력이 생기고, 증발하는 양과 다시 액체로 돌아오는 양이 같아지면 증기압이 일정해진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "포화 증기압은 온도가 높을수록 커진다. 액체의 증기압이 외부 압력과 같아지는 온도가 끓는점이다. 클라우지우스–클라페이론 관계로 온도 의존성을 나타낸다.",
+      "equation": "ln(P₂/P₁) = -(ΔH_vap/R)(1/T₂ - 1/T₁)",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "증기압은 상평형 곡선으로 나타나며 액체–기체 공존선을 따라 온도와 압력이 묶인다. 임계점 위에서는 액체와 기체의 구분이 사라진다.",
+      "equation": "dP/dT = ΔH_vap/(TΔV)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "증기압은 액체의 양이 많을수록 커진다.",
+      "why_wrong": "포화 증기압은 온도와 물질의 종류로 정해지며 액체의 양과는 무관하다.",
+      "correct_explanation": "같은 온도에서 같은 액체라면 양과 관계없이 증기압이 같다.",
+      "check_question": "물 한 방울과 물 한 컵의 같은 온도에서 증기압은 같을까?"
+    }
+  ],
+  "source_ids": [
+    "source-atkins-physical-chemistry",
+    "source-iupac-gold-book"
+  ],
+  "review_status": "DRAFT",
+  "notes": "끓는점의 정의(증기압 = 외부 압력)를 만드는 상태량."
+}

@@ -1,0 +1,257 @@
+{
+  "id": "phen-force-and-motion",
+  "type": "phenomenon",
+  "title": "힘과 운동",
+  "summary": "물체에 힘이 작용하면 운동 상태가 바뀌고, 힘이 없으면 원래 운동 상태를 유지하는 현상. 힘·질량·가속도의 관계와 상호작용의 대칭으로 설명한다.",
+  "primary_domain": "force-motion",
+  "secondary_domains": [
+    "energy-thermal"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "observation_conditions": [
+    "수레나 공을 밀고 당기며 운동이 달라지는 모습을 볼 때",
+    "버스가 출발하거나 멈출 때 몸이 뒤로 또는 앞으로 쏠리는 상황",
+    "벽을 밀거나 공을 차서 서로 밀어내는 상황"
+  ],
+  "safety_notes": [
+    "수레·공 실험은 주변 사람과 부딪히지 않는 넓은 곳에서 한다.",
+    "달리는 중 갑자기 방향을 바꾸지 않는다."
+  ],
+  "start_module_id": "mod-force-motion-observe",
+  "modules": [
+    {
+      "id": "mod-force-motion-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-force-motion-question"
+      ],
+      "title": "밀고 당기기 관찰하기",
+      "learner_prompt": "수레를 살짝 밀면 어떻게 움직이나요? 세게 밀면? 무거운 수레와 가벼운 수레를 같은 힘으로 밀면 무엇이 달라지나요? 버스가 갑자기 출발할 때 몸은 어느 쪽으로 쏠리나요?",
+      "concept_ids": [
+        "concept-force",
+        "concept-inertia"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-force-motion-inertia",
+        "mod-force-motion-second-law",
+        "mod-force-motion-third-law"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "힘과 운동에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-rest",
+          "label": "가만히 있는 물체는 왜 계속 가만히 있을까?",
+          "target_id": "mod-force-motion-inertia"
+        },
+        {
+          "option_id": "opt-push",
+          "label": "세게 밀면 왜 더 빨리 빨라질까?",
+          "target_id": "mod-force-motion-second-law"
+        },
+        {
+          "option_id": "opt-wall",
+          "label": "벽을 밀면 왜 내가 뒤로 밀릴까?",
+          "target_id": "mod-force-motion-third-law"
+        }
+      ]
+    },
+    {
+      "id": "mod-force-motion-inertia",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-force-motion-experiment"
+      ],
+      "title": "힘이 없으면 운동 상태가 유지된다",
+      "learner_prompt": "알짜힘이 0이면 물체의 속도는 변하지 않습니다. 정지한 물체는 계속 정지해 있고, 움직이는 물체는 같은 속도와 방향으로 계속 움직입니다. 이것이 관성입니다. 일상에서 운동이 멈추는 것은 마찰이나 공기저항이 있기 때문이며, 힘이 운동을 유지해 주기 때문이 아닙니다.",
+      "concept_ids": [
+        "concept-inertia",
+        "concept-velocity",
+        "concept-mass"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-second-law",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-force-motion-experiment"
+      ],
+      "title": "힘·질량·가속도의 관계",
+      "learner_prompt": "알짜힘이 클수록 가속도가 커지고, 질량이 클수록 같은 힘에서 가속도가 작습니다. 이 관계가 뉴턴 제2법칙입니다. 이 법칙은 관성계에서 성립하며, 질량이 변하지 않을 때 F = ma로 씁니다. 힘의 단위 N은 1 kg의 물체에 1 m/s²의 가속도를 주는 힘입니다.",
+      "concept_ids": [
+        "concept-force",
+        "concept-mass",
+        "concept-acceleration",
+        "concept-newton-second-law"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-third-law",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-force-motion-experiment"
+      ],
+      "title": "주고받는 힘",
+      "learner_prompt": "내가 벽을 미는 만큼 벽도 나를 밉니다. 두 힘은 크기가 같고 방향이 반대이며, 서로 다른 물체에 작용합니다. 그래서 한 물체의 알짜힘에서 상쇄되지 않습니다. 로켓이 가스를 뒤로 내보내며 앞으로 가는 것도 같은 원리입니다.",
+      "concept_ids": [
+        "concept-newton-third-law",
+        "concept-force"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-experiment",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-force-motion-deep-question"
+      ],
+      "title": "힘과 가속도 재어 보기",
+      "learner_prompt": "수레를 용수철저울로 당기며 힘의 크기를 바꾸고, 같은 거리를 지나는 데 걸리는 시간을 재 보세요. 수레에 추를 더해 질량을 바꾸면 같은 힘에서 가속도가 어떻게 달라지나요?",
+      "concept_ids": [
+        "concept-force",
+        "concept-acceleration",
+        "concept-newton-second-law"
+      ],
+      "activity_ids": [
+        "activity-cart-force-measure"
+      ]
+    },
+    {
+      "id": "mod-force-motion-deep-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 70,
+      "next_ids": [
+        "mod-force-motion-space",
+        "mod-force-motion-safety"
+      ],
+      "title": "더 깊이 들어가기",
+      "learner_prompt": "어느 쪽을 더 알고 싶나요?",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-space",
+          "label": "우주에서는 힘을 주지 않아도 왜 계속 움직일까?",
+          "target_id": "mod-force-motion-space"
+        },
+        {
+          "option_id": "opt-safety",
+          "label": "급정거할 때 안전벨트는 왜 필요할까?",
+          "target_id": "mod-force-motion-safety"
+        }
+      ]
+    },
+    {
+      "id": "mod-force-motion-space",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-force-motion-extension"
+      ],
+      "title": "관성계와 우주에서의 운동",
+      "learner_prompt": "관성 법칙이 성립하는 기준계를 관성계라고 합니다. 우주 공간에서 한 번 민 물체는 저항이 거의 없어 같은 속도로 계속 날아갑니다. 반대로 가속하는 우주선 안에서는 물체가 뒤로 밀리는 것처럼 보이는데, 이때는 관성력이라는 겉보기 힘을 도입해 설명합니다.",
+      "concept_ids": [
+        "concept-inertia",
+        "concept-velocity",
+        "concept-newton-second-law"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-safety",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-force-motion-extension"
+      ],
+      "title": "관성과 안전",
+      "learner_prompt": "급정거하면 몸은 원래 속도를 유지하려 하므로 앞으로 나아가려 합니다. 안전벨트는 몸에 작용하는 힘을 넓은 면적으로 나누고, 멈추는 시간을 늘려 충격을 줄입니다. 에어백도 같은 목적으로 충돌 시간을 늘립니다.",
+      "concept_ids": [
+        "concept-inertia",
+        "concept-force"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-force-motion-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "힘이 한 일과 에너지",
+      "learner_prompt": "힘이 물체를 움직이면 일을 한 것이고, 그만큼 물체의 에너지가 바뀝니다. 마찰이 없으면 운동 에너지는 줄지 않고, 마찰이 있으면 열로 바뀝니다. 힘과 운동의 설명이 에너지 보존과 어떻게 이어지는지 살펴보세요.",
+      "concept_ids": [
+        "concept-force",
+        "concept-energy-conservation"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "물건을 밀면 움직여요. 세게 밀수록 더 빨리 움직여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "힘은 물체를 밀거나 당기는 것이에요. 힘을 받으면 물체의 빠르기나 방향이 바뀌어요. 힘을 주지 않으면 원래대로 계속 움직이려고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "힘은 크기와 방향을 가진다. 알짜힘이 0이면 운동 상태가 변하지 않고(관성), 알짜힘이 있으면 가속도가 생긴다. 힘을 주는 쪽은 받는 쪽으로부터 같은 크기의 반대 힘을 받는다.",
+      "equation": "F = ma",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "뉴턴 제1법칙은 관성계를 전제로 하고, 제2법칙은 알짜힘과 가속도의 관계를 정량화하며, 제3법칙은 상호작용의 대칭을 말한다. 마찰이 없는 이상적 상황과 실제 상황을 구분해야 한다.",
+      "equation": "ΣF = ma, F_AB = -F_BA",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "힘은 운동량의 시간 변화율이며, 관성계가 아닌 기준계에서는 관성력이 필요하다. 힘이 한 일은 운동 에너지 변화와 연결되고, 마찰이 있으면 역학적 에너지가 열로 전환된다.",
+      "equation": "F = dp/dt, W = ΔK",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "라그랑주·해밀턴 역학은 힘을 퍼텐셜의 기울기로 다루며, 대칭성과 보존 법칙을 연결한다. 상대론적 영역에서는 4-힘으로 확장한다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [
+    "activity-cart-force-measure"
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "확장 모듈이 energy-conservation(주 영역 energy-thermal)을 참조하므로 secondary_domains에 energy-thermal을 두었다. '힘이 있어야 운동이 유지된다'는 오개념을 관성 모듈과 개념 노드에서 차단한다."
+}

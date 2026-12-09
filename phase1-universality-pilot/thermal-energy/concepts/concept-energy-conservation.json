@@ -1,0 +1,68 @@
+{
+  "id": "concept-energy-conservation",
+  "type": "concept",
+  "title": "에너지 보존 법칙(열역학 제1법칙)",
+  "definition": "고립계의 전체 에너지는 변하지 않으며, 열과 일로 전달된 에너지는 계의 내부 에너지 변화로 나타난다는, 실험적으로 검증된 규칙적 관계.",
+  "category": "LAW",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "force-motion",
+    "life-complex-system"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "에너지는 없어지지 않고 다른 모습으로 바뀌어요. 전기로 물을 데우면 열이 돼요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "에너지는 형태를 바꿀 수 있지만 새로 생기거나 사라지지 않는다. 열을 잃은 물체가 있으면 다른 물체가 그만큼 열을 얻는다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열역학 제1법칙은 계에 들어온 열에서 계가 한 일을 빼면 내부 에너지가 그만큼 변한다는 관계다. 에너지 보존은 총량에 대한 것이며, 에너지가 이동하는 방향과 이용 가능성은 제2법칙이 정한다.",
+      "equation": "ΔU = Q - W",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "내부 에너지는 상태량이고 열과 일은 경로에 따라 달라지는 전달량이다. 생명체에서도 세포 호흡에서 방출된 화학 에너지가 ATP와 열로 전환되며 총 에너지는 보존된다.",
+      "equation": "dU = δQ - δW",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "에너지는 보존되므로 언제나 다시 쓸 수 있다.",
+      "why_wrong": "총량은 보존되지만 열로 흩어진 에너지는 모두 일로 되돌릴 수 없다. 제2법칙이 방향을 정한다.",
+      "correct_explanation": "에너지 보존과 에너지의 이용 가능성(엔트로피)은 별개의 법칙이다.",
+      "check_question": "선풍기를 돌려 만든 바람으로 다시 선풍기를 돌릴 수 있을까?"
+    },
+    {
+      "misconception": "운동하는 물체는 에너지를 새로 만들어 낸다.",
+      "why_wrong": "다른 형태의 에너지가 운동 에너지로 바뀐 것이다.",
+      "correct_explanation": "낙하하는 물체는 위치 에너지가 운동 에너지로 바뀌는 것이며 총 에너지는 보존된다.",
+      "check_question": "굴러 내려오는 공의 운동 에너지는 어디서 왔을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "열평형·끓음·광합성·세포 호흡에서 공유한다. 에너지 보존(총량)과 에너지 전달(열·일)을 구분해 서술했다."
+}

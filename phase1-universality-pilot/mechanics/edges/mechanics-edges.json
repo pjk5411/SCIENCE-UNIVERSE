@@ -1,0 +1,191 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "edges": [
+    {
+      "id": "edge-gravity-free-fall",
+      "type": "edge",
+      "source_id": "concept-gravity",
+      "target_id": "phen-free-fall",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 지구가 물체를 아래로 당기는 중력이 낙하 운동을 일으키는 힘이다. 공기저항이 없을 때 이 힘이 유일한 원인이다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-newton-second-law-free-fall",
+      "type": "edge",
+      "source_id": "concept-newton-second-law",
+      "target_id": "phen-free-fall",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: F = ma에서 중력 F = mg를 넣으면 a = g가 되어 질량이 약분된다. 무거운 물체와 가벼운 물체가 같은 가속도로 떨어지는 이유를 정량적으로 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-gravitational-acceleration-free-fall",
+      "type": "edge",
+      "source_id": "concept-gravitational-acceleration",
+      "target_id": "phen-free-fall",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 지표 근처에서 낙하 가속도가 약 9.8 m/s²로 일정하다는 사실이 속도와 낙하 거리의 시간 변화를 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-nist-cuu"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-free-fall-model-free-fall",
+      "type": "edge",
+      "source_id": "concept-free-fall-model",
+      "target_id": "phen-free-fall",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 공기저항을 무시하는 이상화가 실제 낙하에서 관찰되는 '동시에 떨어짐'의 조건을 규정한다. 동시에 이 모델의 한계(종단속도)도 함께 드러낸다.",
+      "conditions": [],
+      "source_ids": [
+        "source-halliday-fundamentals"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-air-resistance-free-fall",
+      "type": "edge",
+      "source_id": "concept-air-resistance",
+      "target_id": "phen-free-fall",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 실제 낙하에서 모양과 겉넓이에 따라 떨어지는 시간이 달라지는 부분을 설명한다. 이상화된 자유낙하와 실제 낙하의 차이를 만든다.",
+      "conditions": [],
+      "source_ids": [
+        "source-halliday-fundamentals"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-newton-second-law-force-and-motion",
+      "type": "edge",
+      "source_id": "concept-newton-second-law",
+      "target_id": "phen-force-and-motion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 알짜힘·질량·가속도의 관계를 정량화해, 같은 힘에서 질량이 클수록 가속도가 작아지는 관찰을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-inertia-force-and-motion",
+      "type": "edge",
+      "source_id": "concept-inertia",
+      "target_id": "phen-force-and-motion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 힘이 없을 때 운동 상태가 유지되는 부분을 설명한다. '운동에는 힘이 계속 필요하다'는 오개념을 바로잡는 역할을 맡는다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-newton-third-law-force-and-motion",
+      "type": "edge",
+      "source_id": "concept-newton-third-law",
+      "target_id": "phen-force-and-motion",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 두 물체가 힘을 주고받는 상황(벽 밀기, 로켓)에서 두 힘의 크기가 같고 방향이 반대인 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-force-acceleration",
+      "type": "edge",
+      "source_id": "concept-force",
+      "target_id": "concept-acceleration",
+      "relation_type": "CAUSES",
+      "description": "알짜힘이 물체의 가속도를 일으킨다. 힘의 방향과 가속도의 방향이 같다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-gravity-gravitational-acceleration",
+      "type": "edge",
+      "source_id": "concept-gravity",
+      "target_id": "concept-gravitational-acceleration",
+      "relation_type": "CAUSES",
+      "description": "지구의 중력이 지표 근처 물체에 중력가속도를 준다. g는 단위 질량당 중력으로 볼 수 있다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-college-physics-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-velocity-acceleration",
+      "type": "edge",
+      "source_id": "concept-velocity",
+      "target_id": "concept-acceleration",
+      "relation_type": "PREREQUISITE",
+      "description": "가속도는 속도의 변화율이므로 속도 개념을 먼저 이해해야 한다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-force-newton-second-law",
+      "type": "edge",
+      "source_id": "concept-force",
+      "target_id": "concept-newton-second-law",
+      "relation_type": "PREREQUISITE",
+      "description": "힘의 합성과 알짜힘을 알아야 제2법칙의 식을 읽을 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-mass-newton-second-law",
+      "type": "edge",
+      "source_id": "concept-mass",
+      "target_id": "concept-newton-second-law",
+      "relation_type": "PREREQUISITE",
+      "description": "질량이 관성의 크기라는 것을 알아야 가속도와의 반비례 관계를 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-acceleration-newton-second-law",
+      "type": "edge",
+      "source_id": "concept-acceleration",
+      "target_id": "concept-newton-second-law",
+      "relation_type": "PREREQUISITE",
+      "description": "가속도가 무엇인지 알아야 힘과의 관계를 세울 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-air-resistance-free-fall-model",
+      "type": "edge",
+      "source_id": "concept-air-resistance",
+      "target_id": "concept-free-fall-model",
+      "relation_type": "PREREQUISITE",
+      "description": "공기저항을 알아야 '무시한다'는 이상화가 무엇을 버린 모델인지 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    }
+  ]
+}

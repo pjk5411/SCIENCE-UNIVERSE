@@ -1,0 +1,66 @@
+{
+  "id": "concept-oxygen",
+  "type": "concept",
+  "title": "산소",
+  "definition": "산소 원자 두 개로 이루어진 분자 O₂. 광합성의 명반응에서 물이 분해되어 발생하며, 세포 호흡에서 최종 전자 수용체로 쓰인다.",
+  "category": "OBJECT",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [
+    "life-complex-system",
+    "earth-space"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "우리가 숨 쉬는 공기에 들어 있는 기체예요. 식물은 빛을 받으면 산소를 내보내요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "산소는 사람과 동물이 숨 쉬는 데 필요한 기체다. 광합성에서 물이 분해될 때 산소가 생기고, 세포 호흡에서 산소가 쓰인다.",
+      "equation": "O₂",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "광합성에서 발생하는 산소는 이산화탄소가 아니라 물에서 온다. 세포 호흡에서는 산소가 전자전달계의 최종 전자 수용체로 쓰여 물이 된다.",
+      "equation": "2H₂O → O₂ + 4H⁺ + 4e⁻",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "산소 발생의 기원이 물이라는 것은 ¹⁸O 표지 실험으로 확인되었다. 호흡 사슬에서 산소는 복합체 IV에서 전자를 받아 물로 환원된다.",
+      "equation": "O₂ + 4e⁻ + 4H⁺ → 2H₂O",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "광합성에서 나오는 산소는 이산화탄소에서 온다.",
+      "why_wrong": "산소는 물의 광분해에서 나온다. 이산화탄소의 산소는 포도당 등 유기물로 들어간다.",
+      "correct_explanation": "동위원소 표지 실험으로 산소의 기원이 물임이 밝혀졌다.",
+      "check_question": "광합성에서 산소의 기원이 물인지 이산화탄소인지 어떻게 확인할 수 있을까?"
+    },
+    {
+      "misconception": "산소는 식물만 만든다.",
+      "why_wrong": "남세균과 조류, 물속 식물성 플랑크톤도 광합성으로 산소를 만든다.",
+      "correct_explanation": "광합성을 하는 생물은 모두 산소를 발생시킨다.",
+      "check_question": "바다의 산소는 주로 무엇이 만들까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성과 세포 호흡을 잇는 물질 노드. 산소 기원 오개념을 명시적으로 다룬다."
+}

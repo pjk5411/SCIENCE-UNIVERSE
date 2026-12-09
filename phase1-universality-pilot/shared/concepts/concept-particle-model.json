@@ -1,0 +1,65 @@
+{
+  "id": "concept-particle-model",
+  "type": "concept",
+  "title": "입자 모델",
+  "definition": "물질을 눈에 보이지 않는 작은 입자(원자·분자·이온)의 모임으로 보고, 입자의 배열과 운동으로 물질의 성질을 단순화해 설명하는 모델.",
+  "category": "MODEL",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-scale-proportion"
+  ],
+  "scientific_status": "STANDARD_MODEL",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "모든 물질은 아주 작은 알갱이로 되어 있어요. 물도 작은 물 입자가 모인 것이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "입자 모델에서는 물질을 작은 입자로 보고, 입자의 배열과 운동으로 고체·액체·기체의 차이를 설명한다. 입자 사이에는 빈 공간이 있다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "입자 모델은 입자의 운동 에너지와 상호작용으로 상태 변화와 압력을 설명한다. 입자 자체의 크기와 입자 사이 거리를 구분해야 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "입자 모델은 통계역학과 양자역학으로 정교화된다. 고전적 입자 모델은 원자·분자 규모에서 성립하지만, 전자와 같은 양자 입자는 파동성을 함께 가진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "입자는 눈에 보이는 작은 공 같은 것이다.",
+      "why_wrong": "입자 모델의 '공'은 이해를 돕는 단순화이며, 실제 분자는 결합과 전자 구름을 가진 구조다.",
+      "correct_explanation": "입자 모델은 계산과 설명을 위한 표준적 단순화 모델이다.",
+      "check_question": "물 분자를 실제 공처럼 딱딱한 구로 볼 수 있을까?"
+    },
+    {
+      "misconception": "입자 사이에는 아무것도 없다.",
+      "why_wrong": "입자 사이에는 빈 공간과 상호작용이 있다. 그 거리가 물질의 부피와 상태를 정한다.",
+      "correct_explanation": "입자 사이 거리가 늘어나면 부피가 커진다(열팽창).",
+      "check_question": "물이 얼 때 부피가 늘어나는 것을 입자 모델로 어떻게 설명할까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "열·생명과학 6개 현상에서 공유하는 MODEL. 06 스키마에서 MODEL은 STANDARD_MODEL/APPROXIMATION이어야 한다."
+}

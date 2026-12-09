@@ -1,0 +1,72 @@
+{
+  "id": "concept-force",
+  "type": "concept",
+  "title": "힘",
+  "definition": "두 물체 사이의 상호작용으로, 물체의 운동 상태나 모양을 바꾸는 원인을 크기와 방향으로 나타낸 벡터량. 단위는 뉴턴(N)이다.",
+  "category": "CONCEPT",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "손으로 밀면 물건이 움직여요. 미는 것이 힘이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "힘은 물체를 밀거나 당기는 것이에요. 세게 밀수록 물체는 더 빨리 움직여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "힘은 크기와 방향을 가진다. 여러 힘이 한 물체에 작용하면 합쳐진 알짜힘이 운동을 결정한다. 힘의 단위는 N이다.",
+      "equation": null,
+      "analogy": {
+        "text": "힘은 물체를 미는 화살표로 나타낼 수 있다.",
+        "matched_aspects": [
+          "크기와 방향을 함께 나타낸다",
+          "여러 힘을 화살표로 합칠 수 있다"
+        ],
+        "limits": [
+          "화살표는 힘의 작용점과 주변 물체와의 상호작용을 충분히 보여 주지 못한다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "힘은 물체의 운동 상태를 바꾸는 상호작용이며, 알짜힘이 0이면 운동 상태가 변하지 않는다. 힘의 합성은 벡터 합으로 계산한다.",
+      "equation": "ΣF = ma",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "힘은 운동량의 시간 변화율로 정의되는 벡터다. 접촉력과 장을 통한 힘(중력·전자기력)은 근본 상호작용의 발현으로 이해한다.",
+      "equation": "F = dp/dt",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "힘은 물체 안에 저장되어 있는 것이다.",
+      "why_wrong": "힘은 물체 사이의 상호작용이며, 홀로 있는 물체는 힘을 '가지고' 있지 않다.",
+      "correct_explanation": "힘은 항상 다른 물체와의 상호작용으로 나타나며, 작용점과 방향이 있다.",
+      "check_question": "공중에 떠 있는 공에 작용하는 힘은 무엇인가?"
+    },
+    {
+      "misconception": "운동하려면 계속 힘이 필요하다.",
+      "why_wrong": "마찰이 없는 한, 운동 상태를 유지하는 데 힘이 필요하지 않다. 힘은 운동 상태를 바꾸는 데 필요하다.",
+      "correct_explanation": "힘이 없으면 물체는 등속 직선 운동을 계속한다(관성).",
+      "check_question": "우주 공간에서 한 번 민 물체는 왜 계속 움직일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "OBJECT가 아니라 CONCEPT(물리량)로 분류한 사례. 힘은 실체가 아니라 상호작용의 정량적 표현이다."
+}

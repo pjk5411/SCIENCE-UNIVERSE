@@ -1,0 +1,67 @@
+{
+  "id": "concept-carbon-cycle",
+  "type": "concept",
+  "title": "탄소 순환",
+  "definition": "탄소가 대기·바다·생물·지권 사이를 오가는 지구 규모의 순환. 광합성이 대기 탄소를 유기물로 고정하고, 호흡·분해·연소가 다시 대기로 돌려보낸다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "earth-space",
+  "secondary_domains": [
+    "life-complex-system"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "식물과 동물이 숨을 쉬고 자라면서 탄소가 공기와 몸 사이를 계속 오가요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "식물은 광합성으로 공기의 이산화탄소를 받아들이고, 동물과 식물은 호흡으로 이산화탄소를 내보낸다. 탄소는 생물과 대기를 계속 돌아다닌다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "탄소 순환은 광합성·호흡·분해·연소·해수 용해가 연결된 순환이다. 물질은 순환하지만 이 과정을 움직이는 에너지는 한 방향으로 흐른다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "총일차생산과 생태계 호흡의 차이가 순 탄소 수지를 정한다. 인위적 배출은 순환의 균형을 바꾸며, 탄소 동위원소로 경로를 추적한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "탄소 순환은 물질과 에너지가 함께 순환한다.",
+      "why_wrong": "탄소 원자는 순환하지만 빛·화학 에너지는 순환하지 않고 열로 흩어진다.",
+      "correct_explanation": "물질은 순환하고 에너지는 흐른다. 두 개념을 구분해야 한다.",
+      "check_question": "광합성과 호흡에서 탄소와 에너지는 각각 어떻게 이동할까?"
+    },
+    {
+      "misconception": "식물이 탄소를 없앤다.",
+      "why_wrong": "식물은 탄소를 유기물로 고정할 뿐 없애지 않는다.",
+      "correct_explanation": "탄소는 형태를 바꾸며 순환한다.",
+      "check_question": "광합성으로 사라진 이산화탄소의 탄소는 어디로 갔을까?"
+    }
+  ],
+  "source_ids": [
+    "source-ipcc-ar6-wg1-ch5",
+    "source-openstax-biology-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "earth-space 주 영역 개념. 보조 영역 life-complex-system과 함께, 7주제가 지구 규모 현상과 연결되는 사례다."
+}

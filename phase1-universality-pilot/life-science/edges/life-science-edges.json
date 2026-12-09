@@ -1,0 +1,193 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "edges": [
+    {
+      "id": "edge-light-absorption-photosynthesis",
+      "type": "edge",
+      "source_id": "concept-light-absorption",
+      "target_id": "phen-photosynthesis",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 어떤 파장의 빛이 흡수되어 광합성이 시작되는지, 잎이 초록색으로 보이는 이유를 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-light-reaction-photosynthesis",
+      "type": "edge",
+      "source_id": "concept-light-reaction",
+      "target_id": "phen-photosynthesis",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 물이 분해되어 산소가 발생하고 ATP·NADPH가 만들어지는 단계를 설명한다. 산소의 기원이 물이라는 점을 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-calvin-cycle-photosynthesis",
+      "type": "edge",
+      "source_id": "concept-calvin-cycle",
+      "target_id": "phen-photosynthesis",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 이산화탄소의 탄소가 당으로 고정되는 단계와, ATP·NADPH가 쓰이는 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-diffusion-photosynthesis",
+      "type": "edge",
+      "source_id": "concept-diffusion",
+      "target_id": "phen-photosynthesis",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 기공을 통한 이산화탄소의 유입과 산소의 배출이 농도 차이에 따른 확산으로 일어나는 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-glycolysis-cellular-respiration",
+      "type": "edge",
+      "source_id": "concept-glycolysis",
+      "target_id": "phen-cellular-respiration",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 산소 없이도 세포질에서 포도당이 분해되어 ATP가 만들어지는 첫 단계를 설명한다. 미토콘드리아가 없는 세포에서도 호흡이 가능한 근거다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-citric-acid-cycle-cellular-respiration",
+      "type": "edge",
+      "source_id": "concept-citric-acid-cycle",
+      "target_id": "phen-cellular-respiration",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 미토콘드리아 기질에서 이산화탄소가 발생하고 전자 운반 분자가 만들어지는 단계를 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-electron-transport-chain-cellular-respiration",
+      "type": "edge",
+      "source_id": "concept-electron-transport-chain",
+      "target_id": "phen-cellular-respiration",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 산소가 최종 전자 수용체로 쓰이고, 양성자 기울기로 ATP가 대량 생산되며 열이 방출되는 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-energy-conservation-cellular-respiration",
+      "type": "edge",
+      "source_id": "concept-energy-conservation",
+      "target_id": "phen-cellular-respiration",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 포도당의 화학 에너지가 사라지지 않고 ATP와 열로 전환되며 총 에너지가 보존된다는 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-second-law-cellular-respiration",
+      "type": "edge",
+      "source_id": "concept-second-law",
+      "target_id": "phen-cellular-respiration",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 세포 호흡에서 에너지의 일부가 반드시 열로 방출되어 전체 엔트로피가 늘어나는 부분을 설명한다. 생명체가 제2법칙을 어기지 않는 이유를 제공한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-atkins-physical-chemistry"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-cell-chloroplast",
+      "type": "edge",
+      "source_id": "concept-cell",
+      "target_id": "concept-chloroplast",
+      "relation_type": "COMPOSED_OF",
+      "description": "식물 세포는 여러 세포 소기관으로 이루어지며, 엽록체는 그 구성 요소 중 하나다. 세포 전체가 엽록체만으로 이루어지는 것은 아니다.",
+      "conditions": [],
+      "source_ids": [
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-cell-mitochondrion",
+      "type": "edge",
+      "source_id": "concept-cell",
+      "target_id": "concept-mitochondrion",
+      "relation_type": "COMPOSED_OF",
+      "description": "진핵세포는 여러 세포 소기관으로 이루어지며, 미토콘드리아는 그 구성 요소 중 하나다. 원핵세포에는 미토콘드리아가 없다.",
+      "conditions": [],
+      "source_ids": [
+        "source-campbell-biology"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-light-absorption-light-reaction",
+      "type": "edge",
+      "source_id": "concept-light-absorption",
+      "target_id": "concept-light-reaction",
+      "relation_type": "PREREQUISITE",
+      "description": "빛을 흡수해 전자가 들뜨는 과정을 알아야 명반응의 전자전달을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-carbon-dioxide-calvin-cycle",
+      "type": "edge",
+      "source_id": "concept-carbon-dioxide",
+      "target_id": "concept-calvin-cycle",
+      "relation_type": "PREREQUISITE",
+      "description": "이산화탄소가 어떤 분자인지 알아야 탄소 고정을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-activation-energy-enzyme",
+      "type": "edge",
+      "source_id": "concept-activation-energy",
+      "target_id": "concept-enzyme",
+      "relation_type": "PREREQUISITE",
+      "description": "활성화 에너지 개념이 있어야 효소가 반응 속도를 높이는 방식을 이해할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-carbon-cycle-trophic-energy-flow",
+      "type": "edge",
+      "source_id": "concept-carbon-cycle",
+      "target_id": "concept-trophic-energy-flow",
+      "relation_type": "PREREQUISITE",
+      "description": "탄소의 물질 순환을 이해한 뒤에 물질 순환과 에너지 흐름의 차이를 구분할 수 있다.",
+      "conditions": [],
+      "source_ids": [],
+      "review_status": "DRAFT"
+    }
+  ]
+}

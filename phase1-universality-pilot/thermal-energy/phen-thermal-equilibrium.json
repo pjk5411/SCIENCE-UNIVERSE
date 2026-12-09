@@ -1,0 +1,257 @@
+{
+  "id": "phen-thermal-equilibrium",
+  "type": "phenomenon",
+  "title": "뜨거운 물과 찬물을 섞으면",
+  "summary": "온도가 다른 두 물체가 접촉하면 열이 이동해 결국 같은 온도가 되는 현상. 겉으로는 변화가 멈춘 것처럼 보이지만 미시적으로는 양방향 에너지 교환이 계속되는 동적 평형이다.",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic",
+    "life-complex-system"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "observation_conditions": [
+    "뜨거운 물과 찬물을 한 컵에 섞고 온도계로 시간에 따른 온도를 재는 상황",
+    "차가운 쇠숟가락을 뜨거운 국에 넣었을 때 손잡이의 온도가 변하는 상황",
+    "체온계를 몸에 오래 대고 있을 때 눈금이 더 이상 변하지 않는 상황"
+  ],
+  "safety_notes": [
+    "뜨거운 물을 다룰 때 화상을 입지 않도록 주의하고, 유리컵이 깨지지 않게 한다.",
+    "온도계를 세게 흔들거나 높은 곳에서 떨어뜨리지 않는다."
+  ],
+  "start_module_id": "mod-equilibrium-observe",
+  "modules": [
+    {
+      "id": "mod-equilibrium-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-equilibrium-question"
+      ],
+      "title": "섞은 뒤 온도 관찰하기",
+      "learner_prompt": "뜨거운 물과 찬물을 섞고 1분마다 온도를 재 보세요. 두 물의 온도는 어떻게 변하나요? 언제쯤 변하지 않게 되나요? 최종 온도는 처음 두 온도의 중간일까요?",
+      "concept_ids": [
+        "concept-temperature",
+        "concept-heat"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-equilibrium-conduction",
+        "mod-equilibrium-mixing",
+        "mod-equilibrium-dynamic"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "열평형에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-flow",
+          "label": "열은 어떻게 이동할까?",
+          "target_id": "mod-equilibrium-conduction"
+        },
+        {
+          "option_id": "opt-final",
+          "label": "최종 온도는 무엇으로 정해질까?",
+          "target_id": "mod-equilibrium-mixing"
+        },
+        {
+          "option_id": "opt-micro",
+          "label": "온도가 같아지면 입자는 멈출까?",
+          "target_id": "mod-equilibrium-dynamic"
+        }
+      ]
+    },
+    {
+      "id": "mod-equilibrium-conduction",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-equilibrium-experiment"
+      ],
+      "title": "열은 온도차가 있을 때만 이동한다",
+      "learner_prompt": "열은 온도가 높은 곳에서 낮은 곳으로 이동합니다. 접촉한 고체에서는 입자의 충돌로 에너지가 전달되는 열전도가 일어나고, 물질 자체가 이동하지는 않습니다. 온도가 같아지면 순수한 열의 이동이 멈춥니다.",
+      "concept_ids": [
+        "concept-heat",
+        "concept-thermal-conduction",
+        "concept-temperature"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-mixing",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-equilibrium-experiment"
+      ],
+      "title": "최종 온도를 정하는 것",
+      "learner_prompt": "잃은 열과 얻은 열의 양이 같다는 에너지 보존으로 최종 온도를 계산할 수 있습니다. 질량이 같아도 비열이 다르면 최종 온도가 달라집니다. 같은 온도여도 양이 많은 쪽이 가진 내부 에너지는 더 큽니다.",
+      "concept_ids": [
+        "concept-heat",
+        "concept-energy-conservation",
+        "concept-temperature"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-dynamic",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-equilibrium-experiment"
+      ],
+      "title": "동적 평형이라는 것",
+      "learner_prompt": "온도가 같아져도 입자는 계속 움직입니다. 온도가 높던 쪽에서는 에너지를 잃고 낮던 쪽에서는 얻는 충돌이 계속 일어나며, 양쪽의 평균 운동 에너지가 같아져 주고받는 비율이 균형을 이룹니다. 겉으로 변하지 않는 것은 정지가 아니라 균형입니다.",
+      "concept_ids": [
+        "concept-thermal-equilibrium",
+        "concept-temperature",
+        "concept-kinetic-molecular-theory",
+        "concept-particle-model"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-experiment",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-equilibrium-deep-question"
+      ],
+      "title": "혼합 온도 예측해 보기",
+      "learner_prompt": "질량과 처음 온도를 바꾸어 두 물을 섞고, 열량 보존으로 최종 온도를 미리 계산한 뒤 측정값과 비교해 보세요. 차이가 나면 열손실을 어떻게 고려할지 생각해 보세요.",
+      "concept_ids": [
+        "concept-heat",
+        "concept-temperature",
+        "concept-thermal-equilibrium"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-deep-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 70,
+      "next_ids": [
+        "mod-equilibrium-second-law",
+        "mod-equilibrium-life"
+      ],
+      "title": "더 깊이 들어가기",
+      "learner_prompt": "어느 쪽을 더 알고 싶나요?",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-reverse",
+          "label": "왜 저절로 반대로는 되지 않을까?",
+          "target_id": "mod-equilibrium-second-law"
+        },
+        {
+          "option_id": "opt-body",
+          "label": "사람 몸은 왜 같은 온도를 유지할까?",
+          "target_id": "mod-equilibrium-life"
+        }
+      ]
+    },
+    {
+      "id": "mod-equilibrium-second-law",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-equilibrium-extension"
+      ],
+      "title": "되돌릴 수 없는 방향",
+      "learner_prompt": "에너지는 보존되지만, 한 번 섞인 온도는 저절로 다시 뜨거운 물과 찬물로 갈라지지 않습니다. 엔트로피가 줄지 않는다는 열역학 제2법칙이 자연에서 일어나는 변화의 방향을 정합니다. 냉장고가 물을 차갑게 유지하려면 외부에서 일을 해 주어야 하는 것도 같은 이유입니다.",
+      "concept_ids": [
+        "concept-second-law",
+        "concept-heat",
+        "concept-thermal-equilibrium"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-life",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-equilibrium-extension"
+      ],
+      "title": "몸속의 열평형과 다른 점",
+      "learner_prompt": "사람은 체온을 일정하게 유지하지만 열평형처럼 주변과 같은 온도가 되지는 않습니다. 에너지를 써서 조절하는 항상성입니다. 열평형은 에너지 교환이 균형을 이룬 수동적 상태이고, 항상성은 능동적으로 목표 범위를 유지하는 조절입니다. 둘 다 '동적 평형'으로 비유할 수 있지만 작동 방식은 다릅니다.",
+      "concept_ids": [
+        "concept-homeostasis",
+        "concept-thermal-equilibrium",
+        "concept-temperature"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-equilibrium-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "보온병과 온도계",
+      "learner_prompt": "보온병은 전도·대류·복사를 줄여 열평형으로 가는 속도를 늦춥니다. 온도계는 온도계와 대상이 열평형에 이르는 성질을 이용합니다. 단열, 축열, 열교환기도 같은 원리를 다룹니다.",
+      "concept_ids": [
+        "concept-thermal-conduction",
+        "concept-thermal-equilibrium",
+        "concept-heat"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "뜨거운 물과 찬물을 섞으면 시간이 지나 똑같이 미지근해져요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "뜨거운 쪽에서 찬 쪽으로 열이 옮겨 가서 두 물의 온도가 같아져요. 같아지면 더 이상 온도가 변하지 않아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "온도가 다른 두 물체가 접촉하면 열이 이동해 온도가 같아진다. 이 상태를 열평형이라고 하며, 잃은 열과 얻은 열의 양이 같다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열평형에서는 두 물체의 온도가 같고 순 열이동이 0이지만, 미시적으로는 양방향 에너지 교환이 계속되는 동적 평형이다. 온도가 같아도 질량과 비열이 다르면 내부 에너지는 다르다.",
+      "equation": "Q_net = 0, T₁ = T₂",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "열평형은 열역학 제0법칙으로 정의되고 온도 상태량의 존재를 보장한다. 통계역학에서는 에너지 분포가 같은 온도를 갖는 최대 엔트로피 상태에 해당하며, 열평형에 이르는 과정은 엔트로피가 증가하는 비가역 과정이다.",
+      "equation": "ΔS_total ≥ 0",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "요동 정리는 작은 계에서 열평형 근처의 비가역 과정을 정량화하며, 국소 열평형 가정은 비평형 열역학의 출발점이다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "동적 평형을 중심에 두고, 항상성과 ANALOGY로 연결해 능동적 조절과의 차이를 드러냈다. 열평형과 '열에너지 이동'을 구분한다."
+}

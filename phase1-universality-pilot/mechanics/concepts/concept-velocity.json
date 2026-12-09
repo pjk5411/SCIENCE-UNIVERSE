@@ -1,0 +1,56 @@
+{
+  "id": "concept-velocity",
+  "type": "concept",
+  "title": "속도",
+  "definition": "단위 시간 동안 위치가 변한 정도를 크기와 방향으로 나타낸 벡터량. 평균 속도와 어느 순간의 속도인 순간 속도로 나눈다.",
+  "category": "CONCEPT",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "자동차가 얼마나 빨리 가는지 재는 것이 속도예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "속력은 얼마나 빨리 가는지이고, 속도는 어느 쪽으로 가는지도 함께 말해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "속도는 크기와 방향을 함께 가진 양이다. 방향이 바뀌어도 속도가 바뀐 것으로 본다. 평균 속도는 이동 거리와 걸린 시간의 비로 구한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "평균 속도는 변위를 시간으로 나눈 값이고, 순간 속도는 시간 간격을 0에 가깝게 줄인 극한이다. 속도–시간 그래프의 기울기가 가속도다.",
+      "equation": "v = Δx / Δt",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "속도는 위치 벡터의 시간 미분이며, 가속도는 속도의 시간 미분이다. 등가속도 운동에서는 일정한 가속도 벡터로 기술된다.",
+      "equation": "v = dx/dt, a = dv/dt",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "속도와 속력은 같은 말이다.",
+      "why_wrong": "속력은 크기만 있고, 속도는 방향까지 포함한다. 원운동에서 속력이 일정해도 방향이 계속 바뀌므로 속도는 변한다.",
+      "correct_explanation": "방향이 바뀌면 속도가 변한 것이고, 그때 가속도가 0이 아니다.",
+      "check_question": "일정한 빠르기로 원을 그리며 도는 물체의 속도는 변할까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "가속도·뉴턴 법칙의 선수 개념."
+}

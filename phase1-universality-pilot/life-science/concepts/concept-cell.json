@@ -1,0 +1,74 @@
+{
+  "id": "concept-cell",
+  "type": "concept",
+  "title": "세포",
+  "definition": "생물체의 구조와 기능의 기본 단위인 막으로 둘러싸인 단위. 세포막·세포질·유전 물질을 가지며, 세포 소기관의 종류와 분포는 생물과 세포 유형에 따라 다르다.",
+  "category": "OBJECT",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-system-emergence"
+  ],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "우리 몸과 식물은 아주 작은 세포가 많이 모여 만들어져요. 세포 하나하나가 살아 있어요.",
+      "equation": null,
+      "analogy": {
+        "text": "세포는 작은 방 하나와 같고, 방 안에서 여러 일이 나누어 일어난다.",
+        "matched_aspects": [
+          "막으로 둘러싸여 안과 밖이 나뉜다",
+          "안에서 역할이 나뉜다"
+        ],
+        "limits": [
+          "방은 벽이 고정되어 있지만 세포막은 물질을 선택적으로 드나들게 한다"
+        ]
+      }
+    },
+    "middle": {
+      "explanation": "세포는 생물의 구조와 기능의 기본 단위다. 식물 세포에는 엽록체와 세포벽이 있고, 동물 세포에는 없다. 세포마다 하는 일이 다르다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "진핵세포는 막으로 둘러싸인 세포 소기관을 가진다. 원핵세포는 핵막이 없고 미토콘드리아도 없어 세포막에서 호흡의 전자전달이 일어난다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "세포는 막을 경계로 한 자기 유지 화학계이며, 대사·정보·에너지 흐름이 구획화되어 있다. 세포설은 모든 생물이 세포로 이루어지고 세포에서 세포가 생긴다는 이론 체계다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "식물 세포와 동물 세포는 소기관 구성이 같다.",
+      "why_wrong": "식물 세포에는 엽록체와 세포벽, 큰 액포가 있고 동물 세포에는 없다.",
+      "correct_explanation": "세포 유형에 따라 소기관의 종류와 분포가 다르다.",
+      "check_question": "식물 세포에만 있는 구조는?"
+    },
+    {
+      "misconception": "세포는 눈에 보이지 않으므로 실체가 아니다.",
+      "why_wrong": "세포는 막으로 둘러싸인 실제 구조이며 현미경으로 관찰된다.",
+      "correct_explanation": "세포는 관찰·측정 가능한 물리적 실체다.",
+      "check_question": "양파 표피를 현미경으로 보면 무엇이 보일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "OBJECT로 분류. '생명체의 기본 단위'라는 기능적 정의와 물리적 실체라는 성격을 함께 가진 경계 사례."
+}

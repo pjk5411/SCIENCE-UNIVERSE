@@ -1,0 +1,255 @@
+{
+  "id": "phen-cellular-respiration",
+  "type": "phenomenon",
+  "title": "세포 호흡",
+  "summary": "세포가 포도당 같은 유기물을 산소로 산화해 ATP와 열을 얻는 과정. 세포질의 해당과정과 미토콘드리아의 경로, 무산소 조건의 발효로 이루어지며 세포 유형에 따라 장소와 경로가 다르다.",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [
+    "energy-thermal",
+    "matter-microscopic"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry",
+    "crosspr-system-emergence"
+  ],
+  "observation_conditions": [
+    "운동한 뒤 숨이 차고 몸이 따뜻해지는 상황",
+    "이스트와 설탕을 따뜻한 물에 넣고 기체가 발생하는 것을 관찰하는 상황",
+    "석회수를 통과한 기체로 호흡 생성물을 확인하는 실험 상황"
+  ],
+  "safety_notes": [
+    "석회수와 이스트 발효 실험은 용기가 넘치지 않게 다루고, 실험 후 손을 씻는다.",
+    "격렬한 운동은 준비운동 후에 하고, 몸 상태가 나쁘면 하지 않는다."
+  ],
+  "start_module_id": "mod-respiration-observe",
+  "modules": [
+    {
+      "id": "mod-respiration-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-respiration-question"
+      ],
+      "title": "숨이 차고 따뜻해지는 몸",
+      "learner_prompt": "계단을 빠르게 오른 뒤 숨과 체온이 어떻게 변하나요? 식물도 밤에 숨을 쉴까요? 이스트에 설탕물을 넣으면 왜 기포가 생길까요?",
+      "concept_ids": [
+        "concept-cell",
+        "concept-mitochondrion"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-respiration-overall",
+        "mod-respiration-pathway",
+        "mod-respiration-atp"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "세포 호흡에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-overall",
+          "label": "음식은 어떻게 에너지가 될까?",
+          "target_id": "mod-respiration-overall"
+        },
+        {
+          "option_id": "opt-pathway",
+          "label": "세포 안 어디에서 무슨 일이 일어날까?",
+          "target_id": "mod-respiration-pathway"
+        },
+        {
+          "option_id": "opt-atp",
+          "label": "ATP는 어떻게 만들어질까?",
+          "target_id": "mod-respiration-atp"
+        }
+      ]
+    },
+    {
+      "id": "mod-respiration-overall",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-respiration-pathway"
+      ],
+      "title": "포도당이 산화된다는 것",
+      "learner_prompt": "세포 호흡의 전체 반응은 C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 에너지로 정리됩니다. 포도당의 탄소는 이산화탄소로, 산소는 물로 가고, 결합에 저장되어 있던 화학 에너지가 ATP와 열로 전환됩니다. 산소를 직접 태우는 연소와 달리 여러 단계로 나누어 에너지를 조금씩 회수합니다.",
+      "concept_ids": [
+        "concept-glucose",
+        "concept-oxygen",
+        "concept-carbon-dioxide",
+        "concept-mitochondrion"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-pathway",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-respiration-atp"
+      ],
+      "title": "세포 안 어디에서 일어날까",
+      "learner_prompt": "세포 호흡은 한 장소에서 한꺼번에 일어나는 과정이 아닙니다. 해당과정은 세포질에서, 피루브산 산화와 시트르산 회로는 미토콘드리아 기질에서, 전자전달계는 내막에서 일어납니다. 미토콘드리아가 없는 원핵생물은 세포막에서 전자전달을 합니다. 세포 유형과 산소 조건에 따라 경로의 비중이 달라집니다.",
+      "concept_ids": [
+        "concept-glycolysis",
+        "concept-citric-acid-cycle",
+        "concept-electron-transport-chain",
+        "concept-mitochondrion",
+        "concept-enzyme",
+        "concept-activation-energy"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-atp",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-respiration-experiment"
+      ],
+      "title": "ATP와 열이 만들어진다",
+      "learner_prompt": "전자전달계에서 전자가 단계적으로 전달되며 양성자 기울기를 만들고, ATP 합성효소가 그 기울기로 ATP를 만듭니다. 전자전달계가 만드는 에너지의 일부는 ATP로, 나머지는 열로 방출됩니다. 그래서 운동하면 몸이 따뜻해집니다. ATP는 저장 물질이 아니라 즉시 쓰는 운반 분자입니다.",
+      "concept_ids": [
+        "concept-electron-transport-chain",
+        "concept-atp",
+        "concept-heat",
+        "concept-second-law"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-experiment",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-respiration-anaerobic"
+      ],
+      "title": "호흡의 생성물 확인하기",
+      "learner_prompt": "이스트와 설탕물을 넣은 용기에서 나오는 기체를 석회수로 통과시켜 보세요. 석회수가 뿌옇게 되면 이산화탄소가 나온 것입니다. 발효가 일어나는 조건(온도, 산소 유무)을 바꾸어 비교해 보세요.",
+      "concept_ids": [
+        "concept-carbon-dioxide",
+        "concept-glycolysis",
+        "concept-heat"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-anaerobic",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 70,
+      "next_ids": [
+        "mod-respiration-homeostasis"
+      ],
+      "title": "산소가 없을 때",
+      "learner_prompt": "산소가 없으면 전자전달계가 멈추지만 해당과정은 계속됩니다. 이때 NADH를 다시 NAD⁺로 되돌리는 발효가 일어납니다. 사람의 근육에서는 젖산이, 효모에서는 알코올이 만들어지고, ATP 수율은 산소 호흡보다 훨씬 낮습니다. 미토콘드리아가 없는 원핵생물도 다양한 전자 수용체로 호흡합니다.",
+      "concept_ids": [
+        "concept-anaerobic-respiration",
+        "concept-glycolysis",
+        "concept-mitochondrion"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-homeostasis",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-respiration-cycle"
+      ],
+      "title": "숨이 차는 까닭: 조절과 되먹임",
+      "learner_prompt": "운동하면 근육이 더 많은 ATP를 필요로 하고, 산소 요구와 이산화탄소 발생이 늘어납니다. 몸은 이 변화를 감지해 호흡과 심박을 높입니다. 이 되먹임 조절로 혈액의 기체 농도와 체온이 일정 범위에 머뭅니다. 목표값에서 벗어난 정도를 줄이는 음성 되먹임의 예입니다.",
+      "concept_ids": [
+        "concept-homeostasis",
+        "concept-carbon-dioxide",
+        "concept-oxygen",
+        "concept-heat"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-cycle",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-respiration-extension"
+      ],
+      "title": "광합성과 무엇이 같고 다른가",
+      "learner_prompt": "광합성과 세포 호흡은 물질이 서로 오가는 짝처럼 보이지만, 같은 반응의 역방향이 아닙니다. 탄소·산소·물은 두 과정을 거치며 순환하지만, 에너지는 빛→화학 에너지→ATP·열로 한 방향으로 흐릅니다. 장소(엽록체/세포질·미토콘드리아)와 필요한 생물도 다릅니다. 식물도 밤낮으로 호흡한다는 점을 확인해 보세요.",
+      "concept_ids": [
+        "concept-carbon-cycle",
+        "concept-trophic-energy-flow",
+        "concept-energy-conservation"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-respiration-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "생태계와 산업 속 호흡",
+      "learner_prompt": "세포 호흡은 생태계에서 생산자가 고정한 에너지를 소비자가 꺼내 쓰는 과정입니다. 발효는 김치·요거트·빵·바이오 연료 생산에 쓰입니다. 운동 생리, 체중 관리, 잠수·고산 적응에서 호흡 경로가 어떻게 달라지는지 찾아보세요.",
+      "concept_ids": [
+        "concept-trophic-energy-flow",
+        "concept-anaerobic-respiration",
+        "concept-atp"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "우리 몸은 음식을 먹고 숨을 쉬어서 움직일 힘을 얻어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "우리가 숨을 쉬면 산소를 들이마시고 이산화탄소를 내보내요. 산소로 음식에서 에너지를 얻어요. 식물도 밤에는 숨을 쉬어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "세포 호흡은 세포가 포도당을 분해해 에너지를 얻는 과정이다. 산소를 쓰면 더 많은 에너지를 얻고, 산소가 부족하면 발효로 적은 에너지를 얻는다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "세포 호흡은 해당과정·시트르산 회로·전자전달계로 이루어진다. 해당과정은 세포질에서, 나머지는 미토콘드리아에서 일어나며, 원핵생물은 세포막에서 전자전달을 한다. 방출된 에너지의 일부는 ATP로, 나머지는 열로 전환된다.",
+      "equation": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 에너지",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "화학삼투로 ATP가 만들어지고, 포도당 1분자당 ATP 수율은 약 30~32개로 추정된다. 산소 조건과 세포 유형에 따라 해당과정·발효·산화적 인산화의 비중이 달라지며, 발효는 NAD⁺ 재생으로 해당과정을 지속시킨다.",
+      "equation": "NADH + H⁺ + ½O₂ → NAD⁺ + H₂O",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "대사 조절과 미토콘드리아 기능 이상, 암세포의 대사 재편(바르부르크 효과)이 연구 주제다. 조직별 산소 감지와 적응 기구가 밝혀지고 있다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "세포 호흡을 미토콘드리아 단일 과정으로 단순화하지 않고, 해당과정(세포질)·발효·원핵생물 사례를 모듈과 개념에 넣었다. 실험 모듈은 활동 데이터 없이 learner_prompt로만 구성했다."
+}

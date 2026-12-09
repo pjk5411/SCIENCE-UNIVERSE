@@ -1,0 +1,65 @@
+{
+  "id": "concept-thermal-expansion",
+  "type": "concept",
+  "title": "열팽창",
+  "definition": "물체의 온도가 높아질 때 입자의 평균 운동이 활발해져 입자 사이 평균 거리가 늘어나고, 그 결과 길이나 부피가 커지는 현상.",
+  "category": "PRINCIPLE",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "금속을 뜨겁게 하면 조금 커져요. 그래서 철로 만든 다리에는 틈을 만들어 두어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "온도가 높아지면 입자의 운동이 활발해져 입자 사이가 조금씩 벌어지고 물체의 길이나 부피가 늘어난다. 고체·액체·기체 모두에서 일어난다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "고체의 길이 변화는 온도 변화에 거의 비례하며, 좁은 온도 범위에서 선팽창 계수로 근사한다. 입자 자체의 크기가 커지는 것이 아니라 입자 사이 평균 거리가 늘어난다.",
+      "equation": "ΔL = αL₀ΔT",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "열팽창은 입자 간 퍼텐셜의 비대칭성에서 나온다. 조화 근사만으로는 팽창이 생기지 않으며, 비조화 항이 평균 거리의 온도 의존성을 만든다.",
+      "equation": "α = (1/L)(∂L/∂T)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "열을 받으면 입자 하나하나가 커진다.",
+      "why_wrong": "입자의 크기는 거의 변하지 않고, 입자 사이 평균 거리가 늘어난다.",
+      "correct_explanation": "열팽창은 입자 사이 간격이 커지는 현상이다.",
+      "check_question": "철 막대가 열을 받아 길어질 때 철 원자 자체도 커질까?"
+    },
+    {
+      "misconception": "모든 물질은 온도가 높아지면 항상 부피가 늘어난다.",
+      "why_wrong": "물은 0~4°C에서 온도가 높아질수록 부피가 줄어든다(이상팽창).",
+      "correct_explanation": "물은 4°C에서 밀도가 가장 크고, 그 아래에서는 온도가 낮아질수록 부피가 늘어난다.",
+      "check_question": "얼음이 물 위에 뜨는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "물의 이상팽창(0~4°C)을 예외로 명시했다. 선팽창 법칙은 별도 LAW 노드로 분리."
+}

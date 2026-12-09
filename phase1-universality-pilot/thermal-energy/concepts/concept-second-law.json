@@ -1,0 +1,67 @@
+{
+  "id": "concept-second-law",
+  "type": "concept",
+  "title": "열역학 제2법칙",
+  "definition": "고립계의 엔트로피는 감소하지 않으며, 열은 저절로 낮은 온도에서 높은 온도로 이동하지 않는다는, 실험적으로 검증된 규칙적 관계. 자연에서 일어나는 과정의 방향을 정한다.",
+  "category": "LAW",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "life-complex-system"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "뜨거운 커피는 저절로 뜨거워지지 않고 식는다. 자연에서 일어나는 변화에는 방향이 있다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열은 저절로 온도가 낮은 곳에서 높은 곳으로 가지 않으며, 이 비가역성 때문에 열기관의 효율에는 한계가 있다. 고립계의 엔트로피는 줄어들지 않는다.",
+      "equation": "ΔS_total ≥ 0",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "엔트로피는 미시 상태 수의 로그로 정의되며, 제2법칙은 통계적 경향성과 열역학적 단언을 함께 가진다. 생명체는 주변의 엔트로피를 늘리면서 내부의 질서를 유지한다.",
+      "equation": "S = k_B ln W, ΔS_total ≥ 0",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "작은 계에서는 요동 정리가 제2법칙의 통계적 성격을 정량화하며, 비평형 열역학은 국소 엔트로피 생성률로 과정의 방향을 다룬다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "생명체는 질서를 유지하므로 열역학 제2법칙을 어긴다.",
+      "why_wrong": "생명체는 고립계가 아니다. 주변에서 에너지를 받아 쓰고 열과 엔트로피를 주변으로 내보낸다.",
+      "correct_explanation": "세포 호흡에서도 에너지의 일부는 반드시 열로 방출되어 전체 엔트로피는 늘어난다.",
+      "check_question": "식물이 질서 있는 몸을 만들 수 있는 까닭은?"
+    },
+    {
+      "misconception": "제2법칙은 에너지가 사라진다는 뜻이다.",
+      "why_wrong": "에너지 총량은 보존된다. 다만 일로 쓸 수 있는 에너지의 비율이 줄어든다.",
+      "correct_explanation": "제2법칙은 에너지의 질과 과정의 방향에 대한 법칙이다.",
+      "check_question": "마찰로 멈춘 물체의 운동 에너지는 어디로 갔을까?"
+    }
+  ],
+  "source_ids": [
+    "source-atkins-physical-chemistry",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "생명과학의 에너지 흐름(광합성→호흡→열)을 설명하는 근거. '생명체가 제2법칙을 어긴다'는 오개념을 정면으로 다룬다."
+}

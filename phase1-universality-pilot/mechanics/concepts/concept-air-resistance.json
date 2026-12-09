@@ -1,0 +1,66 @@
+{
+  "id": "concept-air-resistance",
+  "type": "concept",
+  "title": "공기저항",
+  "definition": "물체가 공기 중을 지날 때 공기 분자와의 충돌로 운동 방향의 반대로 받는 힘. 속력이 클수록, 겉넓이가 클수록 커진다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "종이를 펼치면 천천히 떨어져요. 공기가 밀어 올리기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "공기 중을 움직이는 물체는 공기와 부딪히며 운동을 방해받는다. 이 힘은 속력이 빠를수록, 넓이가 클수록 커진다.",
+      "equation": null,
+      "analogy": {
+        "text": "공기저항은 물속에서 걷는 것처럼 앞으로 나아가기 어렵게 만드는 것과 비슷하다.",
+        "matched_aspects": [
+          "매질과 부딪히며 운동을 방해한다",
+          "빠를수록 저항이 커진다"
+        ],
+        "limits": [
+          "공기는 물보다 훨씬 묽어서 저항이 훨씬 작다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "공기저항은 속력의 제곱에 비례하는 항과 속력에 비례하는 항으로 근사한다. 저항이 중력과 같아지면 알짜힘이 0이 되어 속력이 더 늘지 않는다.",
+      "equation": "F_drag ≈ ½ρC_dAv²",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "저항력은 레이놀즈 수에 따라 달라진다. 낮은 레이놀즈 수에서는 스토크스 법칙의 1차 항이, 높은 수에서는 2차 항이 지배한다.",
+      "equation": "F_drag = 6πηrv (낮은 Re)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "공기저항은 무거운 물체에는 작용하지 않는다.",
+      "why_wrong": "공기저항은 질량과 무관하게 겉넓이와 속력에 따라 작용한다. 무거운 물체는 저항에 대한 중력의 비가 커서 영향이 작아 보일 뿐이다.",
+      "correct_explanation": "같은 모양이라면 저항 자체는 똑같이 작용하고, 중력과의 비가 달라 결과가 달라진다.",
+      "check_question": "같은 크기의 쇠구슬과 스티로폼 공을 떨어뜨리면 왜 결과가 다를까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "자유낙하의 이상화(공기저항 무시)와 실제 낙하를 가르는 개념."
+}

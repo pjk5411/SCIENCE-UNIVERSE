@@ -1,0 +1,66 @@
+{
+  "id": "concept-light-reaction",
+  "type": "concept",
+  "title": "명반응(빛 반응)",
+  "definition": "엽록체의 틸라코이드 막에서 빛에너지로 물을 분해하고 전자를 전달해 ATP와 NADPH를 만들며 산소를 발생시키는 과정.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [
+    "field-wave-em",
+    "energy-thermal"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛을 받은 엽록체는 물을 분해해 산소를 내보내고, 빛 에너지를 화학 에너지로 바꿔 다음 단계에 넘긴다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "명반응은 틸라코이드 막에서 일어난다. 물이 분해되어 산소가 발생하고, 전자전달로 만든 양성자 기울기로 ATP가, 전자 수용체로 NADPH가 만들어진다. ATP와 NADPH는 캘빈 회로로 넘어간다.",
+      "equation": "2H₂O → O₂ + 4H⁺ + 4e⁻ (전자전달로 ATP·NADPH 생성)",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "광계 II와 광계 I의 전자전달이 전자를 들뜨게 하고, 양성자 기울기가 ATP 합성효소를 돌린다. 산소는 광계 II의 물 분해에서 나온다.",
+      "equation": "2H₂O → O₂ + 4H⁺ + 4e⁻",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "명반응에서 포도당이 만들어진다.",
+      "why_wrong": "명반응은 ATP와 NADPH를 만들 뿐 포도당을 직접 만들지 않는다. 포도당 합성은 캘빈 회로에서 일어난다.",
+      "correct_explanation": "명반응은 에너지 운반 분자를 공급하고, 캘빈 회로가 이산화탄소를 고정해 당을 만든다.",
+      "check_question": "빛을 받은 엽록체에서 당이 만들어지는 단계는 어디일까?"
+    },
+    {
+      "misconception": "광합성에서 나오는 산소는 이산화탄소에서 온다.",
+      "why_wrong": "산소는 명반응에서 물이 분해될 때 발생한다.",
+      "correct_explanation": "동위원소 실험으로 산소의 기원이 물임이 확인되었다.",
+      "check_question": "물에 표지한 산소가 광합성 후 어디에서 검출될까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "과정(process)을 PRINCIPLE로 담은 사례. 단계 순서·구성 관계는 별도 관계 유형이 없어 표현하지 못한다(보고서 §5)."
+}

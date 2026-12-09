@@ -1,0 +1,75 @@
+{
+  "id": "concept-homeostasis",
+  "type": "concept",
+  "title": "항상성",
+  "definition": "생물체가 체온·혈당·기체 농도 같은 내부 상태를 일정 범위로 유지하는 조절 작용. 목표값과 벗어난 정도를 감지해 반응을 조절하는 되먹임 구조를 가진다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-system-emergence"
+  ],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "더울 때 땀이 나고 추울 때 몸이 떨리는 것은 몸의 상태를 알맞게 유지하려는 것이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "항상성은 몸속 상태를 일정하게 유지하는 작용이다. 땀을 흘려 열을 내보내고, 추우면 몸을 떨어 열을 낸다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "항상성은 감지–조절–반응의 되먹임 고리로 이루어진다. 음성 되먹임은 벗어난 방향을 줄이고, 양성 되먹임은 변화를 더 키운다.",
+      "equation": null,
+      "analogy": {
+        "text": "항상성은 실내 온도를 맞추는 자동 온도 조절기와 비슷하다.",
+        "matched_aspects": [
+          "목표 범위를 벗어나면 조절이 작동한다",
+          "벗어난 방향을 줄이는 되먹임이 있다"
+        ],
+        "limits": [
+          "온도 조절기는 설정값이 고정되어 있지만 생물의 목표값은 상황에 따라 조정된다",
+          "생물은 에너지를 써서 능동적으로 유지한다"
+        ]
+      }
+    },
+    "university": {
+      "explanation": "항상성은 신경·내분비 조절계의 되먹임으로 구현되며, 세포 수준의 대사 조절과 개체 수준의 조절이 겹쳐 있다. 스트레스나 질병에서는 조절 범위가 이동한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "항상성은 상태가 전혀 변하지 않는 것이다.",
+      "why_wrong": "값은 일정 범위 안에서 계속 변동하며, 그 범위를 유지하는 것이 항상성이다.",
+      "correct_explanation": "항상성은 고정이 아니라 조절을 통한 동적 안정이다.",
+      "check_question": "운동 중 체온이 잠깐 올라가는 것은 항상성이 깨진 것일까?"
+    },
+    {
+      "misconception": "항상성은 열평형과 같은 물리적 평형이다.",
+      "why_wrong": "열평형은 에너지 교환이 균형을 이룬 수동적 상태이고, 항상성은 에너지를 써서 유지하는 능동적 조절이다.",
+      "correct_explanation": "둘 다 '동적 평형'으로 비유할 수 있지만 작동 방식이 다르다.",
+      "check_question": "체온 유지에는 왜 에너지가 필요할까?"
+    }
+  ],
+  "source_ids": [
+    "source-campbell-biology",
+    "source-openstax-biology-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "열평형과 ANALOGY로 연결하고, 능동적 조절과 수동적 평형의 차이를 한계로 명시했다. 되먹임 관계를 표현할 Edge 유형이 없어 개념 설명에 담았다."
+}

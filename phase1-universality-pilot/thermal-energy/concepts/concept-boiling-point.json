@@ -1,0 +1,65 @@
+{
+  "id": "concept-boiling-point",
+  "type": "concept",
+  "title": "끓는점",
+  "definition": "액체의 포화 증기압이 외부 압력과 같아져 액체 내부에서도 기화가 일어나는 온도. 외부 압력이 낮을수록 낮아진다.",
+  "category": "CONCEPT",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "earth-space"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "물은 보통 100도에서 끓어요. 높은 산에서는 더 낮은 온도에서 끓어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "끓는점은 액체마다 다르고 외부 압력에 따라 달라진다. 1기압에서 물의 끓는점은 100°C다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "끓는점은 증기압 곡선과 외부 압력선이 만나는 온도다. 외부 압력이 낮아지면 증기압이 더 낮은 온도에서 외부 압력에 도달하므로 끓는점이 내려간다.",
+      "equation": "P_vap(T_b) = P_ext",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "끓는점은 상평형 곡선 위의 한 점이며, 압력에 따른 변화는 클라우지우스–클라페이론 식으로 정량화된다. 혼합물에서는 조성에 따라 끓는점이 달라진다.",
+      "equation": "dP/dT = ΔH_vap/(TΔV)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "끓는점은 물질마다 정해진 값으로 압력과 무관하다.",
+      "why_wrong": "끓는점은 외부 압력에 따라 달라진다. 1기압에서의 값만 표준 끓는점으로 정해져 있다.",
+      "correct_explanation": "산 위에서는 기압이 낮아 물이 100°C보다 낮은 온도에서 끓는다.",
+      "check_question": "높은 산에서 라면이 설익는 까닭은?"
+    },
+    {
+      "misconception": "끓는 동안 계속 열을 주면 온도가 계속 올라간다.",
+      "why_wrong": "끓는 동안 받은 열은 온도를 높이는 대신 기화에 쓰인다.",
+      "correct_explanation": "끓는 동안 온도는 끓는점에 머물고, 열은 액체를 기체로 바꾸는 데 쓰인다.",
+      "check_question": "물이 끓는 동안 온도계의 눈금은 어떻게 변할까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-iupac-gold-book"
+  ],
+  "review_status": "DRAFT",
+  "notes": "외부 압력 의존성 때문에 secondary_domains에 earth-space(대기)를 두었다. 개념 수준에서의 보조 영역은 검증 대상이 아니다."
+}

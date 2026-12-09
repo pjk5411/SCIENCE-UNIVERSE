@@ -1,0 +1,57 @@
+{
+  "id": "concept-linear-expansion-law",
+  "type": "concept",
+  "title": "선팽창 법칙",
+  "definition": "고체 막대의 길이 변화가 처음 길이와 온도 변화에 비례한다는, 좁은 온도 범위에서 실험적으로 검증된 규칙적 관계.",
+  "category": "LAW",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "같은 물질이라면 막대가 길수록, 온도 변화가 클수록 더 많이 늘어난다. 이 관계를 식으로 나타낸다.",
+      "equation": "ΔL = αL₀ΔT",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "선팽창 계수 α는 물질마다 다르고 온도에 따라 조금씩 변한다. 좁은 온도 범위에서는 일정한 값으로 근사한다. 부피 팽창은 대략 선팽창 계수의 세 배다.",
+      "equation": "ΔL = αL₀ΔT, β ≈ 3α",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "선팽창 계수는 길이의 온도 미분으로 정의된다. 넓은 온도 범위에서는 α가 온도에 따라 변하므로 적분해야 하며, 상전이나 자성 전이 근처에서는 이상이 나타난다.",
+      "equation": "α(T) = (1/L₀)(dL/dT)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "선팽창 법칙은 모든 온도 범위에서 정확히 성립한다.",
+      "why_wrong": "좁은 온도 범위에서의 근사이며, 넓은 범위에서는 계수가 온도에 따라 변한다.",
+      "correct_explanation": "선팽창 법칙은 상온 근처의 작은 온도 변화에서 잘 맞는 근사 관계다.",
+      "check_question": "0°C 근처의 물에도 선팽창 법칙을 그대로 쓸 수 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "뉴턴 제2법칙과 SHARES_MATH(1차 비례 구조)로 연결하는 사례."
+}

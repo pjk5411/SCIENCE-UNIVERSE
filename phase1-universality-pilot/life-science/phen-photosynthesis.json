@@ -1,0 +1,254 @@
+{
+  "id": "phen-photosynthesis",
+  "type": "phenomenon",
+  "title": "광합성",
+  "summary": "식물이 빛에너지를 이용해 물과 이산화탄소로 포도당을 만들고 산소를 내보내는 과정. 빛 에너지가 화학 에너지로 전환되며, 물질은 순환하고 에너지는 한 방향으로 흐른다.",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [
+    "field-wave-em",
+    "energy-thermal"
+  ],
+  "cross_principles": [
+    "crosspr-conservation-symmetry"
+  ],
+  "observation_conditions": [
+    "햇빛이 잘 드는 창가에서 잎이 달린 식물을 관찰할 때",
+    "물속 수생식물(검은말)을 빛 아래 두고 잎 끝에서 올라오는 기포를 볼 때",
+    "빛을 가린 잎과 그렇지 않은 잎의 색·자람·녹말 검출 결과를 비교할 때"
+  ],
+  "safety_notes": [
+    "아이오딘·에탄올을 쓰는 녹말 검출 실험은 교사가 시범을 보이거나 환기가 잘 되는 곳에서 한다.",
+    "식물을 뜨거운 물에 넣는 과정에서 화상을 입지 않도록 주의한다."
+  ],
+  "start_module_id": "mod-photosynthesis-observe",
+  "modules": [
+    {
+      "id": "mod-photosynthesis-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-photosynthesis-question"
+      ],
+      "title": "빛을 받은 잎 관찰하기",
+      "learner_prompt": "빛을 잘 받는 잎과 그늘의 잎을 비교해 보세요. 물속 식물을 빛 아래 두면 잎 끝에서 무엇이 올라오나요? 빛을 가린 잎에서는 같은 일이 일어날까요?",
+      "concept_ids": [
+        "concept-cell",
+        "concept-chloroplast"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-photosynthesis-absorption",
+        "mod-photosynthesis-light-reaction",
+        "mod-photosynthesis-gas"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "광합성에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-light",
+          "label": "식물은 빛을 어디에 쓸까?",
+          "target_id": "mod-photosynthesis-absorption"
+        },
+        {
+          "option_id": "opt-oxygen",
+          "label": "내보내는 산소는 어디서 올까?",
+          "target_id": "mod-photosynthesis-light-reaction"
+        },
+        {
+          "option_id": "opt-co2",
+          "label": "이산화탄소는 어떻게 들어올까?",
+          "target_id": "mod-photosynthesis-gas"
+        }
+      ]
+    },
+    {
+      "id": "mod-photosynthesis-absorption",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-photosynthesis-calvin"
+      ],
+      "title": "빛을 흡수한다는 것",
+      "learner_prompt": "엽록체의 엽록소가 특정 파장의 빛을 흡수합니다. 흡수한 광자의 에너지로 전자가 들떠 전자전달이 시작됩니다. 잎이 초록색으로 보이는 것은 엽록소가 초록빛을 상대적으로 적게 흡수하고 반사하기 때문이며, 광합성은 청색·적색 빛에서 더 활발합니다.",
+      "concept_ids": [
+        "concept-photon",
+        "concept-light-absorption",
+        "concept-chloroplast"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-light-reaction",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-photosynthesis-calvin"
+      ],
+      "title": "명반응: 물을 분해해 에너지를 담다",
+      "learner_prompt": "틸라코이드 막에서 빛에너지로 물이 분해됩니다. 이때 산소가 발생하고, 전자전달로 만든 양성자 기울기로 ATP가, 전자 수용체로 NADPH가 만들어집니다. ATP와 NADPH는 다음 단계인 캘빈 회로로 넘어갑니다. 광합성에서 나오는 산소의 기원은 이산화탄소가 아니라 물입니다.",
+      "concept_ids": [
+        "concept-light-reaction",
+        "concept-atp",
+        "concept-water",
+        "concept-oxygen"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-gas",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-photosynthesis-calvin"
+      ],
+      "title": "기체가 드나드는 길",
+      "learner_prompt": "잎의 기공을 통해 이산화탄소가 들어오고 산소가 나갑니다. 세포 안에서는 농도 차이에 따른 확산으로 기체가 이동합니다. 기공은 빛·습도·수분 상태에 따라 열리고 닫히며, 물을 지키는 것과 기체를 받아들이는 것 사이의 균형을 맞춥니다.",
+      "concept_ids": [
+        "concept-diffusion",
+        "concept-carbon-dioxide",
+        "concept-oxygen"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-calvin",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-photosynthesis-experiment"
+      ],
+      "title": "캘빈 회로: 탄소를 붙잡다",
+      "learner_prompt": "엽록체 기질에서 루비스코가 이산화탄소를 고정하고, 명반응이 만든 ATP와 NADPH를 써서 당을 만듭니다. 탄소는 이산화탄소에서 포도당으로 들어가고, 산소 원자는 물과 유기물 쪽으로 갑니다. 빛을 직접 쓰지는 않지만 ATP·NADPH가 필요하므로 빛이 없으면 곧 멈춥니다.",
+      "concept_ids": [
+        "concept-calvin-cycle",
+        "concept-carbon-dioxide",
+        "concept-glucose",
+        "concept-enzyme"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-experiment",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 70,
+      "next_ids": [
+        "mod-photosynthesis-energy"
+      ],
+      "title": "빛과 녹말 만들기",
+      "learner_prompt": "빛을 가린 잎과 빛을 받은 잎을 아이오딘으로 검사해 녹말이 만들어졌는지 비교해 보세요. 검은말에 빛을 비추어 기포가 나오는 속도를 세고, 빛의 세기나 거리를 바꾸면 어떻게 달라지는지 확인해 보세요.",
+      "concept_ids": [
+        "concept-light-absorption",
+        "concept-light-reaction",
+        "concept-glucose"
+      ],
+      "activity_ids": [
+        "activity-photosynthesis-starch"
+      ]
+    },
+    {
+      "id": "mod-photosynthesis-energy",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-photosynthesis-cycle"
+      ],
+      "title": "물질은 그대로, 에너지는 바뀐다",
+      "learner_prompt": "광합성의 전체 반응은 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂로 정리됩니다. 원자의 종류와 수는 변하지 않고(물질 보존), 빛에너지가 포도당의 화학 에너지로 전환됩니다. 이 전환에서 일부 에너지는 열로 방출되어 전체 엔트로피는 늘어납니다. 에너지 보존과 에너지 방향(제2법칙)을 함께 생각해 보세요.",
+      "concept_ids": [
+        "concept-energy-conservation",
+        "concept-second-law",
+        "concept-glucose"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-cycle",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-photosynthesis-extension"
+      ],
+      "title": "세포 호흡과의 관계",
+      "learner_prompt": "광합성과 세포 호흡은 반응식이 거꾸로 된 것처럼 보이지만 '서로 반대되는 과정'이 아닙니다. 탄소·물·산소 같은 물질은 두 과정을 거치며 순환하지만, 에너지는 빛에서 화학 에너지로, 다시 ATP와 열로 한 방향으로 흐릅니다. 일어나는 장소와 생물 종류도 다릅니다. 물질 순환과 에너지 흐름을 구분해 보세요.",
+      "concept_ids": [
+        "concept-carbon-cycle",
+        "concept-trophic-energy-flow",
+        "concept-atp"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-photosynthesis-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "지구의 탄소 순환과 식량",
+      "learner_prompt": "광합성은 지구 탄소 순환에서 대기 탄소를 생물권으로 들여보내는 입구입니다. 농업·임업·조류 양식은 이 과정을 이용합니다. 인공 광합성과 작물 개량이 어디까지 가능한지 찾아보세요.",
+      "concept_ids": [
+        "concept-carbon-cycle",
+        "concept-trophic-energy-flow",
+        "concept-chloroplast"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "식물은 햇빛을 받아 스스로 양분을 만들어요. 우리가 숨 쉬는 산소도 내보내요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "식물은 잎에서 햇빛을 받아 물과 공기로 양분을 만들어요. 이때 산소가 나와요. 그래서 식물이 없으면 동물도 살 수 없어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "광합성은 엽록체에서 일어나며, 빛에너지로 물과 이산화탄소에서 포도당을 만들고 산소를 내보낸다. 빛의 세기와 이산화탄소 농도가 높을수록 활발해진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "광합성은 명반응과 캘빈 회로로 나뉜다. 명반응은 틸라코이드 막에서 물을 분해해 ATP·NADPH를 만들고 산소를 발생시키며, 캘빈 회로는 기질에서 이산화탄소를 고정해 당을 만든다.",
+      "equation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "광계 II·I의 전자전달과 화학삼투로 ATP·NADPH가 만들어지고, 루비스코가 탄소 고정을 촉매한다. 빛에너지가 화학 에너지로 전환될 때 일부는 열로 방출되어 전체 엔트로피는 증가한다.",
+      "equation": "ΔG°' > 0 (빛에너지로 구동)",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "광호흡과 C4·CAM 경로, 인공 광합성과 광촉매 연구가 진행 중이다. 양자 결맞음이 광수집 효율에 미치는 영향은 연구 주제다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [
+    "activity-photosynthesis-starch"
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology",
+    "source-ipcc-ar6-wg1-ch5"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성을 '호흡의 반대'로 서술하지 않고 물질 순환과 에너지 흐름을 분리했다. 확장 모듈이 탄소 순환(earth-space)을 다루지만 보조 영역은 2개 상한 때문에 field-wave-em·energy-thermal만 적었다(보고서 §7)."
+}

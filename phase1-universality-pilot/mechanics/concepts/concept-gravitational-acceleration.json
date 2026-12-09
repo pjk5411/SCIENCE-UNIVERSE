@@ -1,0 +1,63 @@
+{
+  "id": "concept-gravitational-acceleration",
+  "type": "concept",
+  "title": "중력가속도",
+  "definition": "중력만 받는 물체의 가속도. 지구 표면 근처에서는 크기가 약 9.8 m/s²이고 방향은 지구 중심을 향하며, 물체의 질량과 무관하다.",
+  "category": "CONCEPT",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "지구에서 떨어지는 물체는 1초에 약 9.8 m/s씩 빨라져요. 무거운 것도 가벼운 것도 공기가 없으면 같아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "지구 표면 근처에서 중력가속도의 크기는 약 9.8 m/s²이다. 무게 W = mg이므로 질량이 큰 물체는 중력도 크지만 가속도는 질량과 무관하게 같다.",
+      "equation": "g = 9.8 m/s²",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "중력가속도는 국소 중력장의 세기로, F = mg에서 g = F/m이다. 표준값은 9.80665 m/s²이며 위도와 고도에 따라 조금씩 다르다.",
+      "equation": "g = F/m = GM/r²",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "g는 중력 퍼텐셜의 기울기로 정의되는 벡터장이며, 지구 자전과 지구 모양 때문에 위도에 따라 값이 달라진다.",
+      "equation": "g = -∇Φ",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무거운 물체의 중력가속도가 더 크다.",
+      "why_wrong": "중력은 질량에 비례해 커지지만 관성도 같은 비율로 커져 가속도는 같다.",
+      "correct_explanation": "공기저항을 무시하면 모든 물체의 자유낙하 가속도는 같다.",
+      "check_question": "진공관에서 쇠구슬과 깃털을 떨어뜨리면 어느 것이 먼저 바닥에 닿을까?"
+    },
+    {
+      "misconception": "무게와 중력가속도는 같은 것이다.",
+      "why_wrong": "무게는 힘(N)이고 중력가속도는 가속도(m/s²)다. W = mg로 연결된다.",
+      "correct_explanation": "질량이 1 kg인 물체의 무게는 약 9.8 N이고, 그 물체의 중력가속도는 약 9.8 m/s²다.",
+      "check_question": "달에서 몸무게와 중력가속도는 각각 어떻게 달라질까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-nist-cuu"
+  ],
+  "review_status": "DRAFT",
+  "notes": "교육과정 값 9.8 m/s²와 표준값 9.80665 m/s²를 수준별로 구분했다."
+}

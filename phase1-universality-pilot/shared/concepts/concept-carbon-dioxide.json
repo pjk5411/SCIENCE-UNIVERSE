@@ -1,0 +1,60 @@
+{
+  "id": "concept-carbon-dioxide",
+  "type": "concept",
+  "title": "이산화탄소",
+  "definition": "탄소 원자 하나와 산소 원자 두 개로 이루어진 분자 CO₂. 광합성의 탄소원이며 세포 호흡의 생성물이고, 기체 상태로 대기와 물에 녹아 존재한다.",
+  "category": "OBJECT",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [
+    "life-complex-system",
+    "earth-space"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "사람이 숨을 내쉴 때 나오는 기체예요. 식물은 이 기체를 받아들여 양분을 만들어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "이산화탄소는 탄소와 산소로 이루어진 분자다. 광합성에서는 이 기체의 탄소가 포도당으로 들어가고, 세포 호흡에서는 포도당에서 탄소가 이 기체로 나온다.",
+      "equation": "CO₂",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "이산화탄소는 선형 분자이며 물에 녹아 탄산을 만든다. 생물권과 대기 사이의 탄소 이동에서 광합성과 호흡이 핵심 경로다.",
+      "equation": "CO₂ + H₂O ⇌ H₂CO₃",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "대기 CO₂ 농도는 광합성(총일차생산)과 호흡·연소의 균형으로 결정된다. 탄소 동위원소와 흡수 스펙트럼으로 순환 경로를 추적한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "식물은 이산화탄소만 받아들이고 산소는 내보내기만 한다.",
+      "why_wrong": "식물도 호흡으로 산소를 쓰고 이산화탄소를 내보낸다. 빛이 있을 때 광합성이 호흡보다 활발해 순 이동이 반대로 보일 뿐이다.",
+      "correct_explanation": "식물도 밤낮으로 호흡하며, 낮에는 광합성이 더 활발하다.",
+      "check_question": "밤에 식물 옆에서 잠들어도 괜찮은 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-ipcc-ar6-wg1-ch5"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성·세포 호흡이 공유하는 물질 노드. 탄소 순환(earth-space)과 연결된다."
+}

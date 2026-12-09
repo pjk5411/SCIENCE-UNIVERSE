@@ -1,0 +1,63 @@
+{
+  "id": "activity-cart-force-measure",
+  "type": "activity",
+  "title": "수레의 힘과 가속도 측정",
+  "purpose": "수레에 작용하는 힘과 질량을 바꾸어 가속도가 어떻게 달라지는지 측정하고, 뉴턴 제2법칙을 확인한다.",
+  "question": "힘을 두 배로 하면 가속도는 어떻게 변할까? 질량을 두 배로 하면?",
+  "phenomenon_ids": [
+    "phen-force-and-motion"
+  ],
+  "concept_ids": [
+    "concept-force",
+    "concept-mass",
+    "concept-acceleration",
+    "concept-newton-second-law"
+  ],
+  "levels": [
+    "middle",
+    "high"
+  ],
+  "materials": [
+    "역학 수레",
+    "용수철저울",
+    "추",
+    "줄자",
+    "스톱워치 또는 운동 센서"
+  ],
+  "procedure": [
+    "수레에 용수철저울을 연결하고 일정한 힘으로 당긴다.",
+    "수레가 1 m를 지나는 데 걸리는 시간을 세 번 재고 평균을 낸다.",
+    "힘을 2배로 하고 같은 측정을 반복한다.",
+    "수레에 추를 더해 질량을 늘리고, 같은 힘에서 다시 측정한다."
+  ],
+  "variables": {
+    "manipulated": [
+      "당기는 힘",
+      "수레의 질량"
+    ],
+    "controlled": [
+      "이동 거리",
+      "같은 바닥과 수레",
+      "출발 상태(정지)"
+    ],
+    "measured": [
+      "이동 시간",
+      "가속도(시간과 거리로 계산)"
+    ]
+  },
+  "observation_points": [
+    "힘을 두 배로 하면 가속도가 약 두 배가 된다.",
+    "질량을 두 배로 하면 같은 힘에서 가속도가 약 절반이 된다.",
+    "마찰이 있으면 측정값이 이론값보다 작게 나온다."
+  ],
+  "interpretation": "가속도는 알짜힘에 비례하고 질량에 반비례한다. 측정값과 이론값의 차이는 마찰과 실험 오차로 설명한다.",
+  "scientific_explanation": "뉴턴 제2법칙 ΣF = ma에 따라 가속도는 알짜힘에 비례하고 질량에 반비례한다. 용수철저울이 재는 힘에서 마찰력을 빼야 알짜힘이 된다.",
+  "safety_notes": [
+    "수레가 떨어지거나 사람에게 부딪히지 않도록 이동 공간을 확보한다.",
+    "추가 떨어져 발을 다치지 않도록 낮은 곳에서 실험한다."
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT"
+}

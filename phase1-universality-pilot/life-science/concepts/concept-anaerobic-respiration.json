@@ -1,0 +1,63 @@
+{
+  "id": "concept-anaerobic-respiration",
+  "type": "concept",
+  "title": "무산소 호흡과 발효",
+  "definition": "산소가 없을 때 포도당을 분해해 ATP를 얻는 경로. 해당과정 뒤에 젖산 발효나 알코올 발효가 이어지며, 산소 호흡보다 ATP 수율이 훨씬 낮다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "산소가 부족할 때도 세포는 에너지를 얻는다. 사람은 운동을 심하게 하면 젖산이 쌓이고, 효모는 알코올을 만든다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "발효는 해당과정에서 만든 NADH를 다시 NAD⁺로 되돌려 해당과정이 계속되게 한다. 포도당 1분자당 ATP는 2개만 얻는다.",
+      "equation": "C₆H₁₂O₆ → 2 젖산 + 2ATP",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "젖산 발효·알코올 발효·혼합산 발효 등 생물과 조건에 따라 경로가 다르다. 산소가 있어도 일부 세포는 해당과정 비중이 높으며, 원핵생물은 전자 수용체를 다양하게 쓴다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무산소 호흡은 세포 호흡이 아니다.",
+      "why_wrong": "산소를 쓰지 않아도 포도당을 분해해 ATP를 얻는 호흡의 한 형태다.",
+      "correct_explanation": "산소 호흡과 무산소 호흡은 전자 수용체와 ATP 수율이 다를 뿐 모두 에너지를 얻는 과정이다.",
+      "check_question": "질식할 것 같은 운동 후에도 세포가 ATP를 얻는 까닭은?"
+    },
+    {
+      "misconception": "발효는 식물에게만 일어난다.",
+      "why_wrong": "사람의 근육, 효모, 세균 등 다양한 생물에서 일어난다.",
+      "correct_explanation": "산소 공급이 부족한 조건이면 세포 유형을 가리지 않고 발효가 일어난다.",
+      "check_question": "요거트와 빵이 발효로 만들어지는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "세포 호흡을 미토콘드리아 단일 과정으로 단순화하지 않기 위한 노드. 생물·세포 유형 차이를 명시했다."
+}

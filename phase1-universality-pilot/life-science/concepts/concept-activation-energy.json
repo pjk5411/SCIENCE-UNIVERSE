@@ -1,0 +1,66 @@
+{
+  "id": "concept-activation-energy",
+  "type": "concept",
+  "title": "활성화 에너지",
+  "definition": "화학 반응이 일어나기 위해 반응물이 넘어야 하는 에너지 장벽의 높이. 효소는 이 값을 낮춰 반응이 더 쉽게 일어나게 한다.",
+  "category": "CONCEPT",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "반응이 일어나려면 넘어야 하는 에너지의 벽이 있어요. 효소는 이 벽을 낮춰 줘요.",
+      "equation": null,
+      "analogy": {
+        "text": "활성화 에너지는 언덕을 넘는 것과 같고, 효소는 언덕을 낮춘 길을 만드는 것과 같다.",
+        "matched_aspects": [
+          "넘어야 하는 장벽이 있다",
+          "장벽이 낮아지면 더 쉽게 넘는다"
+        ],
+        "limits": [
+          "실제 분자 반응에서는 언덕 모양이 여러 차원의 에너지 지형이다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "활성화 에너지가 낮아지면 반응 속도가 커지지만 평형 상수는 변하지 않는다. 반응물과 생성물의 에너지 차이가 평형을 정한다.",
+      "equation": "k = A exp(-E_a/RT)",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "아레니우스 식과 변환 상태 이론으로 속도 상수를 설명하며, 촉매는 변환 상태의 자유 에너지를 낮춘다.",
+      "equation": "ΔG‡",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "효소는 반응의 평형을 생성물 쪽으로 바꾼다.",
+      "why_wrong": "효소는 활성화 에너지를 낮춰 속도를 높일 뿐 평형 위치는 바꾸지 않는다.",
+      "correct_explanation": "평형은 반응물과 생성물의 자유 에너지 차이로 정해진다.",
+      "check_question": "효소를 넣으면 반응의 최종 비율이 달라질까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "CONCEPT(에너지 값). 효소가 이 값을 '낮추는' 작용은 CAUSES로 표현하기 어렵다(양을 낮추는 인과)."
+}

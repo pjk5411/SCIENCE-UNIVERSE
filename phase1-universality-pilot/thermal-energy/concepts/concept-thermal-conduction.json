@@ -1,0 +1,59 @@
+{
+  "id": "concept-thermal-conduction",
+  "type": "concept",
+  "title": "열전도",
+  "definition": "물질을 이루는 입자가 이웃 입자와 충돌하며 에너지를 전달해 열이 이동하는 과정. 물질 자체가 이동하지 않고 에너지만 옮겨 간다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "쇠숟가락을 뜨거운 국에 넣으면 손잡이도 뜨거워져요. 열이 숟가락을 따라 옮겨 가기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "고체에서 열은 입자의 충돌로 이웃으로 전달된다. 금속처럼 전자가 자유롭게 움직이는 물질은 열전도가 잘 된다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열전도에서 이동하는 열의 비율은 온도 기울기와 단면적에 비례하고 길이에 반비례한다. 금속은 자유전자 때문에 열을 잘 전한다.",
+      "equation": "P = kAΔT/L",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "푸리에 법칙은 열 흐름 밀도가 온도 기울기에 비례함을 말한다. 전기 전도와 열전도의 비는 비데만–프란츠 법칙으로 연결된다.",
+      "equation": "q = -k∇T",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "열전도는 뜨거운 물질이 이동하는 것이다.",
+      "why_wrong": "전도에서는 물질이 움직이지 않고 입자의 충돌로 에너지만 전달된다.",
+      "correct_explanation": "물질 자체가 이동하는 것은 대류다.",
+      "check_question": "쇠숟가락 손잡이가 뜨거워질 때 숟가락 속의 쇠가 손잡이로 흘러온 것일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "열평형에서 열이 이동하는 경로. 확산과 SHARES_MATH로 연결한다(둘 다 흐름 ∝ 기울기)."
+}

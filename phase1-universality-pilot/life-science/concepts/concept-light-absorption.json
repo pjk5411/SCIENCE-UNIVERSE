@@ -1,0 +1,65 @@
+{
+  "id": "concept-light-absorption",
+  "type": "concept",
+  "title": "엽록소의 빛 흡수",
+  "definition": "엽록소 등 광합성 색소가 특정 파장의 빛(주로 가시광선의 청색과 적색)을 흡수해 전자를 들뜨게 하는 과정. 흡수된 빛 에너지가 화학 반응의 출발점이 된다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [
+    "field-wave-em"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "식물 잎이 초록색인 것은 초록빛을 반사하고 다른 빛을 흡수하기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "엽록소는 빛을 흡수해 광합성의 재료로 쓴다. 초록빛은 많이 반사해 잎이 초록색으로 보인다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "색소가 흡수한 광자의 에너지로 전자가 들떠 전자전달이 시작된다. 흡수 스펙트럼과 작용 스펙트럼이 비슷하다는 것이 색소가 광합성의 빛 흡수를 담당한다는 근거다.",
+      "equation": "E = hf",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "광계의 안테나 색소가 흡수한 에너지가 반응 중심으로 전달되어 전하 분리를 일으킨다. 엽록소 a의 흡수 극대는 청색과 적색 영역이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "식물은 초록빛을 가장 잘 이용한다.",
+      "why_wrong": "엽록소는 초록빛을 상대적으로 적게 흡수하고 반사한다. 청색·적색 빛을 더 잘 흡수한다.",
+      "correct_explanation": "잎이 초록색으로 보이는 것은 초록빛이 반사되기 때문이며, 광합성은 청색·적색 빛에서 더 활발하다.",
+      "check_question": "초록색 필터를 씌운 빛 아래에서 식물이 잘 자랄까?"
+    },
+    {
+      "misconception": "빛의 세기만 세면 파장과 관계없이 광합성이 같다.",
+      "why_wrong": "색소의 흡수 스펙트럼에 따라 파장별 효율이 다르다.",
+      "correct_explanation": "같은 세기라도 흡수되는 파장이 다르면 광합성 속도가 다르다.",
+      "check_question": "빨간 빛과 초록 빛 중 어느 쪽에서 광합성이 더 활발할까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "field-wave-em(광자)을 보조 영역으로 갖는 생명과학 개념. 무지개 파일럿의 concept-photon을 참조한다."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-gravity",
+  "type": "concept",
+  "title": "중력",
+  "definition": "질량을 가진 물체 사이에 서로 당기는 방향으로 작용하는 상호작용. 지구 표면 근처에서는 물체를 지구 중심 쪽으로 당기는 힘으로 나타난다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "손에서 놓은 공은 아래로 떨어져요. 지구가 공을 당기기 때문이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "지구는 모든 물체를 아래로 당겨요. 달도 지구 쪽으로 당겨져 있어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "중력은 두 물체의 질량이 클수록 세지고 거리가 멀수록 약해진다. 지구 표면 근처에서 물체가 받는 중력이 무게이며 방향은 지구 중심을 향한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "만유인력 법칙에 따라 두 질량 사이의 인력은 질량의 곱에 비례하고 거리의 제곱에 반비례한다. 지표 근처에서는 mg로 근사한다.",
+      "equation": "F = G m₁m₂ / r²",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "뉴턴 중력은 퍼텐셜로 기술되고, 일반상대성이론에서는 시공간의 곡률로 재해석된다. 약한 중력장 근사에서 뉴턴 중력이 나온다.",
+      "equation": "F = G m₁m₂ / r²",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "중력은 알려진 네 가지 기본 상호작용 중 가장 약하며, 양자 중력 이론은 아직 확립되지 않았다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "중력은 무거운 물체에만 작용한다.",
+      "why_wrong": "모든 질량을 가진 물체 사이에 작용한다. 가벼운 물체도 지구를 아주 조금 당긴다.",
+      "correct_explanation": "중력은 질량이 있는 모든 물체 사이에 작용하며 크기만 질량에 따라 다르다.",
+      "check_question": "공책과 지구 사이에도 중력이 작용할까?"
+    },
+    {
+      "misconception": "우주 공간에는 중력이 없다.",
+      "why_wrong": "국제우주정거장에도 지구 중력이 작용한다. 함께 떨어지는 상태라 무중력처럼 느껴질 뿐이다.",
+      "correct_explanation": "무중력처럼 느껴지는 것은 자유낙하 상태 때문이다.",
+      "check_question": "우주비행사가 떠 있는 까닭은 중력이 없기 때문일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "무게(=mg)와 질량을 혼동하지 않도록 mass·gravitational-acceleration 개념과 함께 읽는다."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-chloroplast",
+  "type": "concept",
+  "title": "엽록체",
+  "definition": "식물과 조류의 세포에 있는, 이중막으로 둘러싸인 세포 소기관. 내부의 틸라코이드 막에서 명반응이, 기질(스트로마)에서 캘빈 회로가 일어난다.",
+  "category": "OBJECT",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "식물 잎의 초록색은 엽록체 때문이에요. 엽록체가 햇빛을 받아 양분을 만들어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "엽록체는 식물 세포에 있는 소기관으로, 엽록소가 있어 빛을 흡수하고 광합성을 한다. 잎이 초록색인 까닭은 엽록소가 초록빛을 반사하기 때문이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "엽록체는 이중막 구조이며 내부에 틸라코이드가 쌓인 그라나와 기질이 있다. 명반응은 틸라코이드 막에서, 캘빈 회로는 기질에서 일어난다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "엽록체는 세포 내 공생설로 설명되는데, 자체 DNA와 리보솜을 가지고 반자율적으로 증식한다. 틸라코이드 막의 전자전달계와 ATP 합성효소가 에너지 전환을 담당한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "엽록체는 식물 세포 어디에나 똑같이 많다.",
+      "why_wrong": "빛을 받는 잎의 엽육 세포에 많고, 뿌리 세포에는 없다.",
+      "correct_explanation": "엽록체의 수와 분포는 세포의 역할과 빛 조건에 따라 다르다.",
+      "check_question": "뿌리 세포에는 왜 엽록체가 없을까?"
+    },
+    {
+      "misconception": "엽록체가 빛을 먹어서 양분이 된다.",
+      "why_wrong": "엽록체는 빛 에너지를 화학 에너지로 전환할 뿐, 빛을 물질로 바꾸지 않는다.",
+      "correct_explanation": "빛 에너지로 물과 이산화탄소에서 포도당을 합성한다.",
+      "check_question": "광합성에서 빛은 물질인가 에너지인가?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "광합성의 장소를 담당하는 OBJECT. 명반응·캘빈 회로와 COMPOSED_OF가 아니라 장소 관계로 읽어야 한다(관계 유형 공백 사례)."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "concept-enzyme",
+  "type": "concept",
+  "title": "효소",
+  "definition": "생물체가 만드는 단백질성 촉매로, 반응에 필요한 활성화 에너지를 낮춰 세포 안의 화학 반응 속도를 높이는 물질. 반응 후에도 변하지 않는다.",
+  "category": "OBJECT",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "우리 몸속에서 음식을 빨리 분해하도록 도와주는 단백질이에요. 효소는 일을 마치면 그대로 남아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "효소는 반응을 빠르게 하는 단백질이다. 온도나 pH가 맞지 않으면 모양이 변해 제대로 작용하지 못한다.",
+      "equation": null,
+      "analogy": {
+        "text": "효소는 열쇠와 자물쇠처럼 기질과 맞는 모양으로 결합한다.",
+        "matched_aspects": [
+          "특정 기질만 결합한다",
+          "모양이 맞아야 작용한다"
+        ],
+        "limits": [
+          "열쇠·자물쇠는 딱딱하지만 효소는 유연하게 모양이 변한다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "효소는 활성화 에너지를 낮추는 촉매이며, 반응의 평형 자체를 바꾸지 않는다. 기질 특이성은 활성 부위의 구조에서 나온다.",
+      "equation": "v = V_max[S]/(K_m + [S])",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "미카엘리스–멘텐 동역학과 변환 상태 이론으로 속도와 촉매 작용을 정량화한다. 많은 효소는 단백질이지만 리보자임처럼 RNA 촉매도 있다.",
+      "equation": "k_cat/K_m",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "효소는 반응에서 소모된다.",
+      "why_wrong": "효소는 촉매이므로 반응 후에도 형태를 회복해 다시 쓰인다.",
+      "correct_explanation": "효소는 반응 속도만 높이고 자신은 소모되지 않는다.",
+      "check_question": "효소를 한 번 쓰면 없어질까?"
+    },
+    {
+      "misconception": "효소는 모든 반응을 다 촉진한다.",
+      "why_wrong": "기질 특이성이 있어 특정 반응만 촉진한다.",
+      "correct_explanation": "활성 부위의 구조에 맞는 기질만 반응한다.",
+      "check_question": "아밀레이스가 단백질을 분해할 수 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "OBJECT(단백질 실체)로 두었다. '촉매 작용'이라는 기능은 PRINCIPLE로 분리할 수 있으나, 촉매·활성화 에너지 조절 관계를 표현할 관계 유형이 없어 개념 설명에 담았다(보고서 §4·§5)."
+}

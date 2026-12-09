@@ -1,0 +1,65 @@
+{
+  "id": "concept-water",
+  "type": "concept",
+  "title": "물(액체 상태의 물질)",
+  "definition": "수소 원자 두 개와 산소 원자 하나로 이루어진 분자 H₂O가 모인 물질. 극성 분자 사이의 수소 결합 때문에 끓는점이 높고 0~4°C에서 이상팽창을 한다.",
+  "category": "OBJECT",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [
+    "life-complex-system"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "물은 마시고 씻고 끓이는 데 쓰는 액체예요. 물은 100도에서 끓어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "물은 수소와 산소로 이루어진 분자로, 극성이 있어 분자 사이에 끌어당기는 힘이 강하다. 그래서 같은 분자량의 다른 물질보다 끓는점이 높다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "물 분자 사이의 수소 결합 때문에 기화열과 비열이 크다. 4°C에서 밀도가 가장 크고, 0°C 근처에서는 얼음이 물보다 밀도가 작아 물 위에 뜬다.",
+      "equation": "H₂O",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "물의 이상팽창은 수소 결합으로 만든 개방적 구조 때문이다. 얼음은 육각 구조로 부피가 크고, 4°C 부근에서 열운동과 구조 변화가 균형을 이루어 밀도가 최대가 된다.",
+      "equation": "ρ_max at 4°C",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "물은 얼면 부피가 줄어든다.",
+      "why_wrong": "물은 얼면 수소 결합으로 열린 결정 구조가 되어 부피가 늘고 밀도가 작아진다.",
+      "correct_explanation": "그래서 얼음이 물에 뜬다.",
+      "check_question": "페트병에 물을 가득 채워 얼리면 왜 병이 부풀까?"
+    },
+    {
+      "misconception": "물이 4°C에서 가장 차갑다.",
+      "why_wrong": "4°C는 밀도가 가장 큰 온도이며 가장 차가운 온도가 아니다.",
+      "correct_explanation": "0°C가 더 차갑지만 밀도는 4°C 물보다 작다.",
+      "check_question": "호수에서 얼음이 위에 생기고 물고기가 아래에서 겨울을 나는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "액체·고체 상태의 물질 노드. 끓음의 대상이자 광합성의 반응물·생성물이며, 0~4°C 이상팽창 예외의 근거다. 무지개의 concept-water-droplet(물방울)과는 다른 실체이므로 별도 ID."
+}

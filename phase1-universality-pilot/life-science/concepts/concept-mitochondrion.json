@@ -1,0 +1,63 @@
+{
+  "id": "concept-mitochondrion",
+  "type": "concept",
+  "title": "미토콘드리아",
+  "definition": "진핵세포의 세포 소기관으로, 피루브산 산화와 시트르산 회로가 기질에서, 전자전달계와 산화적 인산화가 내막에서 일어나는 장소. 세포 호흡 전체를 뜻하지는 않는다.",
+  "category": "OBJECT",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "세포 안에서 영양소를 태워 에너지를 만드는 작은 기관이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "미토콘드리아는 세포 호흡이 일어나는 소기관이다. 산소를 이용해 영양소에서 에너지를 얻는다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "세포 호흡의 첫 단계인 해당과정은 세포질에서 일어나며 미토콘드리아가 필요 없다. 피루브산 산화와 시트르산 회로는 기질에서, 전자전달계는 내막에서 일어난다. 원핵생물은 미토콘드리아 없이 세포막에서 전자전달을 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "미토콘드리아 내막의 전자전달계가 양성자 기울기를 만들고 ATP 합성효소가 ATP를 만든다. 세포 유형과 산소 조건에 따라 해당과정·발효·산화적 인산화의 비중이 달라진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "세포 호흡은 미토콘드리아에서만 일어난다.",
+      "why_wrong": "해당과정은 세포질에서 일어나고, 원핵생물은 미토콘드리아 없이 호흡한다. 발효도 세포질에서 일어난다.",
+      "correct_explanation": "세포 호흡은 여러 구획과 경로로 이루어진 과정이며, 미토콘드리아는 그중 산화적 인산화의 장소다.",
+      "check_question": "미토콘드리아가 없는 세균도 호흡할 수 있을까?"
+    },
+    {
+      "misconception": "미토콘드리아가 에너지를 만든다.",
+      "why_wrong": "에너지는 새로 만들어지지 않는다. 영양소의 화학 에너지를 ATP로 전환한다.",
+      "correct_explanation": "미토콘드리아는 에너지 전환의 장소이며, 에너지 보존 법칙을 따른다.",
+      "check_question": "미토콘드리아는 에너지를 '생산'하는가, '전환'하는가?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "세포 호흡을 미토콘드리아 단일 과정으로 단순화하지 않도록 정의에 명시했다. 원핵생물·발효와의 차이를 고등·대학 수준에 넣었다."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "concept-thermal-equilibrium",
+  "type": "concept",
+  "title": "열평형",
+  "definition": "접촉한 두 물체 사이의 온도가 같아져 순수한 열의 이동이 멈춘 상태. 미시적으로는 양쪽에서 오가는 에너지의 비율이 같아진 동적 평형이다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "뜨거운 물과 찬물을 섞으면 시간이 지나 똑같은 온도가 돼요. 더 이상 한쪽만 따뜻해지지 않아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "온도가 다른 두 물체가 접촉하면 뜨거운 쪽에서 차가운 쪽으로 열이 이동해 온도가 같아진다. 이 상태를 열평형이라고 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "열평형에서는 두 물체의 온도가 같고 순 열이동이 0이다. 그러나 미시적으로는 분자 충돌로 양방향 에너지 교환이 계속되며 주고받는 비율이 같아진 동적 평형이다. 온도가 같아도 질량과 비열이 다르면 내부 에너지는 다르다.",
+      "equation": "T₁ = T₂, Q_net = 0",
+      "analogy": {
+        "text": "열평형은 물이 드나드는 양이 같아 수위가 변하지 않는 수조와 같다.",
+        "matched_aspects": [
+          "겉보기 상태가 변하지 않는다",
+          "안에서는 계속 주고받는 일이 일어난다"
+        ],
+        "limits": [
+          "수위는 물의 양이지만 열평형에서는 온도가 같아지는 것이며, 내부 에너지 총량은 물체마다 다르다"
+        ]
+      }
+    },
+    "university": {
+      "explanation": "열평형은 열역학 제0법칙으로 정의되며 온도라는 상태량의 존재를 보장한다. 통계역학에서는 두 계의 에너지 분포가 같은 온도를 갖는 최대 엔트로피 상태에 해당한다.",
+      "equation": "T₁ = T₂",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "열평형이 되면 분자의 움직임이 멈춘다.",
+      "why_wrong": "온도가 같아질 뿐 입자는 계속 움직인다. 양쪽의 평균 운동 에너지가 같아질 뿐이다.",
+      "correct_explanation": "열평형은 정지가 아니라 양방향 에너지 교환이 균형을 이룬 동적 평형이다.",
+      "check_question": "같은 온도의 물 두 컵을 섞으면 분자 운동이 멈출까?"
+    },
+    {
+      "misconception": "열평형이 되면 두 물체의 내부 에너지가 같아진다.",
+      "why_wrong": "같아지는 것은 온도이며, 내부 에너지는 질량과 비열에 따라 다르다.",
+      "correct_explanation": "물 한 컵과 양동이가 같은 온도가 되어도 가진 내부 에너지는 다르다.",
+      "check_question": "같은 온도의 작은 컵과 큰 양동이의 내부 에너지는 같을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "동적 평형을 수조 비유로 설명하고 한계(내부 에너지 총량)를 명시했다. 항상성과 ANALOGY로 연결한다."
+}

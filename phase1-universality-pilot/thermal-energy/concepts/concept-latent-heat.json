@@ -1,0 +1,63 @@
+{
+  "id": "concept-latent-heat",
+  "type": "concept",
+  "title": "잠열(숨은열)",
+  "definition": "물질이 상태 변화를 하는 동안 온도 변화 없이 흡수하거나 방출하는 열. 기화열과 융해열 등이 있다.",
+  "category": "CONCEPT",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "얼음이 녹는 동안 온도가 0도에서 멈춰 있어요. 열은 얼음을 물로 바꾸는 데 쓰여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "상태가 변하는 동안에는 온도가 일정하다. 이때 드나드는 열을 잠열이라고 하며, 물 1 g을 끓이는 데 필요한 열이 얼음을 녹이는 데 필요한 열보다 크다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "기화열은 액체 1 kg을 같은 온도의 기체로 바꾸는 데 필요한 열이다. 물의 기화열은 약 2.26×10⁶ J/kg으로, 같은 질량의 물을 100°C 올리는 데 필요한 열보다 훨씬 크다.",
+      "equation": "Q = mL",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "잠열은 상전이 엔탈피로, 상평형 곡선의 기울기(클라우지우스–클라페이론)와 연결된다. 상태 변화 동안 흡수한 열은 분자 사이의 결합을 끊는 데 쓰여 내부 에너지를 바꾼다.",
+      "equation": "L = ΔH_transition",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "끓는 동안 열을 계속 주면 온도가 계속 올라간다.",
+      "why_wrong": "끓는 동안 받은 열은 기화열로 쓰여 온도가 변하지 않는다.",
+      "correct_explanation": "온도가 오르려면 상태 변화가 끝난 뒤여야 한다.",
+      "check_question": "물이 끓는 동안 온도계 눈금이 변하지 않는 까닭은?"
+    },
+    {
+      "misconception": "잠열은 열이 숨어 있어서 느낄 수 없는 것이다.",
+      "why_wrong": "열이 사라진 것이 아니라 상태 변화에 쓰인 것이다. 수증기가 응축할 때 같은 열을 다시 방출한다.",
+      "correct_explanation": "잠열은 상전이에 저장·방출되는 에너지다.",
+      "check_question": "뜨거운 수증기에 데면 끓는 물보다 더 심하게 데는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "끓는 동안 온도가 일정한 이유를 설명하는 개념. '잠열=숨은 열'이라는 이름의 오해를 교정한다."
+}

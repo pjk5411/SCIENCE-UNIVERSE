@@ -1,0 +1,65 @@
+{
+  "id": "concept-free-fall-model",
+  "type": "concept",
+  "title": "자유낙하 모델",
+  "definition": "공기저항과 지구 자전·모양 같은 요인을 무시하고 중력만 받아 아래로 떨어지는 운동으로 이상화한 모델. 지표 근처에서 등가속도 운동으로 단순화한다.",
+  "category": "MODEL",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [
+    "crosspr-scale-proportion"
+  ],
+  "scientific_status": "APPROXIMATION",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "공기를 모두 빼면 모든 물체가 똑같이 떨어져요. 이것을 자유낙하라고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "자유낙하는 공기저항을 무시한 이상적인 운동이다. 실제 낙하에서는 공기저항이 있어 모양과 무게에 따라 결과가 달라진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "자유낙하 모델은 일정한 가속도 g를 가정한다. 낙하 거리는 시간의 제곱에 비례하고 속도는 시간에 비례한다.",
+      "equation": "h = ½gt², v = gt",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "이 모델은 균일 중력장 근사이며 낙하 거리가 지구 반지름에 비해 아주 작을 때 성립한다. 거리가 커지면 중력이 변하는 운동으로 다루어야 한다.",
+      "equation": "h ≪ R_E",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "자유낙하에서는 무거운 물체가 더 빨리 떨어진다.",
+      "why_wrong": "자유낙하 모델은 공기저항을 무시하므로 질량과 무관하게 같은 가속도를 준다.",
+      "correct_explanation": "무거운 물체가 먼저 떨어지는 것처럼 보이는 것은 공기저항 때문이다.",
+      "check_question": "진공관에서 쇠구슬과 깃털을 떨어뜨리면 어떻게 될까?"
+    },
+    {
+      "misconception": "자유낙하는 실제 낙하와 같다.",
+      "why_wrong": "자유낙하는 공기저항 등을 뺀 단순화 모델이다.",
+      "correct_explanation": "실제 낙하는 공기저항 때문에 종단속도에 이르고 모양에 따라 결과가 달라진다.",
+      "check_question": "낙하산을 편 사람의 낙하는 자유낙하 모델로 설명할 수 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "MODEL + APPROXIMATION 조합. 자유낙하 현상의 이상화와 그 한계를 담당한다."
+}

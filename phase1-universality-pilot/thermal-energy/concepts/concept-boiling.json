@@ -1,0 +1,65 @@
+{
+  "id": "concept-boiling",
+  "type": "concept",
+  "title": "끓음",
+  "definition": "액체의 증기압이 외부 압력과 같아져 액체 표면뿐 아니라 내부에서도 기포가 생기며 기화가 일어나는 상태 변화. 끓는 동안 온도는 일정하다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "energy-thermal",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "물을 끓이면 물 안에서 보글보글 기포가 올라와요. 물이 수증기로 바뀌는 거예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "끓음은 액체 내부에서도 기화가 일어나는 현상이다. 가열해 온도가 끓는점에 이르면 액체 내부에 기포가 생겨 올라온다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "끓음은 액체의 증기압이 외부 압력과 같아질 때 시작된다. 끓는 동안 공급된 열은 기화열로 쓰여 온도가 일정하게 유지된다. 처음 생기는 기포는 용존 기체나 용기 표면의 기포핵에서 시작하고, 이어지는 기포는 수증기로 채워진다.",
+      "equation": "P_vap = P_ext",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "끓음은 액체–기체 상전이의 한 형태로, 과열 없이 상평형 곡선을 따라 일어난다. 기포 생성에는 기포핵이 필요하며, 핵 생성이 어려우면 액체가 끓는점 위로 과열될 수 있다.",
+      "equation": "P_vap(T) = P_ext",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "끓는 물에서 올라오는 기포는 공기다.",
+      "why_wrong": "처음의 작은 기포는 용존 기체일 수 있지만, 끓는 동안 올라오는 기포는 대부분 수증기다.",
+      "correct_explanation": "끓음은 액체가 기체(수증기)로 바뀌는 상태 변화다.",
+      "check_question": "끓는 물 위에 유리판을 대면 물방울이 맺히는 까닭은?"
+    },
+    {
+      "misconception": "끓는 물은 계속 가열하면 더 뜨거워진다.",
+      "why_wrong": "끓는 동안 받은 열은 기화에 쓰이므로 온도가 끓는점에 머문다.",
+      "correct_explanation": "온도가 오르려면 액체가 모두 기화한 뒤 수증기가 가열되어야 한다.",
+      "check_question": "끓는 물에 계속 불을 가해도 온도가 100°C에 머무는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-chemistry-2e",
+    "source-atkins-physical-chemistry"
+  ],
+  "review_status": "DRAFT",
+  "notes": "증발과 구분해 정의했다(내부 기화 여부, 온도 조건). 끓는점·증기압·잠열과 함께 읽는다."
+}

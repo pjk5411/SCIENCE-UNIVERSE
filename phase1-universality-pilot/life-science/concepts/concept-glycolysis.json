@@ -1,0 +1,57 @@
+{
+  "id": "concept-glycolysis",
+  "type": "concept",
+  "title": "해당과정",
+  "definition": "포도당이 세포질에서 여러 단계로 분해되어 피루브산과 소량의 ATP·NADH를 만드는 반응 경로. 산소가 없어도 일어나며 모든 생물 세포에 공통적이다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "세포 호흡의 첫 단계로, 포도당을 조금씩 나누어 에너지를 꺼내는 과정이에요. 세포질에서 일어나요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "해당과정은 세포질에서 일어나며 미토콘드리아가 필요 없다. 포도당 1분자당 ATP 2개를 순으로 얻고 NADH를 만든다. 원핵생물도 같은 경로를 쓴다.",
+      "equation": "C₆H₁₂O₆ + 2NAD⁺ + 2ADP + 2Pi → 2피루브산 + 2NADH + 2H⁺ + 2ATP",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "10단계 효소 반응으로 이루어지며, 기질 수준 인산화로 ATP를 만든다. 피루브산은 산소가 있으면 미토콘드리아로 들어가고, 없으면 발효로 이어진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "해당과정은 미토콘드리아에서 일어난다.",
+      "why_wrong": "해당과정은 세포질에서 일어난다. 미토콘드리아는 이후 단계의 장소다.",
+      "correct_explanation": "원핵생물처럼 미토콘드리아가 없는 세포도 해당과정을 한다.",
+      "check_question": "미토콘드리아가 없는 세균도 포도당을 분해할 수 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "세포 호흡이 미토콘드리아 단일 과정이 아님을 보여 주는 노드. 세포질·원핵생물 사례를 포함한다."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "concept-newton-second-law",
+  "type": "concept",
+  "title": "뉴턴 제2법칙",
+  "definition": "물체에 작용하는 알짜힘은 질량과 가속도의 곱과 같다는, 실험적으로 검증된 규칙적 관계. 힘과 가속도의 방향은 같다.",
+  "category": "LAW",
+  "primary_domain": "force-motion",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+    "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "같은 물체를 더 세게 밀면 더 빨리 빨라져요. 힘이 클수록 가속도가 커요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "알짜힘이 클수록 가속도가 크고, 질량이 클수록 같은 힘에서 가속도가 작다.",
+      "equation": "F = ma",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "알짜힘은 운동량의 시간 변화율과 같다. 질량이 변하지 않으면 F = ma로 쓴다. 이 법칙은 관성계에서 성립하며, 힘과 가속도는 벡터로 방향이 같다.",
+      "equation": "ΣF = ma",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "일반형은 운동량의 시간 미분이며 상대론적 영역에서는 4-벡터 운동량으로 확장한다. 회전하는 기준계처럼 관성계가 아닌 곳에서는 관성력을 함께 고려해야 한다.",
+      "equation": "F = dp/dt",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "힘이 크면 속도가 크다.",
+      "why_wrong": "힘은 가속도를 정하지 속도를 정하지 않는다. 같은 힘이 오래 작용할수록 속도 변화가 크다.",
+      "correct_explanation": "F = ma는 힘과 가속도의 관계이며, 속도는 가속도가 시간에 따라 쌓인 결과다.",
+      "check_question": "힘을 계속 주지 않아도 속도가 유지되는 까닭은?"
+    },
+    {
+      "misconception": "무거운 물체는 중력이 크므로 가속도도 크다.",
+      "why_wrong": "F = mg에서 a = F/m = g이므로 질량이 약분된다.",
+      "correct_explanation": "공기저항이 없으면 질량과 무관하게 같은 가속도로 떨어진다.",
+      "check_question": "질량이 두 배인 물체의 중력과 가속도는 각각 어떻게 될까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-halliday-fundamentals"
+  ],
+  "review_status": "DRAFT",
+  "notes": "자유낙하와 힘과 운동을 잇는 핵심 LAW. 적용 조건(관성계, 질량 일정)을 고등·대학 수준에 명시했다."
+}

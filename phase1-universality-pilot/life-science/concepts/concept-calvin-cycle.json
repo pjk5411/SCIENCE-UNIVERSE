@@ -1,0 +1,63 @@
+{
+  "id": "concept-calvin-cycle",
+  "type": "concept",
+  "title": "캘빈 회로(암반응)",
+  "definition": "엽록체 기질(스트로마)에서 ATP와 NADPH를 쓰며 이산화탄소를 고정해 포도당을 합성하는 연속 순환 반응 경로.",
+  "category": "PRINCIPLE",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛을 받아 만든 에너지를 써서 공기 중 이산화탄소를 붙잡아 당으로 만든다. 빛이 직접 필요하지는 않지만 명반응이 만든 재료가 있어야 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "캘빈 회로는 기질에서 일어나며, 루비스코가 이산화탄소를 고정하는 첫 단계를 촉매한다. ATP와 NADPH를 소비해 당을 만들고, 빛이 없으면 곧 멈춘다.",
+      "equation": "3CO₂ + 9ATP + 6NADPH → 글리세르알데하이드-3-인산 + 9ADP + 6NADP⁺",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "탄소 고정·환원·재생의 세 단계로 이루어지며, 루비스코의 산소화 부반응(광호흡)이 효율을 떨어뜨린다. C4·CAM 식물은 이 한계를 우회하는 경로를 가진다.",
+      "equation": "RuBP + CO₂ → 2 3-PGA",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "캘빈 회로는 빛이 필요 없는 '암반응'이므로 밤에 잘 일어난다.",
+      "why_wrong": "빛을 직접 쓰지는 않지만 명반응이 만든 ATP·NADPH가 필요하므로 빛이 없으면 곧 멈춘다.",
+      "correct_explanation": "'암반응'은 빛을 직접 쓰지 않는 단계라는 뜻이며, 밤에 계속되는 과정이 아니다.",
+      "check_question": "밤에 식물 잎에서 포도당이 계속 만들어질까?"
+    },
+    {
+      "misconception": "이산화탄소의 산소가 광합성 산소로 나온다.",
+      "why_wrong": "이산화탄소의 산소는 당 등 유기물로 들어가고, 발생하는 산소는 물에서 온다.",
+      "correct_explanation": "탄소는 당으로, 물의 산소는 O₂로 간다.",
+      "check_question": "CO₂의 탄소와 산소는 각각 어디로 갈까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "명반응과의 선행 관계(ATP·NADPH 공급)는 PREREQUISITE로 표현하면 학습 순서와 섞이므로 Edge를 만들지 않고 보고서에 공백으로 기록했다."
+}
