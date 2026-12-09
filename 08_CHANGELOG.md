@@ -380,7 +380,7 @@ Phase 1 선행 확정 4건(6대 영역 간 경계·중복 규칙, 관계 유형�
 
 **데이터**
 
-- `PROCESS`로 재분류한 개념 18개(이 중 6개는 정의의 "현상·작용"을 "과정"으로 정정):
+- `PROCESS`로 재분류한 개념 18개(이 중 7개는 정의의 "현상·작용·상태 변화"를 "과정"으로 정정):
   - 생명과학: `concept-light-reaction`, `concept-calvin-cycle`, `concept-glycolysis`, `concept-citric-acid-cycle`, `concept-electron-transport-chain`, `concept-homeostasis`, `concept-anaerobic-respiration`, `concept-carbon-cycle`, `concept-trophic-energy-flow`, `concept-light-absorption`
   - 열·에너지: `concept-boiling`, `concept-evaporation`, `concept-thermal-conduction`, `concept-thermal-expansion`
   - 공유·재사용성: `concept-diffusion`, `concept-charge-separation`, `concept-dielectric-breakdown`, `concept-atomic-excitation`
