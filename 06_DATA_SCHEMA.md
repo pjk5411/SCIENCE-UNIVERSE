@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — DATA SCHEMA
 
 - **문서명**: `06_DATA_SCHEMA.md`
-- **버전**: 1.3
+- **버전**: 1.4
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -420,7 +420,22 @@
 
 - 현상은 별도 데이터 유형이므로 `category` 값이 아니다. 현상 데이터에 `category`가 있으면 검증 오류다.
 - **학문 분야와 `category`를 혼동하지 않는다.** "물리학", "광학", "화학"은 `category`가 아니다.
-- 검증기가 확인하는 구조 규칙: `LAW`는 어떤 수준에든 식(`equation`)이 있거나, 정의에 보존 조건·방향성 제약(보존·방향·제약 서술)이 있어야 하고 `ESTABLISHED`다(D-032 완화: 방향성·규칙 법칙은 식 없이도 된다). `MODEL`은 `STANDARD_MODEL`/`APPROXIMATION`이고 정의에 단순화·이상화 표현이 있다. `THEORY`는 통합 설명 문구와 `ESTABLISHED`/`FRONTIER`다. `PRINCIPLE`·`OBJECT`는 `ESTABLISHED`다. `PROCESS`는 구조 규칙을 두지 않고 3대 필수 조건으로 사람이 판정한다. 의미 판정(예: 굴절률은 `CONCEPT`인가 `PRINCIPLE`인가)은 사람이 검토한다.
+- 검증기가 확인하는 구조 규칙: `LAW`는 `formula_required`(선택, 생략 시 `true`)가 `false`가 아니면 어떤 수준에든 식(`equation`)이 있어야 하고 `ESTABLISHED`다(D-033: 정의 문구의 키워드로 수식을 면제하지 않고 속성으로 명시한다). `MODEL`은 `STANDARD_MODEL`/`APPROXIMATION`이고 정의에 단순화·이상화 표현이 있다. `THEORY`는 통합 설명 문구와 `ESTABLISHED`/`FRONTIER`다. `PRINCIPLE`·`OBJECT`는 `ESTABLISHED`다. `PROCESS`는 구조 규칙을 두지 않고 3대 필수 조건으로 사람이 판정한다. 의미 판정(예: 굴절률은 `CONCEPT`인가 `PRINCIPLE`인가)은 사람이 검토한다.
+
+### 수식 필수 여부 (`formula_required`) — `LAW` 전용 (D-033)
+
+`LAW`는 식으로 제시되지 않는 방향성·제약 법칙(예: 열역학 제2법칙)을 포함하므로, 수식 제시 여부를 선택 속성으로 명시한다.
+
+| 항목 | 규칙 |
+| --- | --- |
+| 허용 범위 | `category: "LAW"`인 개념에만 허용한다. 다른 `category`(`OBJECT`·`CONCEPT`·`PROCESS`·`PRINCIPLE`·`THEORY`·`MODEL`)에 이 속성이 있으면 검증 실패다. |
+| 타입 | `boolean`. 문자열 `"false"`나 `0`·`1` 같은 값은 검증 실패다. |
+| 생략 시 | 기본값 `true`로 본다. Python 검증기는 `obj.get("formula_required", True)`로 처리하며, `default` 선언만으로 값이 자동 삽입된다고 가정하지 않는다. |
+| `true`(또는 생략) | 어떤 수준에든 `equation`이 있어야 한다. 없으면 검증 실패다. |
+| `false` | 수식이 없어도 통과한다. 방향성·제약 법칙처럼 식 하나로 정리되지 않는 `LAW`에만 검토·승인 후 쓴다. |
+| `false` + `equation` 존재 | 오류가 아니라 **검토 알림(warning/info)** 이다. 수식의 존재 여부만으로 법칙의 성격을 판정하지 않는다(예: `concept-second-law`). |
+
+`pilot/schema/phase1.schema.json`(Draft 2020-12)은 `if (category == "LAW")`이면 `formula_required`를 선택 속성으로 허용하고, `else`에서는 `not: { required: ["formula_required"] }`로 비-`LAW` 사용을 스키마 수준에서 막는다. `pilot/validate_pilot.py`·`phase1-universality-pilot/check_domains.py`도 같은 규칙을 직접 검사한다.
 
 ### 오개념·비유 필드 규칙
 
@@ -739,7 +754,7 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 
 ## 17. 자동 검증 규칙
 
-자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`, D-027~D-032 반영).
+자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`, D-027~D-033 반영).
 
 - JSON 문법 오류
 - 필수 필드 누락
@@ -760,7 +775,8 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 - `modules` 필수 5필드 누락, `start_module_id` 불일치, `next_ids`·`next_options` 대상 오류, 도달 불가능한 모듈, 종료 모듈 없음
 - **어떤 모듈·활동·경로·Edge에서도 참조되지 않는 고아 노드**
 - 허용되지 않은 수준 ID와 `level_content`의 키 집합 불일치
-- `category` 7종 위반, 현상에 `category`가 들어간 경우, `category` 정의에 어긋나는 구조(`LAW`의 식·보존·방향 제약 누락 등)
+- `category` 7종 위반, 현상에 `category`가 들어간 경우, `category` 정의에 어긋나는 구조(`LAW`의 식 누락 등)
+- **`formula_required`가 `boolean`이 아닌 경우, `LAW`가 아닌 개념에 이 속성이 있는 경우, `LAW`에서 `formula_required`가 `false`가 아닌데 `equation`이 없는 경우**(D-033). `formula_required: false`인데 `equation`이 있으면 실패가 아니라 검토 알림으로 남긴다.
 - 잘못된 검수 상태·과학적 지위 값
 - 파일 경로 오류
 
@@ -788,7 +804,7 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 | `content-links/` 스키마 (§15) | `NEEDS_REVIEW` | D-005 후속 |
 | 학습 경로의 독립 데이터 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 후속 |
 
-2026-12-09 확정으로 해소된 항목: 관계 유형·방향 값 집합(§10, D-027), 개념 `category` 목록(§7, D-028), 현상 `modules` 구조와 고정 3필드 폐기(§6, D-027), `EXPLAINS` 방향과 §10 예시 ID(C-01), `observation_conditions`·`safety_notes` 도입(D-027), `PROCESS` category와 `PRECEDES`·`REGULATES` Edge·보조 영역 상한 3개·Edge `conditions` 타입 정정(§5·§7·§10, D-032).
+2026-12-09 확정으로 해소된 항목: 관계 유형·방향 값 집합(§10, D-027), 개념 `category` 목록(§7, D-028), 현상 `modules` 구조와 고정 3필드 폐기(§6, D-027), `EXPLAINS` 방향과 §10 예시 ID(C-01), `observation_conditions`·`safety_notes` 도입(D-027), `PROCESS` category와 `PRECEDES`·`REGULATES` Edge·보조 영역 상한 3개·Edge `conditions` 타입 정정(§5·§7·§10, D-032), `LAW` 수식 필수 여부의 속성화(`formula_required`, §7, D-033).
 
 ## 19. 변경 관리
 

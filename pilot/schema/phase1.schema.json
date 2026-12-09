@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pjk5411/SCIENCE-UNIVERSE/pilot/schema/phase1.schema.json",
   "title": "SCIENCE UNIVERSE Phase 1 파일럿 데이터 스키마 초안",
-  "description": "안건 1~4의 확정 규칙과 2026-12-09 최종 결정(관계·필드 규칙, cross_principles 레지스트리, observation_conditions·safety_notes) 및 후속 결정 Q-A~Q-E(D-032: PROCESS 7번째 category, PRECEDES·REGULATES Edge, secondary_domains 최대 3개, Edge conditions 문자열 배열)를 파일럿 데이터(pilot/rainbow, pilot/reusability, phase1-universality-pilot) 기준으로 정리한 JSON Schema. 스키마 파일은 문서·향후 도구용이며, pilot/validate_pilot.py가 표준 라이브러리로 같은 규칙을 직접 검사한다. 미결정 항목은 10_PHASE1_DATA_DESIGN.md §10을 따른다.",
-  "version": "0.3",
+  "description": "안건 1~4의 확정 규칙과 2026-12-09 최종 결정(관계·필드 규칙, cross_principles 레지스트리, observation_conditions·safety_notes), 후속 결정 Q-A~Q-E(D-032: PROCESS 7번째 category, PRECEDES·REGULATES Edge, secondary_domains 최대 3개, Edge conditions 문자열 배열), D-033(LAW 전용 선택 속성 formula_required)을 파일럿 데이터(pilot/rainbow, pilot/reusability, phase1-universality-pilot) 기준으로 정리한 JSON Schema. 스키마 파일은 문서·향후 도구용이며, pilot/validate_pilot.py가 표준 라이브러리로 같은 규칙을 직접 검사한다. 미결정 항목은 10_PHASE1_DATA_DESIGN.md §10을 따른다.",
+  "version": "0.4",
   "type": "object",
   "$defs": {
     "domain": {
@@ -428,6 +428,11 @@
         "scientific_status": {
           "$ref": "#/$defs/scientificStatus"
         },
+        "formula_required": {
+          "type": "boolean",
+          "default": true,
+          "description": "category LAW 전용 선택 속성(D-033). 생략하면 true로 본다. false는 수식으로 제시되지 않는 방향성·제약 법칙에만 검토·승인 후 쓴다. LAW가 아닌 범주에 이 속성이 있으면 스키마 검증에 실패한다."
+        },
         "level_content": {
           "$ref": "#/$defs/levelContent"
         },
@@ -446,7 +451,37 @@
         "notes": {
           "type": "string"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "LAW"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "formula_required": {
+                "type": "boolean"
+              }
+            },
+            "description": "LAW에서는 formula_required를 선택 속성으로 허용한다(생략 시 기본값 true)."
+          },
+          "else": {
+            "not": {
+              "required": [
+                "formula_required"
+              ]
+            },
+            "description": "LAW가 아닌 category에는 formula_required를 둘 수 없다(D-033)."
+          }
+        }
+      ]
     },
     "activity": {
       "type": "object",
@@ -885,6 +920,7 @@
     "crossPrincipleRegistry": {
       "type": "object",
       "required": [
+        "version",
         "cross_principles"
       ],
       "additionalProperties": true,

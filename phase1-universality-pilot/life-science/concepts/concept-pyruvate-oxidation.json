@@ -1,0 +1,63 @@
+{
+  "id": "concept-pyruvate-oxidation",
+  "type": "concept",
+  "title": "피루브산 산화",
+  "definition": "피루브산이 피루브산 탈수소효소 복합체에 의해 산화되어 아세틸-CoA와 이산화탄소, NADH를 만드는 과정. 진핵세포에서는 미토콘드리아 기질, 원핵세포에서는 세포질에서 일어나며, 반응 자체는 산소를 직접 소비하지 않는다.",
+  "category": "PROCESS",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "피루브산이 미토콘드리아 안으로 들어가 아세틸-CoA로 바뀌며 이산화탄소가 나온다. 이렇게 바뀐 물질이 시트르산 회로로 들어가 다음 단계가 이어진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "피루브산 탈수소효소 복합체가 피루브산을 산화해 아세틸-CoA·이산화탄소·NADH를 만든다. 반응 자체는 산소를 직접 쓰지 않지만, 만들어진 NADH가 전자전달계에서 다시 산화되어야 복합체가 계속 작동하므로 산소가 있어야 유지된다. 발효에서는 피루브산이 젖산·에탄올 등으로 환원되므로 이 경로로 가지 않는다.",
+      "equation": "피루브산 + CoA + NAD⁺ → 아세틸-CoA + CO₂ + NADH + H⁺",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "피루브산 탈수소효소 복합체는 E1·E2·E3 세 효소가 조립된 구조로, 기질 채널링과 조효소 보조로 반응을 진행한다. 인산화로 복합체를 끄는 피루브산 탈수소효소 키나아제와 이를 되돌리는 인산화효소가 있으며, 아세틸-CoA·NADH·ATP가 많으면 억제된다. 진핵생물은 미토콘드리아 기질로 피루브산을 운반해 이 과정을 하고, 원핵생물은 세포질에서 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "복합체의 조절 이상과 인산화 상태는 대사 질환·암 대사 연구의 표적이며, 미토콘드리아로의 피루브산 운반과 산화환원 상태가 이 과정의 진행을 정한다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "피루브산 산화에서 산소가 직접 소비된다.",
+      "why_wrong": "반응 자체는 산소를 쓰지 않는다. 산소는 전자전달계에서 NADH를 다시 산화하는 최종 전자 수용체로 쓰인다.",
+      "correct_explanation": "피루브산 산화는 산소를 직접 쓰지 않지만, 전자전달계가 NADH를 처리하지 못하면(산소 부족) 멈춘다.",
+      "check_question": "산소가 없을 때 미토콘드리아에서 피루브산이 아세틸-CoA로 계속 바뀔 수 있을까?"
+    },
+    {
+      "misconception": "피루브산 산화는 발효 경로의 한 단계다.",
+      "why_wrong": "발효에서는 피루브산이 젖산·에탄올 등으로 환원되어 NAD⁺를 재생한다. 아세틸-CoA로 가는 산화 경로는 유산소 호흡 쪽이다.",
+      "correct_explanation": "피루브산이 아세틸-CoA로 가면 시트르산 회로와 전자전달계로 이어지고, 발효에서는 피루브산이 다른 산물로 바뀐다.",
+      "check_question": "발효가 일어날 때 피루브산은 아세틸-CoA로 갈까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "해당과정과 시트르산 회로 사이의 중간 대사 과정. 세포 호흡 전체를 설명하는 개념이 아니므로 EXPLAINS를 붙이지 않고 PRECEDES로만 연결했다(억지 EXPLAINS 배제). 반응 자체는 산소를 직접 소비하지 않지만 전자전달계가 NADH를 처리해야 유지된다는 점을 명시했다."
+}

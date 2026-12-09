@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — CHANGELOG
 
 - **문서명**: `08_CHANGELOG.md`
-- **버전**: 1.3
+- **버전**: 1.4
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -405,6 +405,59 @@ Phase 1 선행 확정 4건(6대 영역 간 경계·중복 규칙, 관계 유형�
 #### 후속 작업
 
 `PROCESS`·`PRINCIPLE` 경계 판정의 세부 기준과 `REGULATES` 인정 범위는 `06` §18 미확정으로 남긴다. `10_PHASE1_DATA_DESIGN.md`·`phase1-universality-pilot/reports/REPORT.md`·`README.md`는 이번 변경 전 상태를 기록한 설계 기록이므로 수정하지 않았다.
+
+### 2026-12-09 — A~E 과학 검수 보완 및 `formula_required` 도입 (`06` v1.4)
+
+- **변경 ID**: `LOG-009`
+- **유형**: `DATA`, `CONTENT`, `CODE`, `DOCS`
+- **상태**: `CHG-VERIFIED`
+- **작성자**: 피클
+- **승인자**: pjk5411 (A~E 최종 수정 계획 및 세부 조건 최종 승인, 2026-12-09)
+- **관련 결정 ID**: D-033 (`APPROVED`), D-032 보완
+
+#### 변경 내용
+
+**문서**
+
+- `06_DATA_SCHEMA.md` **v1.4**: §7에 `formula_required`(`LAW` 전용 `boolean`, 생략 시 `true`) 규칙표를 추가하고, `LAW` 수식 예외를 정의 키워드가 아니라 속성으로 명시하도록 바꿨다. `formula_required: false` + `equation` 존재는 검토 알림으로 구분한다. §17 검증 목록에 비-`LAW` 사용·비-boolean·수식 누락 규칙을 넣었다. §18 해소 항목에 D-033을 추가했다.
+- `03_DECISION_LOG.md` **v1.4**: D-033을 추가하고 승인 집계를 `APPROVED` 31건/33건으로 갱신했다.
+
+**스키마·검증기**
+
+- `pilot/schema/phase1.schema.json` **v0.4**: `concept`에 선택 속성 `formula_required`(`boolean`, `default: true`)를 추가하고, `if category == "LAW" / else not required:["formula_required"]` 조건부 규칙으로 비-`LAW` 사용을 스키마 수준에서 막았다. 검증 중 발견한 루트 `oneOf` 모호성(교차 원리 레지스트리 정의가 `cross_principles`만 요구해 개념·현상도 유효해짐)을 `required: ["version", "cross_principles"]`로 바로잡았다.
+- `pilot/validate_pilot.py`: `LAW_DIRECTION_HINTS` 키워드 예외 삭제. `formula_required`를 `CONCEPT_KEYS`에 넣고 `check_categories`에서 비-boolean·비-`LAW`·수식 누락을 실패로, `false`+수식 존재를 검토 알림(notes)으로 처리.
+- `phase1-universality-pilot/check_domains.py`: 같은 규칙을 직접 검사에 반영(`CONCEPT_KEYS`·`LAW` 판정), 검사 2 제목을 `06 v1.4`로 갱신.
+- `pilot/negative_tests.py`: 양성 테스트를 `concept-second-law`(`formula_required: false`+수식 제거)로 교체하고, `concept-second-law`(`false`+수식 존재=검토 알림) 통과 사례와 음성 테스트 2건(비-`LAW`에 `formula_required`, 비-boolean 값)을 추가.
+
+**데이터**
+
+- `concept-anaerobic-respiration`: `title` `"무산소 호흡"`, 정의·수준별 설명·오개념을 산소 이외 최종 전자수용체와 전자전달계를 쓰는 호흡으로 좁혔다(발효 혼용 제거). `"산소가 없으면 모든 생물이 발효만 한다"` 오개념 추가.
+- `concept-fermentation` 신규(`PROCESS`): 전자전달계 없이 `NADH`를 산화해 `NAD⁺`를 재생하는 과정. 산소가 있어도 일어날 수 있음을 정의·고등/대학 수준·오개념에 명시.
+- `concept-pyruvate-oxidation` 신규(`PROCESS`): 피루브산→아세틸-`CoA`, 진핵 미토콘드리아 기질/원핵 세포질, 반응 자체의 산소 미소비, 유산소 경로 연결·발효 구분.
+- `pilot/reusability/concepts/concept-atomic-excitation.json`: `title`을 `"원자의 들뜸과 이완"`으로 변경(ID·참조 유지, 다른 파일·모듈에 제목 복사 사용 없음 확인).
+- `concept-second-law`: `formula_required: false` 추가(기존 `ΔS_total ≥ 0` 유지).
+- Edge: `edge-glycolysis-citric-acid-cycle` 삭제, `edge-glycolysis-pyruvate-oxidation`·`edge-pyruvate-oxidation-citric-acid-cycle`·`edge-glycolysis-fermentation`(`PRECEDES`) 추가. `edge-pyruvate-oxidation-cellular-respiration`(`EXPLAINS`)는 추가하지 않았다. `edge-temperature-evaporation`·`edge-enzyme-glycolysis`(`REGULATES`) 설명·조건을 보완.
+- `phen-cellular-respiration`: `mod-respiration-pathway`에 `concept-pyruvate-oxidation`, `mod-respiration-anaerobic`·`mod-respiration-extension`에 `concept-fermentation` 추가. 무산소 모듈 문장에 "산소가 있어도 발효가 일어날 수 있음"을 명시.
+
+#### 변경 이유
+
+ChatGPT 과학 검수에서 지적된 ① 무산소 호흡과 발효의 혼용, ② `LAW` 수식 예외를 키워드로 추측하는 검증 방식의 오탐 위험과 부적절한 양성 테스트, ③ `REGULATES` 2건의 조건 서술 부족, ④ 세포 호흡 경로에서 피루브산 산화 누락을 해결하기 위해서다. 소유자가 A~E 계획과 세부 조건을 최종 승인해 반영했다.
+
+#### 영향 파일
+
+`06_DATA_SCHEMA.md`, `03_DECISION_LOG.md`, `08_CHANGELOG.md`, `pilot/schema/phase1.schema.json`, `pilot/validate_pilot.py`, `pilot/negative_tests.py`, `pilot/reusability/concepts/concept-atomic-excitation.json`, `phase1-universality-pilot/check_domains.py`, `phase1-universality-pilot/life-science/concepts/*`(무산소 호흡 수정·발효·피루브산 산화 신규), `phase1-universality-pilot/life-science/edges/life-science-edges.json`, `phase1-universality-pilot/life-science/phen-cellular-respiration.json`, `phase1-universality-pilot/thermal-energy/concepts/concept-second-law.json`, `phase1-universality-pilot/thermal-energy/edges/thermal-energy-edges.json`.
+
+#### 검증 결과
+
+- JSON Schema 검증(`jsonschema` 4.26, Draft 2020-12, `pilot/schema/phase1.schema.json` v0.4): 노드·Edge·Source·교차 원리 레지스트리 **61건 위반 0건**. 조건부 규칙은 비-`LAW`에 `formula_required`를 넣은 사본과 비-boolean 사본이 각각 실패하는지로 별도 확인했다.
+- `python3 pilot/validate_pilot.py`: 5대 검사 전부 **PASS**, 오류 0건(노드 40 · Edge 17 · category 7종).
+- `python3 pilot/negative_tests.py`: 음성 **25/25 검출**, 양성 **3/3 통과**, 실패 0건.
+- `python3 phase1-universality-pilot/check_domains.py`: 7검사 전부 **PASS**(현상 7 · 개념 51 · 활동 4 · Edge 61 · 출처 11, `PROCESS` 17개). `concept-second-law`의 `formula_required: false` + 수식 존재는 오류가 아닌 검토 알림으로만 나온다.
+- 기존 데이터 하위 호환: 무지개·재사용성 5종 회귀 PASS, 신규 필드는 선택 속성이라 기존 개념 파일 수정 없이 통과.
+
+#### 후속 작업
+
+중·고등 수준에서 `무산소 호흡`과 `발효`를 어디까지 나란히 다룰지(중등은 일상 발효 중심, 고등·대학은 전자수용체 유무로 구분)는 콘텐츠 작성 단계에서 정한다. `PROCESS`·`PRINCIPLE` 경계와 `REGULATES` 인정 범위는 `06` §18 미확정으로 남긴다.
 
 ## 7. 실제 변경 기록 관리
 

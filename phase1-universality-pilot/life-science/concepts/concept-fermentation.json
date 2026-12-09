@@ -1,0 +1,63 @@
+{
+  "id": "concept-fermentation",
+  "type": "concept",
+  "title": "발효",
+  "definition": "전자전달계를 이용하지 않고, 해당과정에서 생긴 NADH를 산화해 NAD⁺를 재생함으로써 해당과정이 계속 진행되게 하는 대사 과정. 산소가 부족한 환경에서 주로 쓰이지만 산소가 있어도 일어날 수 있고, 생물과 조건에 따라 피루브산이 젖산·에탄올 등으로 바뀌는 경로가 다르다.",
+  "category": "PROCESS",
+  "primary_domain": "life-complex-system",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "효모가 설탕을 먹고 알코올과 기체를 만드는 것처럼, 산소 없이도 에너지를 얻는 방법이 있어요. 김치와 요구르트도 발효로 만들어져요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "산소가 부족할 때 세포는 발효로 적은 에너지를 얻는다. 사람의 근육에서는 젖산이, 효모에서는 알코올과 이산화탄소가 만들어진다. 발효는 전자전달계를 쓰지 않고 해당과정이 계속 돌아가게 하는 역할을 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "발효는 전자전달계를 쓰지 않는다. 해당과정에서 만든 NADH를 NAD⁺로 되돌려 주어야 해당과정이 계속 진행되므로, 발효의 핵심은 NAD⁺ 재생이다. 포도당 1분자당 ATP는 2개만 얻는다. 발효는 산소가 없을 때 흔하지만 산소가 있어도 일어날 수 있다.",
+      "equation": "C₆H₁₂O₆ → 2 젖산 + 2ATP (젖산 발효), C₆H₁₂O₆ → 2 에탄올 + 2CO₂ + 2ATP (알코올 발효)",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "젖산 발효·알코올 발효·혼합산 발효·뷰탄다이올 발효 등 생물과 조건에 따라 피루브산 이용 경로와 중간 물질이 다르다. 효모는 산소가 있어도 포도당 농도가 높으면 발효로 알코올을 만드는 산화발효를 보이고, 암세포도 산소가 있어도 해당과정 비중을 높인다. 발효는 산소 부재에만 한정되는 과정이 아니며, NADH를 NAD⁺로 재생해 산화환원 균형을 유지하는 것이 공통점이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "발효 경로의 조절과 산물 분포는 대사 공학·식품 발효·바이오 연료 생산의 설계 변수이며, 산화환원 균형(NADH/NAD⁺ 비)과 탄소 흐름이 수율을 정한다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "발효는 산소가 없을 때만 일어난다.",
+      "why_wrong": "산소 부족은 발효가 흔해지는 조건이지만 필요 조건은 아니다. 효모는 산소가 있어도 조건에 따라 포도당을 발효해 알코올을 만든다.",
+      "correct_explanation": "발효의 핵심은 산소의 유무가 아니라 NADH를 산화해 NAD⁺를 재생하는 것이다. 그래서 산소가 있는 환경에서도 발효가 일어날 수 있다.",
+      "check_question": "산소가 있는 곳에서도 효모가 알코올을 만드는 까닭은?"
+    },
+    {
+      "misconception": "발효는 미생물에게만 일어난다.",
+      "why_wrong": "사람의 근육, 효모, 세균 등 다양한 생물에서 일어난다.",
+      "correct_explanation": "세포 유형을 가리지 않고, NAD⁺ 재생이 필요한 조건이면 발효가 일어난다.",
+      "check_question": "요거트와 빵이 발효로 만들어지는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-biology-2e",
+    "source-campbell-biology"
+  ],
+  "review_status": "DRAFT",
+  "notes": "무산소 호흡(전자전달계 + 산소 외 최종 전자수용체)과 분리한 발효 노드. 전자전달계를 쓰지 않고 NAD⁺를 재생한다는 점을 핵심으로 두고, 산소 부재 전용이 아님을 정의·수준별 설명·오개념에 명시했다."
+}

@@ -1,7 +1,7 @@
 {
   "id": "concept-atomic-excitation",
   "type": "concept",
-  "title": "원자의 들뜸과 방출",
+  "title": "원자의 들뜸과 이완",
   "definition": "원자가 에너지를 받아 전자가 높은 에너지 준위로 올라가는 들뜸과, 들뜬 전자가 낮은 준위로 내려오며 특정 파장의 빛을 내는 이완의 과정.",
   "category": "PROCESS",
   "primary_domain": "matter-microscopic",

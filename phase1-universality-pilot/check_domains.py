@@ -5,7 +5,7 @@
 
 검사 구성
   ① 7개 주제 ID·필수 모듈 유형·분기/합류/도달 가능성 (파일럿 고유 검사)
-  ② 06_DATA_SCHEMA.md v1.3 §17 구조 규칙 전체(직접 검사)
+  ② 06_DATA_SCHEMA.md v1.4 §17 구조 규칙 전체(직접 검사)
   ③ 기존 pilot/validate_pilot.py의 데이터 일반 함수(check_domains·check_edges_and_refs·
      check_modules)를 수정 없이 재사용한 교차 검증
   ④ 7개 현상 modules 시뮬레이션(선택지 변경·order 반전·도달성)
@@ -76,7 +76,6 @@ DOMAINS = (
     "earth-space",
 )
 CATEGORIES = ("OBJECT", "CONCEPT", "PROCESS", "PRINCIPLE", "LAW", "THEORY", "MODEL")
-LAW_DIRECTION_HINTS = ("보존", "방향", "제약", "감소하지 않")
 REL_TYPES = {
     "CAUSES": "directed",
     "COMPOSED_OF": "directed",
@@ -107,7 +106,7 @@ PHEN_REQUIRED = {
 }
 CONCEPT_KEYS = {
     "id", "type", "title", "definition", "category", "primary_domain", "secondary_domains",
-    "cross_principles", "scientific_status", "level_content", "common_misconceptions",
+    "cross_principles", "scientific_status", "formula_required", "level_content", "common_misconceptions",
     "source_ids", "review_status", "notes",
 }
 CONCEPT_REQUIRED = {
@@ -540,7 +539,7 @@ def check_topics(data: Data) -> Check:
 
 # ---------------------------------------------------------------- ② 06 §17
 def check_schema(data: Data) -> Check:
-    check = Check(2, "06_DATA_SCHEMA.md v1.3 §17 구조 규칙")
+    check = Check(2, "06_DATA_SCHEMA.md v1.4 §17 구조 규칙")
     for message in data.load_errors:
         check.fail(message)
     cross_ids = {c.get("id") for c in data.cross}
@@ -614,14 +613,29 @@ def check_schema(data: Data) -> Check:
         definition = obj.get("definition", "")
         if not isinstance(definition, str) or not definition.strip():
             check.fail(f"{label}: definition이 비었다")
+        # formula_required는 LAW 전용 선택 속성이다(D-033).
+        formula_required = obj.get("formula_required", True)
+        if "formula_required" in obj and not isinstance(obj["formula_required"], bool):
+            check.fail(
+                f"{label}: formula_required가 boolean이 아니다 (값: {obj['formula_required']!r})"
+            )
+        if category != "LAW" and "formula_required" in obj:
+            check.fail(
+                f"{label}: formula_required는 category LAW에만 허용된다 (현재 {category})"
+            )
         equations = [
             v.get("equation") for v in obj.get("level_content", {}).values()
             if isinstance(v, dict) and v.get("equation")
         ]
         if category == "LAW":
-            directional = any(hint in definition for hint in LAW_DIRECTION_HINTS)
-            if not equations and not directional:
-                check.fail(f"{label}: LAW인데 equation이 없고 정의에도 보존 조건·방향성 제약 서술이 없다")
+            if formula_required is not False and not equations:
+                check.fail(
+                    f"{label}: LAW인데 formula_required가 false가 아니고(기본값 true) 어떤 수준에도 equation이 없다"
+                )
+            elif formula_required is False and equations:
+                check.note(
+                    f"{label}: formula_required=false인데 equation이 있다 — 오류가 아니라 검토 알림이다"
+                )
             if status != "ESTABLISHED":
                 check.fail(f"{label}: LAW의 scientific_status가 ESTABLISHED가 아니다")
         if category == "MODEL":
@@ -924,6 +938,8 @@ def check_regression() -> Check:
 # ---------------------------------------------------------------- ⑦ 보호 파일
 def check_protected() -> Check:
     check = Check(7, "보호 대상 무변경(00~10, 파일럿 데이터·스키마·검증기)")
+    # 보호 대상은 HEAD 커밋과 비교한다. 소유자가 승인한 변경(D-033 등)은 커밋 후 통과하며,
+    # 이 검사는 작업 중 커밋되지 않은 우발적 수정을 잡는 용도다.
     diff = run(["git", "diff", "--quiet", "HEAD", "--", *PROTECTED])
     if diff.returncode != 0:
         names = run(["git", "diff", "--name-only", "HEAD", "--", *PROTECTED]).stdout.strip()
@@ -966,7 +982,7 @@ def main() -> int:
     if any(not c.passed for c in checks):
         print("  판정: FAIL — 위 오류를 수정해야 한다.")
         return 1
-    print("  판정: PASS — 7주제가 06 v1.3 구조와 기존 검증기 로직을 통과했다.")
+    print("  판정: PASS — 7주제가 06 v1.4 구조와 기존 검증기 로직을 통과했다.")
     print("  주의: 이 검사는 데이터 구조만 검사하며 과학적 정확성을 보증하지 않는다.")
     return 0
 

@@ -102,6 +102,7 @@
       "learner_prompt": "세포 호흡은 한 장소에서 한꺼번에 일어나는 과정이 아닙니다. 해당과정은 세포질에서, 피루브산 산화와 시트르산 회로는 미토콘드리아 기질에서, 전자전달계는 내막에서 일어납니다. 미토콘드리아가 없는 원핵생물은 세포막에서 전자전달을 합니다. 세포 유형과 산소 조건에 따라 경로의 비중이 달라집니다.",
       "concept_ids": [
         "concept-glycolysis",
+        "concept-pyruvate-oxidation",
         "concept-citric-acid-cycle",
         "concept-electron-transport-chain",
         "concept-mitochondrion",
@@ -154,9 +155,10 @@
         "mod-respiration-homeostasis"
       ],
       "title": "산소가 없을 때",
-      "learner_prompt": "산소가 없으면 전자전달계가 멈추지만 해당과정은 계속됩니다. 이때 NADH를 다시 NAD⁺로 되돌리는 발효가 일어납니다. 사람의 근육에서는 젖산이, 효모에서는 알코올이 만들어지고, ATP 수율은 산소 호흡보다 훨씬 낮습니다. 미토콘드리아가 없는 원핵생물도 다양한 전자 수용체로 호흡합니다.",
+      "learner_prompt": "산소가 없으면 전자전달계가 멈추지만 해당과정은 계속됩니다. 이때 NADH를 다시 NAD⁺로 되돌리는 발효가 일어납니다. 발효는 산소가 부족할 때 흔하지만 산소가 있어도 일어날 수 있습니다. 사람의 근육에서는 젖산이, 효모에서는 알코올이 만들어지고, ATP 수율은 산소 호흡보다 훨씬 낮습니다. 미토콘드리아가 없는 원핵생물도 다양한 전자 수용체로 호흡합니다.",
       "concept_ids": [
         "concept-anaerobic-respiration",
+        "concept-fermentation",
         "concept-glycolysis",
         "concept-mitochondrion"
       ],
@@ -208,6 +210,7 @@
       "concept_ids": [
         "concept-trophic-energy-flow",
         "concept-anaerobic-respiration",
+        "concept-fermentation",
         "concept-atp"
       ],
       "activity_ids": []

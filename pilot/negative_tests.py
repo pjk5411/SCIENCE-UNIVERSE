@@ -13,9 +13,16 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
+from pathlib import Path
 
 import validate_pilot as vp
+
+SECOND_LAW = (
+    Path(__file__).resolve().parent.parent
+    / "phase1-universality-pilot" / "thermal-energy" / "concepts" / "concept-second-law.json"
+)
 
 
 def node(collection, node_id: str) -> dict:
@@ -140,6 +147,14 @@ def m_law_without_equation(data):
         level["equation"] = None
 
 
+def m_formula_required_non_law(data):
+    node(data.concepts, "concept-dispersion")["formula_required"] = False
+
+
+def m_formula_required_not_bool(data):
+    node(data.concepts, "concept-snell-law")["formula_required"] = "false"
+
+
 def m_observation_conditions_not_list(data):
     node(data.phenomena, "phen-rainbow")["observation_conditions"] = "태양이 등 뒤에 있을 때"
 
@@ -199,7 +214,11 @@ CASES = [
     ("EXPLAINS 역방향", "EXPLAINS는 concept → phenomenon 전용", vp.check_edges_and_refs, m_explains_reversed),
     ("EXPLAINS concept → concept", "concept → concept 설명 관계는 허용하지 않는다",
      vp.check_edges_and_refs, m_explains_concept_to_concept),
-    ("LAW에 식 없음", "equation이 없다", vp.check_categories, m_law_without_equation),
+    ("LAW에 식 없음(formula_required 생략)", "equation이 없다", vp.check_categories, m_law_without_equation),
+    ("비-LAW에 formula_required", "formula_required는 category LAW에만 허용된다",
+     vp.check_categories, m_formula_required_non_law),
+    ("formula_required 비-boolean", "formula_required가 boolean이 아니다",
+     vp.check_categories, m_formula_required_not_bool),
     ("observation_conditions가 배열이 아님", "observation_conditions가 배열이 아니다",
      vp.check_edges_and_refs, m_observation_conditions_not_list),
     ("safety_notes 빈 항목", "safety_notes에 빈 항목", vp.check_edges_and_refs, m_safety_notes_empty_item),
@@ -213,11 +232,23 @@ CASES = [
 ]
 
 
-def p_law_direction_without_equation(data):
-    concept = node(data.concepts, "concept-snell-law")
-    for level in concept["level_content"].values():
+def _add_second_law(data) -> dict:
+    """범용성 파일럿의 concept-second-law를 메모리에만 추가한다(원본 파일은 읽기만 한다)."""
+    obj = json.loads(SECOND_LAW.read_text(encoding="utf-8"))
+    data.concepts.append((SECOND_LAW, obj))
+    data.index[obj["id"]] = {"kind": "concept", "path": SECOND_LAW, "obj": obj}
+    return obj
+
+
+def p_formula_required_false_without_equation(data):
+    obj = _add_second_law(data)
+    obj["formula_required"] = False
+    for level in obj["level_content"].values():
         level["equation"] = None
-    concept["definition"] = "빛이 두 매질의 경계를 지날 때 굴절되는 방향을 정하는, 실험적으로 반복 검증된 규칙적 제약."
+
+
+def p_formula_required_false_with_equation(data):
+    _add_second_law(data)
 
 
 def p_precedes_process_to_process(data):
@@ -235,7 +266,10 @@ def p_precedes_process_to_process(data):
 
 
 POSITIVE_CASES = [
-    ("방향성 LAW는 equation 없이 통과", vp.check_categories, p_law_direction_without_equation),
+    ("concept-second-law: formula_required=false + 수식 제거 통과",
+     vp.check_categories, p_formula_required_false_without_equation),
+    ("concept-second-law: formula_required=false + 수식 존재는 통과(검토 알림)",
+     vp.check_categories, p_formula_required_false_with_equation),
     ("정상 PRECEDES(PROCESS → PROCESS) 통과", vp.check_edges_and_refs, p_precedes_process_to_process),
 ]
 

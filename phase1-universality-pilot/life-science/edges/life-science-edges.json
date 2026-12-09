@@ -207,15 +207,52 @@
       "review_status": "DRAFT"
     },
     {
-      "id": "edge-glycolysis-citric-acid-cycle",
+      "id": "edge-glycolysis-fermentation",
       "type": "edge",
       "source_id": "concept-glycolysis",
+      "target_id": "concept-fermentation",
+      "relation_type": "PRECEDES",
+      "description": "해당과정에서 피루브산과 NADH가 만들어지고, 발효에서는 그 NADH가 산화되어 NAD⁺가 재생되며, 재생된 NAD⁺가 해당과정으로 되돌아가 다시 쓰이는 상류→하류 관계다. 발효 유형에 따라 피루브산이 젖산·에탄올 등으로 바뀌는 경로와 중간 물질이 달라 단일 반응으로 일반화하지 않는다.",
+      "conditions": [
+        "발효는 주로 산소가 부족한 환경에서 활발하지만, 산소가 존재해도 일어날 수 있는 생물학적 사례(효모 등)가 있으므로 산소가 없는 조건에만 한정하지 않는다.",
+        "발효가 NADH를 산화해 NAD⁺를 재생해야 해당과정이 계속 진행될 수 있다.",
+        "젖산 발효·알코올 발효 등 발효 유형에 따라 피루브산 이용 경로와 중간 물질이 다르다."
+      ],
+      "source_ids": [
+        "source-campbell-biology",
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-glycolysis-pyruvate-oxidation",
+      "type": "edge",
+      "source_id": "concept-glycolysis",
+      "target_id": "concept-pyruvate-oxidation",
+      "relation_type": "PRECEDES",
+      "description": "세포질의 해당과정이 포도당을 피루브산으로 나누고, 그 피루브산이 피루브산 산화의 기질로 넘어가는 상류→하류 관계다. 해당과정의 산출물(피루브산·NADH)이 다음 단계의 입력이 된다.",
+      "conditions": [
+        "유산소 경로에서는 피루브산이 진핵세포의 미토콘드리아 기질 또는 원핵세포의 세포질에서 아세틸-CoA로 산화된다.",
+        "발효 경로에서는 피루브산이 젖산·에탄올 등으로 환원되므로 이 관계가 진행되지 않는다.",
+        "해당과정이 완전히 끝난 뒤 다음 단계가 시작되는 것이 아니라, 산출물이 생기는 대로 다음 단계로 공급되는 대사 상류→하류 관계다."
+      ],
+      "source_ids": [
+        "source-campbell-biology",
+        "source-openstax-biology-2e"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-pyruvate-oxidation-citric-acid-cycle",
+      "type": "edge",
+      "source_id": "concept-pyruvate-oxidation",
       "target_id": "concept-citric-acid-cycle",
       "relation_type": "PRECEDES",
-      "description": "세포질의 해당과정이 포도당을 피루브산으로 나눈 뒤, 그 산화 산물이 미토콘드리아 기질의 시트르산 회로로 들어가는 상류→하류 순서 관계다. 해당과정의 산출물이 다음 단계의 입력이 된다.",
+      "description": "피루브산 산화가 만든 아세틸-CoA가 시트르산 회로의 입력으로 들어가 시트르산을 만드는 상류→하류 관계다. 피루브산 산화의 산출물이 회로의 연료가 된다.",
       "conditions": [
-        "산소가 충분해 피루브산이 미토콘드리아로 들어가 아세틸-CoA로 산화될 때 성립한다(유산소 조건).",
-        "산소가 부족하면 피루브산은 젖산 발효·알코올 발효로 가고 시트르산 회로는 진행되지 않는다."
+        "아세틸-CoA가 옥살아세트산과 결합해 시트르산이 되면서 회로가 시작된다.",
+        "피루브산 산화 자체는 산소를 직접 쓰지 않지만, NADH가 전자전달계에서 재산화되지 못하면(산소 부족) 이 관계도 함께 멈춘다.",
+        "시간적 완료가 아니라 대사 상류→하류 관계이며, 회로의 중간 산물과 NADH·아세틸-CoA가 피루브산 산화의 속도에 되먹임으로 영향을 준다."
       ],
       "source_ids": [
         "source-campbell-biology",
@@ -246,9 +283,10 @@
       "source_id": "concept-enzyme",
       "target_id": "concept-glycolysis",
       "relation_type": "REGULATES",
-      "description": "해당과정을 일으키는 것은 효소가 아니라 포도당의 분해 자체이며, 효소는 각 단계의 활성화 에너지를 낮춰 반응 속도를 높이거나 억제 물질을 통해 늦춘다. 발생이 아니라 속도를 조절하는 관계다.",
+      "description": "해당과정을 일으키는 것은 효소가 아니라 포도당의 분해 자체이며, 효소는 발생이 아니라 속도를 조절하는 관계다. 다만 두 층위를 구분한다. 일반 효소는 각 단계의 반응을 촉매해 활성화 에너지를 낮추고 그 반응의 속도를 높인다. 이와 별개로 인산과당키나아제(PFK) 같은 조절 효소는 ATP·AMP·시트르산 농도에 반응해 해당과정 전체의 흐름을 조절한다. 모든 효소가 해당과정 전체를 조절한다고 일반화하지 않는다.",
       "conditions": [
-        "효소 농도와 활성(예: 인산과당키나아제의 조절)에 따라 해당과정의 속도가 달라진다.",
+        "조절 효소(인산과당키나아제 PFK 등)의 활성과 그에 대한 억제·활성 물질의 농도에 따라 해당과정 전체의 속도가 달라진다.",
+        "일반 효소는 맡은 개별 반응의 활성화 에너지를 낮춰 그 반응 속도만 높이며, 해당과정 전체의 조절 기능을 갖는 것은 아니다.",
         "효소는 반응을 새로 만들지 않고 이미 가능한 반응의 속도만 바꾼다."
       ],
       "source_ids": [

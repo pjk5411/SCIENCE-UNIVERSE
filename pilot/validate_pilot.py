@@ -9,7 +9,8 @@
      PRECEDES 양 끝점 PROCESS·순환 금지, Edge conditions 문자열 배열,
      존재하지 않는 참조 ID, observation_conditions·safety_notes 형식,
      modules의 start_module_id·next_ids·next_options 일치, 도달 불가능한 모듈·고아 노드 검사
-  ③ concept category 7종이 실제 데이터에서 모두 사용되고 정의와 부합하는지 검사
+  ③ concept category 7종이 실제 데이터에서 모두 사용되고 정의와 부합하는지,
+     LAW의 formula_required(D-033: LAW 전용 boolean, 생략 시 true) 규칙을 지키는지 검사
   ④ modules 배열만 수정했을 때 탐험 순서·분기 경로가 코드 수정 없이 바뀌는지 시뮬레이션
   ⑤ 타 현상 재사용성 스모크 테스트(번개·오로라·일식·소리·자석)
 
@@ -63,8 +64,8 @@ REL_TYPES = {
     "SHARES_MATH": "undirected",
     "ANALOGY": "undirected",
 }
-# LAW는 식(equation)으로 제시할 수 없는 보존·방향성 법칙도 포함한다(D-032).
-LAW_DIRECTION_HINTS = ("보존", "방향", "제약", "감소하지 않")
+# LAW의 수식 여부는 선택 속성 formula_required로 명시한다(D-033). 생략 시 기본값 true다.
+# 정의 문구의 키워드로 수식 면제를 추측하지 않는다(오탐 방지).
 MODULE_TYPES = ("observe", "question", "mechanism", "experiment", "deep_dive", "extension")
 PRINCIPLE_TAGS = ("from-phenomenon", "understand-investigate", "connect-extend")
 LEVELS = ("preschool", "elementary", "middle", "high", "university", "advanced")
@@ -87,7 +88,7 @@ CROSS_KEYS = {"id", "name", "definition", "status"}
 CROSS_STATUS = ("PROPOSED", "APPROVED")
 CONCEPT_KEYS = {
     "id", "type", "title", "definition", "category", "primary_domain", "secondary_domains",
-    "cross_principles", "scientific_status", "level_content", "common_misconceptions",
+    "cross_principles", "scientific_status", "formula_required", "level_content", "common_misconceptions",
     "source_ids", "review_status", "notes",
 }
 MODULE_KEYS = {
@@ -788,13 +789,29 @@ def check_categories(data: Data) -> Check:
             check.fail(f"{label}: definition이 비었다")
         status = obj.get("scientific_status")
 
+        # formula_required는 LAW 전용 선택 속성이다(D-033).
+        formula_required = obj.get("formula_required", True)
+        if "formula_required" in obj and not isinstance(obj["formula_required"], bool):
+            check.fail(
+                f"{label}: formula_required가 boolean이 아니다 (값: {obj['formula_required']!r})"
+            )
+        if category != "LAW" and "formula_required" in obj:
+            check.fail(
+                f"{label}: formula_required는 category LAW에만 허용된다 (현재 {category})"
+            )
+
         # category 정의와 부합하는지 확인하는 구조적 규칙
         if category == "LAW":
             equations = [v.get("equation") for v in obj.get("level_content", {}).values()
                          if isinstance(v, dict) and v.get("equation")]
-            directional = any(hint in definition for hint in LAW_DIRECTION_HINTS)
-            if not equations and not directional:
-                check.fail(f"{label}: LAW인데 equation이 없다 — 어떤 수준에도 식이 없고 정의에도 보존 조건·방향성 제약 서술이 없다")
+            if formula_required is not False and not equations:
+                check.fail(
+                    f"{label}: LAW인데 formula_required가 false가 아니고(기본값 true) 어떤 수준에도 equation이 없다"
+                )
+            elif formula_required is False and equations:
+                check.note(
+                    f"{label}: formula_required=false인데 equation이 있다 — 오류가 아니라 검토 알림이다(수식 유무만으로 법칙 성격을 판정하지 않는다)"
+                )
             if status != "ESTABLISHED":
                 check.fail(f"{label}: LAW의 scientific_status가 ESTABLISHED가 아니다 ({status})")
         if category == "MODEL":

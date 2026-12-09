@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — DECISION LOG
 
 - **문서명**: `03_DECISION_LOG.md`
-- **버전**: 1.3
+- **버전**: 1.4
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -52,7 +52,7 @@ AI의 제안은 프로젝트 소유자의 승인을 받기 전까지 `APPROVED`�
 - 승인되지 않은 항목은 `NEEDS_REVIEW` 또는 `PROPOSED`로 두고 `**검토 요청**: pjk5411 (결정 대기)`처럼 대기 상태를 남긴다.
 - 기존 항목의 상태나 승인 기록을 바꾸면 `08_CHANGELOG.md`에 함께 기록한다.
 
-2026-12-09 기준으로, 프로젝트 소유자 `pjk5411`이 승인한 항목은 **30건**이다(승인일 모두 2026-12-09).
+2026-12-09 기준으로, 프로젝트 소유자 `pjk5411`이 승인한 항목은 **31건**이다(승인일 모두 2026-12-09).
 
 - 기존 승인 6건: D-001, D-002, D-003, D-023, D-024, D-025
 - 1라운드 승인 7건: D-004, D-005, D-006, D-014, D-015, D-022, D-026
@@ -60,9 +60,10 @@ AI의 제안은 프로젝트 소유자의 승인을 받기 전까지 `APPROVED`�
 - 수정안·보강안 확정 2건: D-011(수정안), D-012(보강안)
 - Phase 1 최종 확정 5건: D-027, D-028, D-029, D-030, D-031
 - Phase 1 후속 확정 1건: D-032
+- Phase 1 과학 검수 보완 확정 1건: D-033
 - 4라운드 승인 3건: D-008(6대 과학 영역, 지구와 우주 포함), D-009(4대 교차 원리), D-020(첫 MVP 현상 무지개)
 
-나머지는 **`NEEDS_REVIEW` 1건**(D-013, ③ 단순 기본 화면+확장이 유력 후보, 프로토타입 검증 시까지 보류)과 **`DEFERRED` 1건**(D-021, 무지개 MVP 제작·검증 완료 시점에 재검토)이다. 총 32건이며 `PROPOSED`는 0건이다.
+나머지는 **`NEEDS_REVIEW` 1건**(D-013, ③ 단순 기본 화면+확장이 유력 후보, 프로토타입 검증 시까지 보류)과 **`DEFERRED` 1건**(D-021, 무지개 MVP 제작·검증 완료 시점에 재검토)이다. 총 33건이며 `PROPOSED`는 0건이다.
 
 이력: 같은 날 오전 `LOG-003`에서 승인 범위를 기존 6건으로 좁히고 D-004·D-005·D-006·D-007·D-010·D-014·D-015·D-016·D-017·D-018·D-019·D-020·D-022·D-026의 14건을 `NEEDS_REVIEW`로 되돌렸다. 이후 소유자가 1·2라운드 13건, D-011 수정안·D-012 보강안, 4라운드 3건(D-008·D-009·D-020)을 직접 승인하고 D-021을 보류로 정했다(`LOG-004`·`LOG-005`). 상태를 되돌리거나 올릴 때도 각 항목의 결정 내용·제안 내용·검토 사항은 삭제하지 않고 보존한다. 승인이 확인된 항목만 `**승인**: pjk5411, YYYY-MM-DD`를 남기고 `APPROVED`로 올린다.
 
@@ -102,8 +103,9 @@ AI의 제안은 프로젝트 소유자의 승인을 받기 전까지 `APPROVED`�
 | D-030 | 교차 원리 레지스트리 구조(목록 미확정) | `APPROVED` | pjk5411, 2026-12-09 |
 | D-031 | 무지개 파일럿 과학적·구조적 수정 | `APPROVED` | pjk5411, 2026-12-09 |
 | D-032 | Phase 1 후속 설계 확정(PROCESS·PRECEDES·REGULATES·보조 영역 3개·conditions) | `APPROVED` | pjk5411, 2026-12-09 |
+| D-033 | A~E 과학 검수 보완(발효 분리·피루브산 산화·`formula_required`·`REGULATES` 보완) | `APPROVED` | pjk5411, 2026-12-09 |
 
-- `APPROVED` 30건, `NEEDS_REVIEW` 1건(D-013), `DEFERRED` 1건(D-021), `PROPOSED` 0건이다. 32건 전체가 위 표에 있다.
+- `APPROVED` 31건, `NEEDS_REVIEW` 1건(D-013), `DEFERRED` 1건(D-021), `PROPOSED` 0건이다. 33건 전체가 위 표에 있다.
 - `02_MASTER_DESIGN.md` §16은 이 표의 결정 상태를 인용하고, 그 결정을 전제로 남은 세부 설계 항목을 따로 적는다. 두 표가 어긋나면 이 표가 정본이다.
 
 ## 4. 프로젝트 정체성과 방향
@@ -536,6 +538,47 @@ AI별 역할은 작업 효율에 따라 조정할 수 있지만 프로젝트 소
 
 - **근거**: 소유자 최종 승인(2026-12-09). 범용성 파일럿 `REPORT.md`의 제안 Q-A~Q-E와 지적 G-01·G-02·G-07·G-08.
 - **관련 문서**: `06` §5·§7·§10·§17·§18, `pilot/schema/phase1.schema.json`(v0.3), `pilot/validate_pilot.py`, `pilot/negative_tests.py`, `phase1-universality-pilot/check_domains.py`, `phase1-universality-pilot/life-science/edges/life-science-edges.json`, `phase1-universality-pilot/thermal-energy/edges/thermal-energy-edges.json`, `08` `LOG-008`.
+
+### D-033. A~E 과학 검수 보완 및 `formula_required` 도입
+
+- **상태**: `APPROVED`
+- **승인**: pjk5411, 2026-12-09
+- **결정 내용**: ChatGPT 과학 검수에서 제기된 A~E 항목과 소유자의 세부 조건을 반영한다.
+
+**A. 무산소 호흡과 발효 분리**
+
+1. `concept-anaerobic-respiration`은 ID를 유지하고, `title`을 `"무산소 호흡"`으로 바꾸며 정의·`level_content`를 **산소 이외의 최종 전자수용체와 전자전달계를 쓰는 호흡**에 집중시킨다.
+2. `concept-fermentation`(`PROCESS`, `"발효"`)을 신설한다. 전자전달계를 쓰지 않고 `NADH`를 산화해 `NAD⁺`를 재생함으로써 해당과정을 지속시키는 과정으로 정의하고, **산소가 있어도 발효가 일어나는 생물학적 사례(효모 등)가 있으므로 산소 부재 전용으로 한정하지 않는다.**
+3. `edge-glycolysis-fermentation`(`PRECEDES`)을 추가한다. 해당과정에서 피루브산·`NADH`가 생기고 발효에서 `NADH`가 산화되어 `NAD⁺`가 재생되며 그 `NAD⁺`가 해당과정에 다시 쓰이는 관계를 `description`에 적고, 발효 유형별 경로 차이와 산소 존재 시 가능성을 `conditions`에 명시한다.
+4. `phen-cellular-respiration`의 `mod-respiration-anaerobic`·`mod-respiration-extension`에 `concept-fermentation`을 넣는다.
+
+**B. 원자의 들뜸과 이완**
+
+5. `concept-atomic-excitation`은 ID·참조를 유지하고 `title`만 `"원자의 들뜸과 방출"` → `"원자의 들뜸과 이완"`으로 바꾼다. 저장소에서 제목 문자열을 복사해 쓰는 다른 파일·모듈은 없음을 확인했다.
+
+**C. `formula_required` 도입과 `LAW` 검증 개선**
+
+6. `formula_required`(`boolean`)를 **`category: "LAW"` 전용 선택 속성**으로 둔다. 생략 시 Python 검증기에서 `True`를 적용하고, 비-`LAW`에 있으면 실패, `boolean`이 아니면 실패로 처리한다. `06` §7, `phase1.schema.json`(Draft 2020-12 `if/then/else`), `validate_pilot.py`, `check_domains.py`를 같은 규칙으로 맞춘다.
+7. `LAW_DIRECTION_HINTS` 키워드 기반 예외를 제거한다. `formula_required`가 `false`가 아닌데 `equation`이 없으면 실패다. `false`인데 `equation`이 있으면 오류가 아니라 검토 알림(warning/info)이다.
+8. `concept-second-law`에만 `formula_required: false`를 넣고(기존 `ΔS_total ≥ 0` 유지), 나머지 `LAW` 5종(뉴턴 제2·3법칙·에너지 보존·선팽창·스넬 법칙)은 생략(기본값 `true`)한다.
+9. `negative_tests.py` 양성 케이스를 `concept-second-law`(`false`+수식 제거)로 교체하고, "스넬 법칙 수식 누락", "비-`LAW`에 `formula_required`", "비-boolean 값" 음성 케이스를 추가한다.
+
+**D. `REGULATES` 2건 보완**
+
+10. `edge-temperature-evaporation`: 액체 상태에서 끓는점 미만에도 증발이 일어나고, 온도는 증발 자체가 아니라 속도의 조절 요인이며, 표면적·습도·바람 동일 전제와 순증발·응축(포화 증기압) 구분을 명시한다.
+11. `edge-enzyme-glycolysis`: 일반 효소의 개별 반응 촉매 기능과 조절 효소(인산과당키나아제 PFK 등)의 대사 속도 조절 기능을 분리하고, 모든 효소가 해당과정 전체를 조절한다고 표현하지 않는다(`REGULATES` 방향 유지).
+
+**E. 피루브산 산화 신설(`EXPLAINS` 미추가)**
+
+12. `concept-pyruvate-oxidation`(`PROCESS`, `"피루브산 산화"`)을 신설한다. 피루브산→아세틸-CoA 전환, 진핵 미토콘드리아 기질·원핵 세포질, 반응 자체의 산소 미소비, 유산소 경로 연결·발효 구분을 명시한다.
+13. `edge-glycolysis-citric-acid-cycle`을 삭제하고 `edge-glycolysis-pyruvate-oxidation`·`edge-pyruvate-oxidation-citric-acid-cycle`(`PRECEDES`)로 교체한다. **`edge-pyruvate-oxidation-cellular-respiration`(`EXPLAINS`)는 추가하지 않는다.** `mod-respiration-pathway`에 `concept-pyruvate-oxidation`을 넣는다.
+
+**검증 중 발견한 스키마 결함 보정**
+
+14. `phase1.schema.json`의 `crossPrincipleRegistry` 정의가 `cross_principles`만 요구해 개념·현상 문서도 이 `$defs`에 유효해지는 **루트 `oneOf` 모호성**이 있었다. 레지스트리 실제 파일과 §5-1 형식을 반영해 `required`에 `version`을 추가해 한 문서가 한 유형에만 해당하게 했다. 데이터·결정 내용에는 영향이 없다.
+
+- **근거**: 소유자 최종 승인(2026-12-09). ChatGPT 과학 검수(A~E)와 소유자의 세부 조건(발효 `PRECEDES` 서술, `formula_required` 조건부 규칙·기본값 처리·검토 알림, 제목 동기화, 실행 전 체크리스트).
+- **관련 문서**: `06` §7·§17·§18, `03` D-032, `08` `LOG-009`, `pilot/schema/phase1.schema.json`(v0.4), `pilot/validate_pilot.py`, `pilot/negative_tests.py`, `phase1-universality-pilot/check_domains.py`, `phase1-universality-pilot/life-science/**`, `phase1-universality-pilot/thermal-energy/**`, `pilot/reusability/concepts/concept-atomic-excitation.json`.
 
 ## 12. 보류 및 후속 검토 항목
 
