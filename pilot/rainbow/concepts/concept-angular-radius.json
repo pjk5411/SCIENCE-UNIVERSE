@@ -1,0 +1,66 @@
+{
+  "id": "concept-angular-radius",
+  "type": "concept",
+  "title": "무지개의 각반경",
+  "definition": "관측자가 보는 무지개 띠가 반대태양점(태양 반대 방향의 점)에서 떨어진 각도. 주무지개는 붉은빛 약 42.4°에서 보랏빛 약 40.6° 사이의 띠로, 쌍무지개는 약 50.4°에서 53.4° 사이에 나타난다.",
+  "category": "CONCEPT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "무지개는 하늘 어디에 붙어 있는 것이 아니라, 해 반대쪽에서 약 42도쯤 떨어진 방향에 보여요. 그래서 손을 뻗어 각도를 재어 볼 수 있어요.",
+      "equation": null,
+      "analogy": {
+        "text": "무지개는 하늘에 그려진 그림이 아니라, 내 눈에서 42도 방향으로 열린 원뿔 모양으로 보이는 빛이다.",
+        "matched_aspects": [
+          "방향(각도)으로 위치를 말할 수 있다"
+        ],
+        "limits": [
+          "무지개 자체는 눈에 보이는 물체가 아니다",
+          "관측자가 움직이면 같은 각도지만 다른 물방울에서 빛이 온다"
+        ]
+      }
+    },
+    "middle": {
+      "explanation": "태양과 내 눈, 그리고 반대태양점을 잇는 선을 기준으로 무지개 띠까지의 각도를 재면 약 40°~42°이다. 해가 높이 떠 있으면 이 각도에 해당하는 하늘이 땅 아래로 가려져 무지개가 보이지 않는다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "구형 물방울의 편향각이 충돌 매개변수에 따라 변하다가 극값을 가지며, 그 극값이 띠의 각도를 정한다. 주무지개는 편향 약 137.6°(붉은빛), 쌍무지개는 약 231°이므로 반대태양점에서 각각 약 42.4°, 약 51°에 나타난다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "무지개는 특정 각도의 원뿔 껍질에서 오는 빛의 집중(caustic)이다. 관측자마다 다른 물방울에서 빛이 오므로 '내 무지개'와 '너의 무지개'는 서로 다르다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무지개는 하늘의 한 장소에 있는 물체다.",
+      "why_wrong": "무지개는 관측 방향과 각도로 정해지는 현상이다. 관측자가 움직이면 보이는 물방울이 바뀐다.",
+      "correct_explanation": "무지개는 반대태양점을 중심으로 한 원뿔 껍질 방향에서 오는 빛의 집중이며, 비행기에서는 온전한 원으로 보인다.",
+      "check_question": "한 걸음 옆으로 이동하면 왜 무지개가 따라오는 것처럼 보일까?"
+    }
+  ],
+  "source_ids": [
+    "source-adam-2002",
+    "source-nussenzveig-1977"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

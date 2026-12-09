@@ -1,0 +1,64 @@
+{
+  "id": "concept-refraction",
+  "type": "concept",
+  "title": "빛의 굴절",
+  "definition": "빛이 서로 다른 매질의 경계를 지날 때, 두 매질에서의 속력 차이 때문에 진행 방향이 꺾이는 원리.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "물속에 담근 빨대가 꺾여 보여요. 빛이 물과 공기를 지나면서 방향을 바꾸기 때문이에요.",
+      "equation": null,
+      "analogy": {
+        "text": "물에 들어간 빨대가 꺾여 보이는 것은 빛이 물에서 공기로 나올 때 방향을 바꾸기 때문이다.",
+        "matched_aspects": [
+          "물 밖에서 물속을 볼 때 실제와 다르게 보인다"
+        ],
+        "limits": [
+          "빨대 자체가 꺾인 것은 아니다"
+        ]
+      }
+    },
+    "elementary": {
+      "explanation": "빛이 공기에서 물로 들어갈 때 방향이 조금 꺾여요. 물속 물체가 다른 자리에 있는 것처럼 보이는 까닭이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛이 매질의 경계를 지날 때 속력이 달라지면서 진행 방향이 바뀐다. 수직으로 들어가면 방향은 바뀌지 않는다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "경계면에서 파면의 위상이 이어져야 하므로 진행 방향이 바뀐다. 입사각과 굴절각의 관계는 스넬 법칙으로 나타낸다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "경계에서 전기장·자기장의 접선 성분이 연속이라는 조건이 굴절각과 반사율(프레넬 계수)을 정한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "빛은 경계에서 힘을 받아 꺾인다.",
+      "why_wrong": "빛이 매질 안에서 느려지거나 빨라지는 속력 차이와 경계에서의 위상 연속 조건이 방향 변화를 만든다.",
+      "correct_explanation": "빛의 진행 방향은 매질에 따른 속력 차이 때문에 꺾이며, 그 정도는 굴절률로 정량화된다.",
+      "check_question": "빛이 수직으로 경계에 들어가면 왜 꺾이지 않을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

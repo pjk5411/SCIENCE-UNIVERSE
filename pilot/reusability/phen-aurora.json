@@ -1,0 +1,135 @@
+{
+  "id": "phen-aurora",
+  "type": "phenomenon",
+  "title": "오로라",
+  "summary": "태양풍의 하전 입자가 지구 자기장을 따라 극지방 대기로 들어가 원자를 들뜨게 하며 하늘에 빛의 띠를 만드는 현상.",
+  "primary_domain": "earth-space",
+  "secondary_domains": [
+    "field-wave-em",
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "start_module_id": "mod-aurora-observe",
+  "modules": [
+    {
+      "id": "mod-aurora-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-aurora-question"
+      ],
+      "title": "오로라 관찰하기",
+      "learner_prompt": "오로라는 어떤 색과 모양으로 보이나요? 어느 지역에서 잘 보이나요?",
+      "concept_ids": [],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-aurora-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-aurora-wind",
+        "mod-aurora-color"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "오로라에 대해 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-wind",
+          "label": "입자는 어떻게 극지방으로 올까?",
+          "target_id": "mod-aurora-wind"
+        },
+        {
+          "option_id": "opt-color",
+          "label": "색은 왜 초록과 빨강으로 나뉠까?",
+          "target_id": "mod-aurora-color"
+        }
+      ]
+    },
+    {
+      "id": "mod-aurora-wind",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-aurora-extension"
+      ],
+      "title": "태양풍과 지구 자기권",
+      "learner_prompt": "태양에서 온 입자는 왜 극지방으로 모여들까요?",
+      "concept_ids": [
+        "concept-solar-wind",
+        "concept-magnetosphere"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-aurora-color",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-aurora-extension"
+      ],
+      "title": "들뜬 원자가 내는 빛",
+      "learner_prompt": "산소와 질소가 내는 빛의 색이 다른 까닭은 무엇일까요?",
+      "concept_ids": [
+        "concept-atomic-excitation",
+        "concept-photon"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-aurora-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 50,
+      "next_ids": [],
+      "title": "다른 행성의 오로라",
+      "learner_prompt": "목성과 토성에서도 오로라가 관측됩니다. 무엇이 다를까요?",
+      "concept_ids": [
+        "concept-magnetosphere"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "태양에서 온 입자가 지구 위쪽 공기와 만나 하늘을 초록색이나 빨간색으로 빛나게 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "태양풍 입자가 지구 자기장을 따라 극지방 대기로 들어가 산소·질소 원자를 들뜨게 하고, 원자가 빛을 내며 오로라가 된다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "타 현상 재사용성 스모크 테스트용 골격 데이터. 과학 내용은 최소 수준이며 검수 전이다."
+}

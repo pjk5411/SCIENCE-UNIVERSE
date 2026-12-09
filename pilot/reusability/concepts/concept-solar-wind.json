@@ -1,0 +1,49 @@
+{
+  "id": "concept-solar-wind",
+  "type": "concept",
+  "title": "태양풍",
+  "definition": "태양 코로나에서 우주 공간으로 계속 흘러나오는 하전 입자의 흐름. 지구 자기장과 상호작용하며 오로라를 만든다.",
+  "category": "CONCEPT",
+  "primary_domain": "earth-space",
+  "secondary_domains": [
+    "field-wave-em"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "태양에서 우주로 계속 입자가 불어 나오는데, 이것을 태양풍이라고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "태양에서 나온 전기를 띤 입자의 흐름이 지구 근처에 도착하면 지구 자기장과 상호작용한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

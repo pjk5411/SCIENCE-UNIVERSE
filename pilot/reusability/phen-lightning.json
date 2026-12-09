@@ -1,0 +1,134 @@
+{
+  "id": "phen-lightning",
+  "type": "phenomenon",
+  "title": "번개",
+  "summary": "구름 안에서 분리된 전하가 공기를 뚫고 방전하며 빛과 소리를 내는 현상.",
+  "primary_domain": "earth-space",
+  "secondary_domains": [
+    "field-wave-em"
+  ],
+  "cross_principles": [],
+  "start_module_id": "mod-lightning-observe",
+  "modules": [
+    {
+      "id": "mod-lightning-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-lightning-question"
+      ],
+      "title": "번개 관찰하기",
+      "learner_prompt": "번개가 칠 때 무엇이 먼저 보이고 무엇이 먼저 들리나요? 하늘의 어느 쪽에서 번개가 치나요?",
+      "concept_ids": [],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-lightning-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-lightning-charge",
+        "mod-lightning-path"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "번개에 대해 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-charge",
+          "label": "구름 속 전하는 어떻게 모일까?",
+          "target_id": "mod-lightning-charge"
+        },
+        {
+          "option_id": "opt-path",
+          "label": "번개는 왜 지그재그로 칠까?",
+          "target_id": "mod-lightning-path"
+        }
+      ]
+    },
+    {
+      "id": "mod-lightning-charge",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-lightning-extension"
+      ],
+      "title": "구름 속 전하 분리",
+      "learner_prompt": "얼음 알갱이와 물방울이 부딪히면 왜 전하가 위아래로 갈라질까요?",
+      "concept_ids": [
+        "concept-charge-separation",
+        "concept-electric-field"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-lightning-path",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-lightning-extension"
+      ],
+      "title": "공기를 뚫는 방전 통로",
+      "learner_prompt": "공기는 전기가 통하지 않는데, 어떻게 전기가 공기를 지나갈까요?",
+      "concept_ids": [
+        "concept-dielectric-breakdown",
+        "concept-electric-field"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-lightning-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 50,
+      "next_ids": [],
+      "title": "천둥과 피뢰침",
+      "learner_prompt": "번개 소리(천둥)가 늦게 들리는 까닭과, 피뢰침이 하는 일을 알아보세요.",
+      "concept_ids": [
+        "concept-sound-wave"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "번개는 구름 속에 모인 전기가 한꺼번에 공기를 지나가며 빛과 소리를 내는 것이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "구름 안에서 전하가 분리되면 공기 중의 전기장이 커지고, 공기를 뚫는 방전이 일어나 빛과 열, 소리가 발생한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "타 현상 재사용성 스모크 테스트용 골격 데이터. 과학 내용은 최소 수준이며 검수 전이다."
+}

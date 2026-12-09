@@ -1,0 +1,47 @@
+{
+  "id": "concept-magnetic-force",
+  "type": "concept",
+  "title": "자기력",
+  "definition": "자기장 안에서 다른 자석이나 움직이는 전하, 전류가 받는 힘.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "자석끼리 밀거나 당기는 힘을 자기력이라고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "자기력은 같은 극에서 밀고 다른 극에서 당기는 방향으로 작용하며, 거리가 멀수록 약해진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

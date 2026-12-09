@@ -1,0 +1,56 @@
+{
+  "id": "concept-total-internal-reflection",
+  "type": "concept",
+  "title": "전반사",
+  "definition": "빛이 굴절률이 큰 매질에서 작은 매질로 나가려 할 때, 입사각이 임계각보다 크면 경계를 통과하지 못하고 모두 반사되는 원리. 물과 공기의 경계에서 임계각은 약 48.6°이다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "물속에서 비스듬히 나가는 빛이 너무 비스듬하면 물 밖으로 나오지 못하고 모두 반사돼요. 이 현상을 전반사라고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "임계각은 sin θ_c = n₂/n₁로 정해진다. 물–공기 경계에서는 약 48.6°보다 큰 입사각에서 전반사가 일어난다.",
+      "equation": "sin θ_c = n₂ / n₁",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "전반사에서는 경계 너머로 진행하는 파가 사라지고 표면을 따라 감쇠하는 에바네센트 파가 생긴다. 광섬유와 내시경의 원리다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무지개는 물방울 안에서 전반사가 일어나서 생긴다.",
+      "why_wrong": "주무지개를 만드는 광선은 물방울 뒷면에서 임계각(약 48.6°)보다 작은 각도로 반사한다. 이는 전반사가 아닌 부분 반사이며, 전반사는 특정 광선이 물방울 밖으로 나가지 못하게 하는 조건이다.",
+      "correct_explanation": "무지개의 밝은 띠는 굴절과 부분 반사 뒤의 굴절이 만든 각도 집중에서 나온다. 전반사는 물방울 안에서 나갈 수 있는 광선의 범위를 제한한다.",
+      "check_question": "물방울 속 빛의 경로에서 전반사가 일어나는 지점은 어디이며, 그것이 무지개의 밝기와 어떤 관련이 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "무지개 설명에서 전반사를 과대평가하는 오개념을 막기 위한 노드. 주무지개의 내부 반사는 부분 반사다."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "concept-photon",
+  "type": "concept",
+  "title": "광자",
+  "definition": "빛(전자기 복사)이 에너지와 운동량을 주고받는 최소 단위로 다루는 입자적 실체. 진공에서 광속 c로 진행하며, 에너지는 진동수에 비례한다.",
+  "category": "OBJECT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛을 아주 작은 에너지 덩어리로 생각할 수 있는데, 이것을 광자라고 불러요. 빛의 색이 다르면 광자 하나의 에너지가 달라요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "광자 하나의 에너지는 E = hf이다. h는 플랑크 상수, f는 진동수다. 파장이 짧은 빛일수록 광자 하나의 에너지가 크다.",
+      "equation": "E = hf",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "광자는 전자기장의 양자다. 간섭·회절은 광자 하나의 도착 확률 분포로 이해하며, 세기가 셀수록 같은 무늬가 또렷해진다.",
+      "equation": "E = hf = hc / λ",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "광자는 양자전기역학에서 전자기 상호작용의 매개 입자로 다루며, 응집 상태에서는 결맞음 상태로 기술된다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "빛의 색이 다른 것은 광자가 서로 다른 힘으로 밀어서다.",
+      "why_wrong": "색은 진동수(파장)의 차이이며, 매질에서 색이 갈라지는 것은 굴절률이 파장에 따라 달라지기 때문이다. 광자가 색을 '만들어 내는' 것이 아니다.",
+      "correct_explanation": "백색광에는 여러 진동수의 빛이 섞여 있고, 매질이 진동수별로 다른 굴절률을 보여 방향이 갈라진다.",
+      "check_question": "프리즘에 들어간 백색광은 어디서 색이 생기는가, 아니면 이미 섞여 있던 것이 나뉘는가?"
+    },
+    {
+      "misconception": "광자는 작은 공 모양의 알갱이다.",
+      "why_wrong": "광자는 크기와 모양을 가진 공이 아니라, 상호작용에서 에너지·운동량을 주고받는 단위로 다룬다.",
+      "correct_explanation": "광자는 점입자적 성질과 파동적 성질을 함께 보이며, 어느 쪽 설명을 쓰는지는 실험 조건에 달려 있다.",
+      "check_question": "이중 슬릿 실험에서 광자를 하나씩 보내도 무늬가 생기는 까닭은?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "무지개의 색 분리를 '광자 에너지 차이'로 설명하지 않도록 경계하는 노드."
+}

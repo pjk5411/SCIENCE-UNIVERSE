@@ -1,0 +1,64 @@
+{
+  "id": "concept-ray-model",
+  "type": "concept",
+  "title": "광선 모델",
+  "definition": "빛의 진행을 폭이 없는 직선(광선)으로 단순화해 반사와 굴절을 기하학적으로 다루는 모델. 파장보다 큰 물체에서는 유용하지만 회절·간섭·색의 세부 구조는 설명하지 못한다.",
+  "category": "MODEL",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "APPROXIMATION",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛이 나아가는 길을 직선 화살표로 그려서 생각하는 방법이에요. 거울이나 렌즈의 모양을 설명할 때 편리해요.",
+      "equation": null,
+      "analogy": {
+        "text": "광선은 지도에서 길을 화살표로 표시하는 것과 비슷하다.",
+        "matched_aspects": [
+          "진행 방향을 간단히 나타낸다"
+        ],
+        "limits": [
+          "실제 빛은 폭이 있고 파동이므로 아주 좁은 틈에서는 퍼진다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "광선은 파면에 수직인 방향을 나타내는 기하학적 도구다. 파장이 구조보다 훨씬 작을 때 기하광학 근사가 성립한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "기하광학은 파동 방정식의 아이코날 근사(파장 → 0 극한)다. 초점 근처와 그림자 경계에서는 회절 때문에 근사가 깨진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "빛은 실제로 광선이라는 가느다란 선이다.",
+      "why_wrong": "광선은 계산을 위한 모델이다. 실제 빛은 파동이며, 좁은 구멍을 지나면 퍼지는 회절이 나타난다.",
+      "correct_explanation": "광선 모델은 렌즈·거울 설계에 유용하지만, 파장 규모 현상에서는 파동 모델이 필요하다.",
+      "check_question": "아주 좁은 틈을 지난 빛도 곧게 간다고 말할 수 있을까?"
+    }
+  ],
+  "source_ids": [
+    "source-adam-2002"
+  ],
+  "review_status": "DRAFT",
+  "notes": "MODEL 범주와 APPROXIMATION 과학적 지위의 결합 사례."
+}

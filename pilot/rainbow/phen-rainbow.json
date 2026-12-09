@@ -1,0 +1,272 @@
+{
+  "id": "phen-rainbow",
+  "type": "phenomenon",
+  "title": "무지개",
+  "summary": "비가 온 뒤 공기 중 물방울에 햇빛이 굴절·반사·분산되며, 태양 반대쪽 하늘에 색 띠가 원뿔 모양으로 보이는 자연현상.",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [
+    "earth-space"
+  ],
+  "cross_principles": [
+    "crosspr-scale-proportion"
+  ],
+  "start_module_id": "mod-rainbow-observe",
+  "modules": [
+    {
+      "id": "mod-rainbow-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-rainbow-question"
+      ],
+      "title": "무지개를 관찰하기",
+      "learner_prompt": "비가 그친 뒤 하늘을 보세요. 색은 어떤 순서로 늘어서 있나요? 해는 내 어느 쪽에 있나요?",
+      "concept_ids": [
+        "concept-rain-shower"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-rainbow-sun-position",
+        "mod-rainbow-color-order"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "무지개에 대해 가장 궁금한 것을 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-sun",
+          "label": "왜 해를 등지고 서야 무지개가 보일까?",
+          "target_id": "mod-rainbow-sun-position"
+        },
+        {
+          "option_id": "opt-color",
+          "label": "색은 왜 순서대로 늘어설까?",
+          "target_id": "mod-rainbow-color-order"
+        }
+      ]
+    },
+    {
+      "id": "mod-rainbow-sun-position",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-rainbow-droplet-path"
+      ],
+      "title": "무지개는 '보는 사람마다' 다르다",
+      "learner_prompt": "무지개는 하늘에 붙어 있는 물체일까요, 아니면 내가 보는 방향의 각도일까요? 해 반대쪽 42도 방향을 손으로 가리켜 보세요.",
+      "concept_ids": [
+        "concept-angular-radius"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-color-order",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-rainbow-droplet-path"
+      ],
+      "title": "색이 갈라지는 첫걸음: 굴절과 분산",
+      "learner_prompt": "물방울에 들어간 빛은 왜 색깔별로 다른 각도로 나올까요?",
+      "concept_ids": [
+        "concept-refraction",
+        "concept-dispersion",
+        "concept-wavelength",
+        "concept-refractive-index"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-droplet-path",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 50,
+      "next_ids": [
+        "mod-rainbow-prism-compare",
+        "mod-rainbow-angle-measure"
+      ],
+      "title": "물방울 속 한 바퀴: 굴절–반사–굴절",
+      "learner_prompt": "물방울 하나에 들어간 빛은 어디서 꺾이고, 어디서 반사되어 나올까요?",
+      "concept_ids": [
+        "concept-droplet-ray-path",
+        "concept-reflection",
+        "concept-total-internal-reflection",
+        "concept-ray-model"
+      ],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-prism",
+          "label": "프리즘과 무엇이 다를까?",
+          "target_id": "mod-rainbow-prism-compare"
+        },
+        {
+          "option_id": "opt-angle",
+          "label": "42도라는 각도는 어디서 나올까?",
+          "target_id": "mod-rainbow-angle-measure"
+        }
+      ]
+    },
+    {
+      "id": "mod-rainbow-prism-compare",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 60,
+      "next_ids": [
+        "mod-rainbow-angle-measure"
+      ],
+      "title": "프리즘과 물방울, 뭐가 다를까?",
+      "learner_prompt": "프리즘으로 만든 색 띠와 하늘의 무지개는 왜 모양이 다를까요? 직접 확인해 보세요.",
+      "concept_ids": [
+        "concept-prism",
+        "concept-dispersion",
+        "concept-water-droplet"
+      ],
+      "activity_ids": [
+        "activity-dispersion-observe"
+      ]
+    },
+    {
+      "id": "mod-rainbow-angle-measure",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 70,
+      "next_ids": [
+        "mod-rainbow-secondary-bow",
+        "mod-rainbow-wave-limit"
+      ],
+      "title": "각도를 재어 보기",
+      "learner_prompt": "무지개 띠까지의 각도를 재어 보세요. 붉은 쪽과 보라 쪽의 각도는 같을까요?",
+      "concept_ids": [
+        "concept-snell-law",
+        "concept-angular-radius",
+        "concept-fermat-principle"
+      ],
+      "activity_ids": [
+        "activity-rainbow-angle-measure",
+        "activity-droplet-path-model"
+      ],
+      "next_options": [
+        {
+          "option_id": "opt-secondary",
+          "label": "쌍무지개는 왜 색 순서가 반대일까?",
+          "target_id": "mod-rainbow-secondary-bow"
+        },
+        {
+          "option_id": "opt-wave",
+          "label": "42도가 정확히 42도가 아닌 이유는?",
+          "target_id": "mod-rainbow-wave-limit"
+        }
+      ]
+    },
+    {
+      "id": "mod-rainbow-secondary-bow",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 80,
+      "next_ids": [
+        "mod-rainbow-wave-limit"
+      ],
+      "title": "쌍무지개: 두 번 반사된 빛",
+      "learner_prompt": "쌍무지개가 주무지개보다 바깥에 생기고 색 순서가 뒤집히는 까닭은 무엇일까요?",
+      "concept_ids": [
+        "concept-droplet-ray-path",
+        "concept-dispersion"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-wave-limit",
+      "type": "deep_dive",
+      "principle_tag": "connect-extend",
+      "order": 90,
+      "next_ids": [
+        "mod-rainbow-extension"
+      ],
+      "title": "기하광학의 한계와 파동광학",
+      "learner_prompt": "가는 띠 대신 흐릿한 띠와 여러 겹의 부현상이 보이는 까닭은 무엇일까요?",
+      "concept_ids": [
+        "concept-wave-theory",
+        "concept-photon"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 100,
+      "next_ids": [],
+      "title": "다른 현상으로 넓히기",
+      "learner_prompt": "비눗방울의 무지개빛, 할로, 글로리에서 같은 원리를 찾아보세요.",
+      "concept_ids": [
+        "concept-prism",
+        "concept-water-droplet",
+        "concept-fermat-principle"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "비가 그친 뒤 하늘에 알록달록한 다리가 보여요. 무지개는 잡을 수 없고, 보는 사람마다 조금씩 달라요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "해를 등지고 서 있으면 하늘에 여러 색 띠가 보여요. 바깥쪽은 빨강, 안쪽은 보라 쪽이고, 물방울이 햇빛을 여러 색으로 나누기 때문에 생겨요.",
+      "equation": null,
+      "analogy": {
+        "text": "무지개는 하늘에 걸린 커다란 색 띠 같아요.",
+        "matched_aspects": [
+          "여러 색이 순서대로 늘어선다"
+        ],
+        "limits": [
+          "무지개는 다리처럼 한곳에 있는 것이 아니라 보는 방향에 따라 생긴다"
+        ]
+      }
+    },
+    "middle": {
+      "explanation": "공기 중 물방울에 들어간 햇빛이 굴절되고, 물방울 안에서 한 번 반사된 뒤 다시 굴절되어 나와요. 물의 굴절률이 색(파장)마다 달라서 나오는 각도가 조금씩 다르고, 그래서 태양 반대쪽 점에서 약 40도에서 42도 떨어진 둥근 띠로 보여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "구형 물방울의 편향각은 충돌 매개변수에 따라 변하며 극값을 가진다. 그 극값 근처에서 많은 광선이 같은 방향으로 나와 밝은 띠를 만든다. 붉은빛은 약 42.4도, 보랏빛은 약 40.6도이며, 쌍무지개는 내부 반사 2회로 약 51도에 나타난다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "물방울 하나의 산란은 기하광학(광선)과 파동광학(Airy 근사, Mie 산란)을 함께 써야 한다. 주무지개와 쌍무지개는 각각 내부 반사 1회와 2회 경로의 편향각 극값이며, 무지개는 고정된 물체가 아니라 관측 방향의 원뿔 껍질에서 오는 빛의 집중이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "복소 각운동량 방법과 Mie 이론이 회절·터널링 효과를 포함해 띠의 세부 구조와 부현상을 설명한다. 큰 물방울의 비구형 변형은 편광과 색 분포를 바꾼다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [
+    "activity-dispersion-observe",
+    "activity-rainbow-angle-measure",
+    "activity-droplet-path-model"
+  ],
+  "source_ids": [
+    "source-nussenzveig-1977",
+    "source-adam-2002",
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": "파일럿 데이터. 과학적 내용은 pilot/reports/02_scientific_accuracy_review.md에서 별도 검토한다."
+}

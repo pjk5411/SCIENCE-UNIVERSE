@@ -1,0 +1,59 @@
+{
+  "id": "concept-refractive-index",
+  "type": "concept",
+  "title": "굴절률",
+  "definition": "진공에서 빛의 속력 c와 매질에서의 위상 속력 v의 비. n = c/v로 정의하며, 매질의 전자기 응답 때문에 파장마다 값이 조금씩 달라진다.",
+  "category": "CONCEPT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [
+    "matter-microscopic"
+  ],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "빛이 물이나 유리로 들어가면 조금 느려져요. 그 느려지는 정도를 숫자로 나타낸 것이 굴절률이에요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "굴절률이 큰 물질일수록 빛이 그 안에서 더 느리게 진행한다. 물의 굴절률은 약 1.33, 유리는 약 1.5이다.",
+      "equation": "n = c / v",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "굴절률은 경계에서 진행 방향이 얼마나 꺾이는지를 정한다. 파장이 짧은 빛일수록 물의 굴절률이 조금 커서 더 많이 꺾인다.",
+      "equation": "n = c / v",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "굴절률은 매질의 복소 전기 감수율과 연결되며, 실수부는 위상 속도를, 허수부는 흡수를 나타낸다. 파장에 따른 변화를 분산 관계라 한다.",
+      "equation": "n(ω) = √(εᵣ(ω) μᵣ(ω))",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "로렌츠–로렌츠 식과 클라우지우스–모소티 관계로 미시 분극률과 거시 굴절률을 연결한다. 흡수선 근처에서는 이상 분산이 나타난다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "굴절률은 물질마다 하나의 고정된 상수다.",
+      "why_wrong": "굴절률은 파장에 따라 달라진다. 이 파장 의존성이 분산과 무지개의 색 띠를 만든다.",
+      "correct_explanation": "같은 물이라도 붉은빛과 보랏빛의 굴절률이 달라 각도가 조금씩 다르다.",
+      "check_question": "물의 굴절률을 하나의 숫자로 말할 수 없는 이유는?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-adam-2002"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

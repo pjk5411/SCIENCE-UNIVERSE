@@ -1,0 +1,105 @@
+{
+  "id": "phen-echo",
+  "type": "phenomenon",
+  "title": "메아리",
+  "summary": "소리가 물체에 반사되어 되돌아와 조금 늦게 다시 들리는 현상.",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "start_module_id": "mod-echo-observe",
+  "modules": [
+    {
+      "id": "mod-echo-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-echo-mechanism"
+      ],
+      "title": "메아리 들어 보기",
+      "learner_prompt": "산이나 건물을 향해 소리치면 왜 조금 있다가 같은 소리가 돌아올까요?",
+      "concept_ids": [],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-echo-mechanism",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 20,
+      "next_ids": [
+        "mod-echo-measure"
+      ],
+      "title": "소리의 반사",
+      "learner_prompt": "소리도 벽에 부딪히면 반사됩니다. 빛의 반사와 무엇이 같고 무엇이 다를까요?",
+      "concept_ids": [
+        "concept-sound-wave",
+        "concept-reflection"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-echo-measure",
+      "type": "experiment",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-echo-extension"
+      ],
+      "title": "거리 재기",
+      "learner_prompt": "메아리가 돌아오는 시간으로 벽까지의 거리를 구할 수 있을까요?",
+      "concept_ids": [
+        "concept-sound-wave"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-echo-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 40,
+      "next_ids": [],
+      "title": "박쥐와 소나",
+      "learner_prompt": "박쥐와 배의 소나는 메아리를 어떻게 이용할까요?",
+      "concept_ids": [
+        "concept-sound-wave"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "소리가 산에 부딪혀 되돌아오면 조금 늦게 다시 들려요. 이것이 메아리예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "소리는 공기 중에서 약 340 m/s로 진행하며, 물체에 반사되어 돌아오면 메아리로 들린다. 왕복 시간으로 거리를 계산할 수 있다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "타 현상 재사용성 스모크 테스트용 골격 데이터. 과학 내용은 최소 수준이며 검수 전이다."
+}

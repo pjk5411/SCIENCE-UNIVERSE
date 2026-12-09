@@ -1,0 +1,71 @@
+{
+  "id": "concept-dispersion",
+  "type": "concept",
+  "title": "빛의 분산",
+  "definition": "매질의 굴절률이 파장에 따라 달라서, 여러 파장이 섞인 빛이 매질을 지나며 색깔별로 진행 방향이 갈라지는 원리.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "프리즘에 하얀 빛을 비추면 여러 색으로 나뉘어요. 빛이 색깔마다 꺾이는 정도가 다르기 때문이에요.",
+      "equation": null,
+      "analogy": {
+        "text": "프리즘에 들어간 하얀 빛이 무지개색으로 펼쳐지는 것은 분산 때문이다.",
+        "matched_aspects": [
+          "색깔별로 꺾이는 정도가 다르다"
+        ],
+        "limits": [
+          "프리즘과 물방울은 빛을 나누는 방식이 조금 다르다"
+        ]
+      }
+    },
+    "middle": {
+      "explanation": "빛의 색에 따라 물이나 유리에서의 굴절률이 조금씩 다르다. 그래서 백색광이 매질을 지나면 색깔별로 나오는 각도가 달라진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "파장이 짧은 빛일수록 굴절률이 커서 더 많이 꺾인다. 분산각은 파장에 따른 굴절률 변화율로 정해진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "분산은 매질의 주파수 의존 감수율의 결과다. 크라머스–크로니히 관계가 흡수와 굴절률 변화를 연결한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "흡수선 근처에서 이상 분산이 나타나며, 분산 관계는 인과율과 함께 매질의 응답 함수를 제한한다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무지개의 색은 물방울이 새로 만들어 내는 것이다.",
+      "why_wrong": "색은 백색광에 이미 여러 파장으로 섞여 있고, 분산은 그 성분을 방향으로 분리할 뿐이다.",
+      "correct_explanation": "분산은 이미 섞여 있는 색을 갈라놓는 과정이다.",
+      "check_question": "어두운 방에서 손전등 빛을 프리즘에 비추면 왜 여러 색이 나올까?"
+    },
+    {
+      "misconception": "프리즘과 물방울은 빛을 똑같은 방식으로 나눈다.",
+      "why_wrong": "분산 자체는 같지만, 물방울은 내부 반사와 구형 기하 때문에 특정 각도로 빛을 집중시켜 원뿔 모양의 띠를 만든다.",
+      "correct_explanation": "프리즘은 평평한 두 면에서 색을 펼치고, 물방울은 굴절–반사–굴절을 거쳐 각도에 따라 빛을 모은다.",
+      "check_question": "프리즘으로는 왜 동그란 무지개가 생기지 않을까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e",
+    "source-adam-2002"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

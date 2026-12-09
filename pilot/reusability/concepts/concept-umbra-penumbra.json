@@ -1,0 +1,47 @@
+{
+  "id": "concept-umbra-penumbra",
+  "type": "concept",
+  "title": "본그림자와 반그림자",
+  "definition": "광원이 유한한 크기를 가질 때 물체 뒤에 생기는 완전히 가려진 영역(본그림자)과 부분적으로 가려진 영역(반그림자).",
+  "category": "CONCEPT",
+  "primary_domain": "earth-space",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "물체 뒤에 빛이 하나도 안 닿는 진한 그림자와, 조금은 닿는 연한 그림자가 생겨요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "달이 태양을 가리는 정도는 관측자가 본그림자에 있는지 반그림자에 있는지에 따라 달라진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

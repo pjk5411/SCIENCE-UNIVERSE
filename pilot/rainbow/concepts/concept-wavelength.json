@@ -1,0 +1,64 @@
+{
+  "id": "concept-wavelength",
+  "type": "concept",
+  "title": "파장",
+  "definition": "주기적인 파동에서 이웃한 같은 위상의 두 점 사이 거리. 빛에서는 색을 구분하는 기준이 되는 물리량이며, 진공에서 대략 380 nm에서 750 nm 범위가 가시광선이다.",
+  "category": "CONCEPT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "빛의 물결이 한 번 출렁이는 길이를 파장이라고 해요. 파장이 다르면 우리 눈에 다른 색으로 보여요.",
+      "equation": null,
+      "analogy": {
+        "text": "파장은 물결 사이의 간격과 비슷하다.",
+        "matched_aspects": [
+          "이웃한 마루 사이 거리로 잴 수 있다"
+        ],
+        "limits": [
+          "빛은 눈에 보이는 물결이 아니고, 전기장과 자기장의 진동이다"
+        ]
+      }
+    },
+    "middle": {
+      "explanation": "빛의 파장이 짧으면 보라 쪽, 길면 빨강 쪽으로 보인다. 같은 빛이라도 매질이 바뀌면 파장과 속력은 달라지지만 진동수는 그대로다.",
+      "equation": "λ = v / f",
+      "analogy": null
+    },
+    "high": {
+      "explanation": "진공에서 λ₀ = c/f, 매질 안에서 λ = v/f = λ₀/n이다. 진동수는 경계를 지나도 변하지 않으므로 색은 유지된다.",
+      "equation": "λ = v / f = λ₀ / n",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "빛의 파장은 위상이 2π만큼 진행한 거리로 정의된다. 분산이 있는 매질에서는 위상 속도와 군속도가 달라 파장 개념을 구분해 써야 한다.",
+      "equation": "λ = 2π / k",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "분광학에서는 파장을 기준으로 물질의 흡수·방출선을 읽어 조성과 상태를 알아낸다. 선폭은 온도·압력·자연폭에 의해 정해진다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "매질에 들어가면 빛의 색이 바뀐다.",
+      "why_wrong": "색은 진동수로 정해지고 진동수는 매질 경계에서 변하지 않는다. 매질 안에서는 파장과 속력만 달라진다.",
+      "correct_explanation": "물속에서도 빨간 사과는 빨갛게 보이는 이유는 진동수가 그대로이기 때문이다.",
+      "check_question": "물속에서 빛의 파장은 짧아지는데 색은 왜 그대로일까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "path-university-optics",
+  "type": "curriculum_path",
+  "title": "대학 기초 광학 학습 경로",
+  "target_level": "university",
+  "curriculum_reference": "대학 물리학 광학 단원(강의별 편성은 미정)",
+  "node_ids": [
+    "concept-fermat-principle",
+    "concept-refractive-index",
+    "concept-wave-theory",
+    "concept-droplet-ray-path"
+  ],
+  "sequence": "ordered",
+  "review_status": "DRAFT"
+}

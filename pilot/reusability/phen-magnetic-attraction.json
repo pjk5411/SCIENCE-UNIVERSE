@@ -1,0 +1,132 @@
+{
+  "id": "phen-magnetic-attraction",
+  "type": "phenomenon",
+  "title": "자석이 철을 끌어당기는 현상",
+  "summary": "자석 주변의 자기장이 철과 같은 자성 물질을 끌어당기는 현상.",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "start_module_id": "mod-magnet-observe",
+  "modules": [
+    {
+      "id": "mod-magnet-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-magnet-question"
+      ],
+      "title": "자석 관찰하기",
+      "learner_prompt": "자석은 어떤 물체를 끌어당기고 어떤 물체는 끌어당기지 않나요?",
+      "concept_ids": [],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-magnet-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-magnet-field",
+        "mod-magnet-poles"
+      ],
+      "title": "궁금한 것 고르기",
+      "learner_prompt": "자석에 대해 골라 보세요.",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-field",
+          "label": "떨어져 있어도 왜 당길까?",
+          "target_id": "mod-magnet-field"
+        },
+        {
+          "option_id": "opt-poles",
+          "label": "N극과 S극은 왜 다른가?",
+          "target_id": "mod-magnet-poles"
+        }
+      ]
+    },
+    {
+      "id": "mod-magnet-field",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-magnet-extension"
+      ],
+      "title": "보이지 않는 자기장",
+      "learner_prompt": "자석 주위의 자기장을 어떻게 확인할 수 있을까요?",
+      "concept_ids": [
+        "concept-magnetic-field",
+        "concept-magnetic-force"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-magnet-poles",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 40,
+      "next_ids": [
+        "mod-magnet-extension"
+      ],
+      "title": "극과 자기력",
+      "learner_prompt": "같은 극끼리 밀고 다른 극끼리 당기는 까닭은 무엇일까요?",
+      "concept_ids": [
+        "concept-magnetic-pole",
+        "concept-magnetic-force"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-magnet-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 50,
+      "next_ids": [],
+      "title": "나침반과 지구 자기장",
+      "learner_prompt": "나침반 바늘이 항상 북쪽을 가리키는 까닭은 무엇일까요?",
+      "concept_ids": [
+        "concept-magnetic-field"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "자석은 철로 만든 물체를 끌어당겨요. 떨어져 있어도 힘이 미치는 공간이 있어요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "자석 주위에는 자기장이 형성되고, 자기장 안의 철은 자화되어 자석 쪽으로 끌린다. 같은 극은 밀고 다른 극은 당긴다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "타 현상 재사용성 스모크 테스트용 골격 데이터. 과학 내용은 최소 수준이며 검수 전이다."
+}

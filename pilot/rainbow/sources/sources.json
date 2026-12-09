@@ -1,0 +1,48 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "sources": [
+    {
+      "id": "source-nussenzveig-1977",
+      "type": "source",
+      "title": "The Theory of the Rainbow",
+      "author": "H. Moysés Nussenzveig",
+      "institution": "",
+      "publisher": "Scientific American",
+      "publication_year": 1977,
+      "doi": "10.1038/scientificamerican0477-116",
+      "url": "https://www.scientificamerican.com/article/the-theory-of-the-rainbow/",
+      "source_type": "paper",
+      "access_date": "2026-12-09",
+      "notes": "Scientific American 236(4), 116–127 (1977). 무지개의 기하광학·파동광학·복소 각운동량 설명 리뷰."
+    },
+    {
+      "id": "source-adam-2002",
+      "type": "source",
+      "title": "The mathematical physics of rainbows and glories",
+      "author": "John A. Adam",
+      "institution": "Old Dominion University",
+      "publisher": "Physics Reports",
+      "publication_year": 2002,
+      "doi": "10.1016/S0370-1573(01)00076-X",
+      "url": "https://doi.org/10.1016/S0370-1573(01)00076-X",
+      "source_type": "paper",
+      "access_date": "2026-12-09",
+      "notes": "Physics Reports 356, 229–365 (2002). 기하광학·Airy 근사·Mie 산란 비교, 주무지개 138° 산란(각반경 약 42°), 쌍무지개·부현상 설명."
+    },
+    {
+      "id": "source-openstax-college-physics-2e",
+      "type": "source",
+      "title": "College Physics 2e, Chapter 25 Geometric Optics",
+      "author": "",
+      "institution": "OpenStax, Rice University",
+      "publisher": "OpenStax",
+      "publication_year": null,
+      "doi": "",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-introduction-to-geometric-optics",
+      "source_type": "textbook",
+      "access_date": "2026-12-09",
+      "notes": "굴절·스넬 법칙·전반사·분산의 교과서 수준 정리. 판·연도 표기는 확인 전이라 비움."
+    }
+  ]
+}

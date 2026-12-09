@@ -1,0 +1,14 @@
+{
+  "id": "path-elementary-light-and-lens",
+  "type": "curriculum_path",
+  "title": "초등 빛 탐구 경로",
+  "target_level": "elementary",
+  "curriculum_reference": "초등 과학 빛 관련 단원(구체 단원명·성취기준 코드는 확인 전)",
+  "node_ids": [
+    "phen-rainbow",
+    "concept-prism",
+    "concept-refraction"
+  ],
+  "sequence": "ordered",
+  "review_status": "DRAFT"
+}

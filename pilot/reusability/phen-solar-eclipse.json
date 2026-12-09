@@ -1,0 +1,104 @@
+{
+  "id": "phen-solar-eclipse",
+  "type": "phenomenon",
+  "title": "일식",
+  "summary": "달이 태양과 지구 사이를 지나며 태양의 일부 또는 전부를 가리는 현상.",
+  "primary_domain": "earth-space",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "start_module_id": "mod-eclipse-observe",
+  "modules": [
+    {
+      "id": "mod-eclipse-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-eclipse-geometry"
+      ],
+      "title": "일식 관찰하기",
+      "learner_prompt": "일식 때 달의 그림자는 어떻게 움직이나요? 직접 태양을 보지 말고 안전한 방법(핀홀 투영)으로 관찰하세요.",
+      "concept_ids": [],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-eclipse-geometry",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 20,
+      "next_ids": [
+        "mod-eclipse-umbra"
+      ],
+      "title": "세 천체의 정렬",
+      "learner_prompt": "태양·달·지구가 일직선에 놓일 때 어떤 순서여야 일식이 될까요?",
+      "concept_ids": [
+        "concept-angular-diameter"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-eclipse-umbra",
+      "type": "mechanism",
+      "principle_tag": "understand-investigate",
+      "order": 30,
+      "next_ids": [
+        "mod-eclipse-extension"
+      ],
+      "title": "본그림자와 반그림자",
+      "learner_prompt": "개기일식과 부분일식은 관측자가 어느 그림자에 있느냐로 갈립니다.",
+      "concept_ids": [
+        "concept-umbra-penumbra"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-eclipse-extension",
+      "type": "extension",
+      "principle_tag": "connect-extend",
+      "order": 40,
+      "next_ids": [],
+      "title": "왜 매달 일식이 일어나지 않을까?",
+      "learner_prompt": "달의 궤도가 기울어져 있어 일식은 드물게 일어납니다.",
+      "concept_ids": [
+        "concept-angular-diameter"
+      ],
+      "activity_ids": []
+    }
+  ],
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "달이 태양 앞을 지나가면 태양이 가려져요. 태양을 직접 보면 눈이 위험하니 꼭 안전한 방법을 써요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "달이 태양과 지구 사이를 지날 때 달의 그림자가 지구에 드리워 일식이 일어난다. 본그림자에서는 개기일식, 반그림자에서는 부분일식이 보인다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "activity_ids": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "타 현상 재사용성 스모크 테스트용 골격 데이터. 과학 내용은 최소 수준이며 검수 전이다."
+}

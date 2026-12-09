@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "status": "PROPOSED",
+  "note": "교차 원리 ID 체계는 미결정 항목이다. 파일럿 검증용 임시 레지스트리이며 정식 확정이 아니다.",
+  "cross_principles": [
+    {
+      "id": "crosspr-scale-proportion",
+      "title": "규모와 비례",
+      "related_decision": "D-009",
+      "note": "파장·물방울 지름·관측 각도의 규모 차이가 띠의 폭과 부현상을 정한다."
+    },
+    {
+      "id": "crosspr-conservation-symmetry",
+      "title": "보존과 대칭",
+      "related_decision": "D-009",
+      "note": "무지개 원뿔의 축대칭성."
+    },
+    {
+      "id": "crosspr-system-emergence",
+      "title": "시스템과 창발",
+      "related_decision": "D-009",
+      "note": "많은 물방울의 산란이 모여 하나의 띠로 보이는 집단 효과."
+    },
+    {
+      "id": "crosspr-information-signal",
+      "title": "정보와 신호",
+      "related_decision": "D-009",
+      "note": "스펙트럼이 물질 정보를 전달하는 신호로서 쓰이는 관점."
+    }
+  ]
+}

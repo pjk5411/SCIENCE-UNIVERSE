@@ -1,0 +1,56 @@
+{
+  "id": "concept-prism",
+  "type": "concept",
+  "title": "프리즘",
+  "definition": "두 개의 평평한 굴절면이 일정한 각을 이루는 투명한 광학 소자. 백색광을 파장별로 갈라 보여 주는 실험에 쓴다.",
+  "category": "OBJECT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "삼각형 모양의 유리로, 하얀 빛을 비추면 여러 색으로 나뉘어 보여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "프리즘에 들어간 빛은 두 면에서 굴절되며 색깔별로 다른 각도로 나간다. 그래서 색 띠가 펼쳐진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "프리즘의 편향각은 파장에 따라 달라지며, 최소 편향각을 측정해 굴절률을 구할 수 있다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "프리즘 분광기는 분산을 이용해 파장 성분을 공간적으로 분리한다. 분해능은 분산능과 입사 빔 폭으로 정해진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "프리즘은 빛을 모아서 무지개를 만든다.",
+      "why_wrong": "프리즘은 색을 방향으로 펼칠 뿐 특정 각도로 모으지 않는다. 무지개는 구형 물방울에서 각도 집중이 일어나 생긴다.",
+      "correct_explanation": "프리즘은 평평한 면에서 색을 펼치고, 물방울은 굴절과 내부 반사로 특정 방향에 빛을 모은다.",
+      "check_question": "프리즘으로 만든 색 띠와 하늘의 무지개는 모양이 왜 다를까?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}

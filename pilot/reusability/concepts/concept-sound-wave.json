@@ -1,0 +1,47 @@
+{
+  "id": "concept-sound-wave",
+  "type": "concept",
+  "title": "소리(음파)",
+  "definition": "매질의 진동이 압력 변화로 전달되는 파동. 진공에서는 전달되지 않으며, 매질에 따라 속력이 다르다.",
+  "category": "CONCEPT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "소리는 공기의 흔들림이 이웃으로 퍼져 나가는 것이에요. 공기가 없는 곳에서는 소리가 전달되지 않아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "소리는 매질의 진동이 압력 변화로 전달되는 파동이다. 진동수가 높으면 높은 소리로 들린다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

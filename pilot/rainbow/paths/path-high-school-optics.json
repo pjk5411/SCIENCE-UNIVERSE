@@ -1,0 +1,15 @@
+{
+  "id": "path-high-school-optics",
+  "type": "curriculum_path",
+  "title": "고등학교 기하광학 학습 경로",
+  "target_level": "high",
+  "curriculum_reference": "고등학교 물리학 빛과 물질 영역(성취기준 코드는 확인 전)",
+  "node_ids": [
+    "concept-snell-law",
+    "concept-refractive-index",
+    "concept-dispersion",
+    "concept-wave-theory"
+  ],
+  "sequence": "ordered",
+  "review_status": "DRAFT"
+}

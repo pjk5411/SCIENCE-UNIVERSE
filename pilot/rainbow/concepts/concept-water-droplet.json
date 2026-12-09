@@ -1,0 +1,66 @@
+{
+  "id": "concept-water-droplet",
+  "type": "concept",
+  "title": "물방울",
+  "definition": "공기 중에서 표면장력으로 둥글게 뭉친 작은 물의 방울. 지름이 대략 0.01 mm에서 수 mm 범위이며, 빛이 통과할 수 있는 투명한 매질이다.",
+  "category": "OBJECT",
+  "primary_domain": "matter-microscopic",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "비가 내릴 때 공기 중에 맺히는 작은 물방울이에요. 아주 작아서 눈에 잘 보이지 않지만, 햇빛을 받으면 반짝여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "공기 중의 물이 표면장력 때문에 둥글게 모인 것이다. 빛이 통과할 수 있을 만큼 투명하고, 크기가 작을수록 모양이 구에 가깝다.",
+      "equation": null,
+      "analogy": {
+        "text": "물방울을 아주 작은 유리 구슬에 비유할 수 있다.",
+        "matched_aspects": [
+          "빛이 통과한다",
+          "둥글다"
+        ],
+        "limits": [
+          "유리 구슬은 단단하지만 물방울은 흐르고 합쳐진다",
+          "큰 물방울은 아래가 눌린 모양이 된다"
+        ]
+      }
+    },
+    "high": {
+      "explanation": "반지름 a인 구형 물방울은 굴절률 n≈1.33의 투명한 매질로 근사한다. 이 구형 근사가 무지개의 각도 계산을 가능하게 한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "물방울에 의한 산란은 크기 모수 x = 2πa/λ로 정해진다. x≫1이면 기하광학이, x가 작으면 Mie 산란이 필요하다. 실제 빗방울은 비구형 변형과 내부 흐름을 가진다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "낙하하는 큰 물방울은 공기 저항으로 아래가 납작해지고 진동한다. 이 비구형 변형은 무지개의 편광과 색 분포, 글로리 형성에 영향을 준다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "물방울은 눈물방울처럼 위가 뾰족한 모양이다.",
+      "why_wrong": "표면장력이 표면적을 줄이려 하므로 작은 물방울은 거의 구형이다. 눈물방울 모양은 흐르거나 매달린 물에만 나타난다.",
+      "correct_explanation": "공기 중에 떠 있는 작은 물방울은 구형에 가깝고, 큰 물방울은 아래가 눌린 형태다.",
+      "check_question": "유리창에 맺힌 아주 작은 물방울은 왜 동그랗게 보일까?"
+    }
+  ],
+  "source_ids": [
+    "source-adam-2002"
+  ],
+  "review_status": "DRAFT",
+  "notes": "무지개 파일럿에서 구형 물방울 근사의 출발점이 되는 대상 노드."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "concept-magnetosphere",
+  "type": "concept",
+  "title": "지구 자기권",
+  "definition": "지구 자기장이 태양풍과 상호작용하며 형성하는 영역. 태양풍의 하전 입자 일부를 극지방으로 유도한다.",
+  "category": "OBJECT",
+  "primary_domain": "earth-space",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "지구 자기장이 우주 공간으로 뻗어 만든 영역을 자기권이라고 해요. 태양에서 온 입자가 이 영역에 갇히거나 극지방으로 향해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "태양풍이 자기권을 압축하고, 자기력선을 따라 움직이는 입자가 극지방 대기로 유입된다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

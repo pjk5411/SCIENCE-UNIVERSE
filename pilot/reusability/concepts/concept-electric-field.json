@@ -1,0 +1,47 @@
+{
+  "id": "concept-electric-field",
+  "type": "concept",
+  "title": "전기장",
+  "definition": "전하가 주변 공간에 만들어 다른 전하에 힘을 미치는 장. 전기장의 세기는 단위 전하가 받는 힘으로 정의한다.",
+  "category": "CONCEPT",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "전하 주변에는 전기적인 힘이 미치는 공간이 생기는데, 이것을 전기장이라고 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "전기장 E는 단위 전하가 받는 힘 F/q로 정의하며, 전기력선으로 방향과 세기를 나타낸다.",
+      "equation": "E = F / q",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

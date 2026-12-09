@@ -1,0 +1,47 @@
+{
+  "id": "concept-dielectric-breakdown",
+  "type": "concept",
+  "title": "절연 파괴",
+  "definition": "절연체에 걸린 전기장이 일정 값을 넘으면 전자가 가속되어 원자와 충돌하며 전도 통로가 만들어지는 현상. 공기의 절연 파괴는 번개의 방전 통로를 만든다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "공기는 원래 전기가 잘 통하지 않지만, 전압이 너무 커지면 공기를 뚫고 전기가 흐를 수 있어요. 번개가 그 예예요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "공기의 절연 파괴 전기장은 약 3×10⁶ V/m 수준이다. 방전 통로가 만들어지면 전류가 흐르며 빛과 열이 발생한다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "재사용성 스모크 테스트용 최소 데이터."
+}

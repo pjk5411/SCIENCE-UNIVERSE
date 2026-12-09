@@ -1,0 +1,16 @@
+{
+  "id": "path-middle-school-light",
+  "type": "curriculum_path",
+  "title": "중학교 빛과 파동 학습 경로",
+  "target_level": "middle",
+  "curriculum_reference": "2022 개정 교육과정 중학교 과학 빛과 파동 영역(성취기준 코드는 확인 전)",
+  "node_ids": [
+    "concept-ray-model",
+    "concept-refraction",
+    "concept-dispersion",
+    "concept-wavelength",
+    "phen-rainbow"
+  ],
+  "sequence": "ordered",
+  "review_status": "DRAFT"
+}

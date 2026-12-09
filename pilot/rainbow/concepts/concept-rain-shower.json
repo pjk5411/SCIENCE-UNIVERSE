@@ -1,0 +1,54 @@
+{
+  "id": "concept-rain-shower",
+  "type": "concept",
+  "title": "소나기와 비구름",
+  "definition": "좁은 지역에 짧고 세게 내리는 비와 그것을 만드는 구름. 상승 기류로 형성된 구름에서 물방울이 자라 떨어지며, 비가 그친 뒤 공기 중에 물방울이 남아 무지개의 조건을 만든다.",
+  "category": "OBJECT",
+  "primary_domain": "earth-space",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "갑자기 세차게 내렸다가 금방 그치는 비를 소나기라고 해요. 소나기가 그친 뒤에 무지개가 자주 보여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "소나기는 좁은 지역에서 짧은 시간에 내리는 비다. 비가 그친 뒤에도 공기 중에는 작은 물방울이 남아 빛을 흩어 보낸다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "소나기 구름은 강한 상승 기류와 많은 액체 수분을 가진다. 강수 뒤 대기 중 물방울 밀도와 크기 분포가 무지개의 밝기와 띠 폭을 바꾼다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "무지개는 비가 오는 동안에만 보인다.",
+      "why_wrong": "무지개는 관측자 앞쪽 공기 중에 물방울이 있고 태양이 뒤쪽에 있을 때 보인다. 비가 그친 직후나 폭포·분무기 근처에서도 나타난다.",
+      "correct_explanation": "필요한 조건은 물방울의 존재와 태양의 위치이며, 비가 내리는 중이 아니어도 된다.",
+      "check_question": "폭포 근처나 정원 분무기 앞에서도 무지개가 보이는 까닭은?"
+    }
+  ],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "무지개 현상의 보조 영역(earth-space)을 실제 탐험 모듈에서 다루기 위한 대기·기상 대상 노드."
+}

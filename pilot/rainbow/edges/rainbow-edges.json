@@ -1,0 +1,162 @@
+{
+  "version": "0.1",
+  "updated_at": "2026-12-09",
+  "edges": [
+    {
+      "id": "edge-refraction-rainbow",
+      "type": "edge",
+      "source_id": "concept-refraction",
+      "target_id": "phen-rainbow",
+      "relation_type": "EXPLAINS",
+      "description": "빛이 물방울의 경계에서 굴절하는 원리가 무지개 띠의 방향을 만든다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-dispersion-rainbow",
+      "type": "edge",
+      "source_id": "concept-dispersion",
+      "target_id": "phen-rainbow",
+      "relation_type": "EXPLAINS",
+      "description": "굴절률의 파장 의존(분산)이 무지개의 색 띠와 색 순서를 만든다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-wave-theory-rainbow",
+      "type": "edge",
+      "source_id": "concept-wave-theory",
+      "target_id": "phen-rainbow",
+      "relation_type": "EXPLAINS",
+      "description": "파동광학은 띠의 폭과 부현상처럼 기하광학이 설명하지 못하는 부분을 설명한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-wavelength-refractive-index",
+      "type": "edge",
+      "source_id": "concept-wavelength",
+      "target_id": "concept-refractive-index",
+      "relation_type": "CAUSES",
+      "description": "빛의 파장이 달라지면 매질의 전자기 응답이 달라져 굴절률이 달라진다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-droplet-ray-path-angular-radius",
+      "type": "edge",
+      "source_id": "concept-droplet-ray-path",
+      "target_id": "concept-angular-radius",
+      "relation_type": "CAUSES",
+      "description": "물방울 속 광선 경로의 편향각 극값이 무지개 띠의 각반경을 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-droplet-ray-path-refraction",
+      "type": "edge",
+      "source_id": "concept-droplet-ray-path",
+      "target_id": "concept-refraction",
+      "relation_type": "COMPOSED_OF",
+      "description": "물방울 속 빛의 경로는 입사와 출사에서 일어나는 굴절로 구성된다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-droplet-ray-path-reflection",
+      "type": "edge",
+      "source_id": "concept-droplet-ray-path",
+      "target_id": "concept-reflection",
+      "relation_type": "COMPOSED_OF",
+      "description": "물방울 속 빛의 경로는 뒷면에서 일어나는 내부 반사로 구성된다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-wavelength-dispersion",
+      "type": "edge",
+      "source_id": "concept-wavelength",
+      "target_id": "concept-dispersion",
+      "relation_type": "PREREQUISITE",
+      "description": "분산을 이해하려면 파장이 무엇이고 파장에 따라 성질이 달라진다는 것을 먼저 알아야 한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-refraction-droplet-ray-path",
+      "type": "edge",
+      "source_id": "concept-refraction",
+      "target_id": "concept-droplet-ray-path",
+      "relation_type": "PREREQUISITE",
+      "description": "물방울 속 경로를 따라가려면 굴절의 원리를 먼저 이해해야 한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-snell-law-fermat-principle",
+      "type": "edge",
+      "source_id": "concept-snell-law",
+      "target_id": "concept-fermat-principle",
+      "relation_type": "SHARES_MATH",
+      "description": "페르마의 원리에서 스넬 법칙이 유도되므로 두 항목은 같은 변분 구조를 공유한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-prism-water-droplet",
+      "type": "edge",
+      "source_id": "concept-prism",
+      "target_id": "concept-water-droplet",
+      "relation_type": "ANALOGY",
+      "description": "둘 다 투명한 매질로 백색광을 색깔별로 나누지만, 프리즘은 평평한 면에서 펼치고 물방울은 구형 기하로 특정 각도에 모은다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-reflection-total-internal-reflection",
+      "type": "edge",
+      "source_id": "concept-reflection",
+      "target_id": "concept-total-internal-reflection",
+      "relation_type": "ANALOGY",
+      "description": "둘 다 경계에서 빛이 되돌아오는 현상이지만, 전반사는 임계각을 넘을 때만 일어나고 주무지개의 내부 반사는 부분 반사다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    }
+  ]
+}

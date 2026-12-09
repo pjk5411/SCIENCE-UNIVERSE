@@ -1,0 +1,56 @@
+{
+  "id": "concept-fermat-principle",
+  "type": "concept",
+  "title": "페르마의 원리",
+  "definition": "빛은 두 점 사이를 지날 때 광행로(굴절률 × 거리)가 정류값(최소·최대 또는 변곡점)이 되는 경로를 따른다는 원리. 반사 법칙과 굴절 법칙을 하나의 변분 원리로 묶는다.",
+  "category": "PRINCIPLE",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "광행로 L = ∫n ds의 일계 변분이 0이 되는 경로가 실제 빛의 경로다. 균일한 매질에서는 직선, 경계에서는 스넬 법칙이 유도된다.",
+      "equation": "δ∫n ds = 0",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "페르마 원리는 파동 광학의 정류 위상 근사(κ→∞ 극한)로 설명된다. 회절이 중요한 규모에서는 정류점 주변의 위상 기여를 함께 적분해야 한다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "빛이 가장 짧은 시간의 경로를 계산해서 간다.",
+      "why_wrong": "빛은 목적을 가진 존재가 아니며, 파동의 위상이 정류하는 경로 근처의 기여가 서로 보강되어 그 경로가 두드러진다.",
+      "correct_explanation": "페르마 원리는 경로 선택의 결과를 기술하는 원리이고, 그 기원은 파동의 간섭이다.",
+      "check_question": "거울에서 빛이 같은 각도로 반사되는 것을 페르마 원리로 어떻게 설명할까?"
+    }
+  ],
+  "source_ids": [
+    "source-adam-2002"
+  ],
+  "review_status": "DRAFT",
+  "notes": "중·고등 교육과정에 없는 개념으로, 개념 난이도와 교육과정 위치를 분리하는 사례."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "concept-snell-law",
+  "type": "concept",
+  "title": "스넬 법칙",
+  "definition": "두 매질의 경계에서 입사각과 굴절각의 사인 비가 두 매질의 굴절률 비와 같다는, 실험적으로 검증된 규칙적 관계.",
+  "category": "LAW",
+  "primary_domain": "field-wave-em",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "빛이 비스듬히 들어갈 때 꺾이는 정도는 두 물질의 굴절률 차이로 정해져요. 수직으로 들어가면 꺾이지 않아요.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "입사각 θ₁과 굴절각 θ₂는 n₁ sin θ₁ = n₂ sin θ₂를 만족한다. 각도는 경계면의 법선을 기준으로 잰다.",
+      "equation": "n₁ sin θ₁ = n₂ sin θ₂",
+      "analogy": null
+    },
+    "university": {
+      "explanation": "스넬 법칙은 경계면을 따라 파수 성분이 연속이어야 한다는 조건에서 나온다. 굴절률이 복소수이면 각도도 복소수가 되어 흡수를 표현한다.",
+      "equation": "n₁ sin θ₁ = n₂ sin θ₂",
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "입사각과 굴절각은 항상 같다.",
+      "why_wrong": "각도는 매질의 굴절률 비에 따라 달라진다. 굴절률이 같은 두 매질에서만 각도가 같다.",
+      "correct_explanation": "굴절률이 큰 매질로 들어갈수록 법선 쪽으로 더 꺾인다.",
+      "check_question": "빛이 수직으로 들어갈 때 스넬 법칙은 무엇을 말하는가?"
+    }
+  ],
+  "source_ids": [
+    "source-openstax-college-physics-2e"
+  ],
+  "review_status": "DRAFT",
+  "notes": ""
+}
