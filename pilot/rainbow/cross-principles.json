@@ -1,32 +1,32 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "updated_at": "2026-12-09",
   "status": "PROPOSED",
-  "note": "교차 원리 ID 체계는 미결정 항목이다. 파일럿 검증용 임시 레지스트리이며 정식 확정이 아니다.",
+  "note": "교차 원리 레지스트리. 구조(id·name·definition·status)는 2026-12-09 확정되었으나, 항목의 최종 목록과 개수는 확정되지 않았다. 무지개·번개·오로라·일식 파일럿과 앞으로 추가할 역학·열·에너지·생명과학 파일럿을 검토한 뒤 공통 원리를 도출한다. 따라서 모든 항목은 PROPOSED로 둔다.",
   "cross_principles": [
     {
       "id": "crosspr-scale-proportion",
-      "title": "규모와 비례",
-      "related_decision": "D-009",
-      "note": "파장·물방울 지름·관측 각도의 규모 차이가 띠의 폭과 부현상을 정한다."
+      "name": "규모와 비례",
+      "definition": "대상의 크기·거리·시간 규모를 비교해 어떤 근사와 설명이 성립하는지 판단하는 원리. 무지개에서는 파장·물방울 지름·관측 각도의 규모 차이가 띠의 폭과 과잉무지개 구조를 가른다.",
+      "status": "PROPOSED"
     },
     {
       "id": "crosspr-conservation-symmetry",
-      "title": "보존과 대칭",
-      "related_decision": "D-009",
-      "note": "무지개 원뿔의 축대칭성."
+      "name": "보존과 대칭",
+      "definition": "보존량과 대칭성이 현상의 형태와 가능한 변화를 제한하는 원리. 무지개에서는 반대태양점을 축으로 한 원뿔 대칭이 띠의 둥근 모양을 만든다.",
+      "status": "PROPOSED"
     },
     {
       "id": "crosspr-system-emergence",
-      "title": "시스템과 창발",
-      "related_decision": "D-009",
-      "note": "많은 물방울의 산란이 모여 하나의 띠로 보이는 집단 효과."
+      "name": "시스템과 창발",
+      "definition": "많은 요소의 상호작용이 개별 요소에는 없던 집단적 성질을 만들어 내는 원리. 무지개는 수많은 물방울의 산란이 모여 하나의 띠로 보이는 집단 효과다.",
+      "status": "PROPOSED"
     },
     {
       "id": "crosspr-information-signal",
-      "title": "정보와 신호",
-      "related_decision": "D-009",
-      "note": "스펙트럼이 물질 정보를 전달하는 신호로서 쓰이는 관점."
+      "name": "정보와 신호",
+      "definition": "물리적 상태가 신호로 전달되고 해석되는 원리. 무지개에서는 스펙트럼이 물질과 빛의 성질을 전달하는 신호로 쓰인다.",
+      "status": "PROPOSED"
     }
   ]
 }

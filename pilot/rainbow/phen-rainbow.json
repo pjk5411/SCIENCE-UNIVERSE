@@ -10,6 +10,15 @@
   "cross_principles": [
     "crosspr-scale-proportion"
   ],
+  "observation_conditions": [
+    "태양이 관측자의 등 뒤에 있고, 반대태양점이 지평선 위에 있을 만큼 태양 고도가 낮을 때(대략 42° 이하)",
+    "관측자와 반대태양점 사이의 공기 중에 빛을 산란시킬 만큼 충분한 물방울이 떠 있을 때",
+    "비가 그친 직후, 소나기, 폭포의 물보라, 정원 분무기의 물안개처럼 물방울이 공기 중에 흩어진 상황"
+  ],
+  "safety_notes": [
+    "무지개를 찾을 때 태양을 직접 바라보지 않는다.",
+    "물을 뿌려 무지개를 만들 때 미끄러운 바닥에서 넘어지지 않도록 하고, 뿌린 뒤 바닥을 닦는다."
+  ],
   "start_module_id": "mod-rainbow-observe",
   "modules": [
     {
@@ -21,9 +30,9 @@
         "mod-rainbow-question"
       ],
       "title": "무지개를 관찰하기",
-      "learner_prompt": "비가 그친 뒤 하늘을 보세요. 색은 어떤 순서로 늘어서 있나요? 해는 내 어느 쪽에 있나요?",
+      "learner_prompt": "비가 그친 뒤 하늘을 보세요. 색은 어떤 순서로 늘어서 있나요? 해는 내 어느 쪽에 있나요? 소나기 직후나 폭포 물보라, 분무기 물안개 앞에서도 같은 띠를 찾아볼 수 있습니다.",
       "concept_ids": [
-        "concept-rain-shower"
+        "concept-atmospheric-water-droplet"
       ],
       "activity_ids": []
     },
@@ -96,11 +105,10 @@
         "mod-rainbow-angle-measure"
       ],
       "title": "물방울 속 한 바퀴: 굴절–반사–굴절",
-      "learner_prompt": "물방울 하나에 들어간 빛은 어디서 꺾이고, 어디서 반사되어 나올까요?",
+      "learner_prompt": "물방울 하나에 들어간 햇빛은 ① 입사면에서 굴절되고, ② 물방울 뒷면에서 한 번 반사된 뒤, ③ 출사면에서 다시 굴절되어 나옵니다. 이때 뒷면의 반사는 전반사가 아니라 일부만 되돌아오는 부분 반사입니다. 뒷면에 닿는 각도는 약 40도로 물–공기 임계각(약 48.6도)보다 작기 때문입니다. 들어가는 위치가 달라지면 이 세 단계를 거친 빛의 총 편향각도 달라지는데, 그 편향각이 극값을 갖는 방향 근처에서 많은 광선이 같은 쪽으로 나와 밝은 띠가 됩니다. 내부 반사 횟수가 무지개의 차수(주무지개 1회, 쌍무지개 2회)를 정합니다.",
       "concept_ids": [
-        "concept-droplet-ray-path",
+        "concept-refraction",
         "concept-reflection",
-        "concept-total-internal-reflection",
         "concept-ray-model"
       ],
       "activity_ids": [],
@@ -146,7 +154,7 @@
         "mod-rainbow-wave-limit"
       ],
       "title": "각도를 재어 보기",
-      "learner_prompt": "무지개 띠까지의 각도를 재어 보세요. 붉은 쪽과 보라 쪽의 각도는 같을까요?",
+      "learner_prompt": "무지개 띠까지의 각도를 재어 보세요. 붉은 쪽과 보라 쪽의 각도는 같을까요? 띠의 각도(각반경)는 굴절·내부 반사·분산과 물방울의 둥근 기하가 함께 만드는 편향각의 극값이 정합니다.",
       "concept_ids": [
         "concept-snell-law",
         "concept-angular-radius",
@@ -178,9 +186,10 @@
         "mod-rainbow-wave-limit"
       ],
       "title": "쌍무지개: 두 번 반사된 빛",
-      "learner_prompt": "쌍무지개가 주무지개보다 바깥에 생기고 색 순서가 뒤집히는 까닭은 무엇일까요?",
+      "learner_prompt": "쌍무지개는 물방울 안에서 내부 반사가 두 번 일어난 빛으로 만들어집니다. 반사가 한 번 더 일어나 편향각이 커지므로 주무지개보다 바깥(반대태양점에서 약 50도~53도)에 나타나고, 파장이 짧은 빛일수록 더 바깥으로 나가 색 순서가 주무지개와 반대로 보입니다. 반사 손실 때문에 밝기는 주무지개의 약 1/10 이하입니다.",
       "concept_ids": [
-        "concept-droplet-ray-path",
+        "concept-refraction",
+        "concept-reflection",
         "concept-dispersion"
       ],
       "activity_ids": []
@@ -193,8 +202,8 @@
       "next_ids": [
         "mod-rainbow-extension"
       ],
-      "title": "기하광학의 한계와 파동광학",
-      "learner_prompt": "가는 띠 대신 흐릿한 띠와 여러 겹의 부현상이 보이는 까닭은 무엇일까요?",
+      "title": "기하광학을 넘어: 과잉무지개와 파동광학",
+      "learner_prompt": "주무지개와 쌍무지개의 기본 위치는 굴절·내부 반사·분산으로 설명됩니다. 그런데 실제 무지개는 기하광학이 그리는 가는 선보다 흐릿하고, 주무지개 안쪽에 가는 여러 겹의 띠(과잉무지개)가 보입니다. 과잉무지개는 물방울을 나온 빛이 간섭하며 밝고 어두운 무늬를 만드는 현상입니다. 파동으로서의 빛이 어떤 조건에서 이런 무늬를 만드는지 살펴보세요.",
       "concept_ids": [
         "concept-wave-theory",
         "concept-photon"
@@ -224,7 +233,7 @@
       "analogy": null
     },
     "elementary": {
-      "explanation": "해를 등지고 서 있으면 하늘에 여러 색 띠가 보여요. 바깥쪽은 빨강, 안쪽은 보라 쪽이고, 물방울이 햇빛을 여러 색으로 나누기 때문에 생겨요.",
+      "explanation": "해를 등지고 서 있으면 하늘에 여러 색 띠가 보여요. 바깥쪽은 빨강, 안쪽은 보라 쪽이고, 이미 섞여 있던 햇빛이 물방울을 지나며 색깔별로 갈라지기 때문에 생겨요.",
       "equation": null,
       "analogy": {
         "text": "무지개는 하늘에 걸린 커다란 색 띠 같아요.",
@@ -268,5 +277,5 @@
     "source-openstax-college-physics-2e"
   ],
   "review_status": "DRAFT",
-  "notes": "파일럿 데이터. 과학적 내용은 pilot/reports/02_scientific_accuracy_review.md에서 별도 검토한다."
+  "notes": "파일럿 데이터. 2026-12-09 확정에 따라 concept-droplet-ray-path를 독립 개념에서 제외하고 그 설명을 mod-rainbow-droplet-path·mod-rainbow-secondary-bow의 learner_prompt로 이관했다. concept-rain-shower는 concept-atmospheric-water-droplet으로 대체했고, 소나기·폭포·분무기는 observation_conditions의 관측 사례로 옮겼다. 과학적 내용은 pilot/reports/02_scientific_accuracy_review.md에서 별도 검토한다."
 }

@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pjk5411/SCIENCE-UNIVERSE/pilot/schema/phase1.schema.json",
   "title": "SCIENCE UNIVERSE Phase 1 파일럿 데이터 스키마 초안",
-  "description": "안건 1~4의 확정 규칙을 파일럿 데이터(pilot/rainbow, pilot/reusability) 기준으로 정리한 JSON Schema 초안. 정식 스키마 확정 전이며, 일부 항목(§ 미결정)은 10_PHASE1_DATA_DESIGN.md의 미결정 목록을 따른다.",
-  "version": "0.1",
+  "description": "안건 1~4의 확정 규칙과 2026-12-09 최종 결정(관계·필드 규칙, cross_principles 레지스트리, observation_conditions·safety_notes)을 파일럿 데이터(pilot/rainbow, pilot/reusability) 기준으로 정리한 JSON Schema. 스키마 파일은 문서·향후 도구용이며, pilot/validate_pilot.py가 표준 라이브러리로 같은 규칙을 직접 검사한다. 미결정 항목은 10_PHASE1_DATA_DESIGN.md §10을 따른다.",
+  "version": "0.2",
   "type": "object",
   "$defs": {
     "domain": {
@@ -19,303 +19,900 @@
     },
     "level": {
       "type": "string",
-      "enum": ["preschool", "elementary", "middle", "high", "university", "advanced"]
+      "enum": [
+        "preschool",
+        "elementary",
+        "middle",
+        "high",
+        "university",
+        "advanced"
+      ]
     },
     "reviewStatus": {
       "type": "string",
-      "enum": ["DRAFT", "REVIEW_PENDING", "REVIEWED"]
+      "enum": [
+        "DRAFT",
+        "REVIEW_PENDING",
+        "REVIEWED"
+      ]
     },
     "scientificStatus": {
       "type": "string",
-      "enum": ["ESTABLISHED", "STANDARD_MODEL", "APPROXIMATION", "FRONTIER"]
+      "enum": [
+        "ESTABLISHED",
+        "STANDARD_MODEL",
+        "APPROXIMATION",
+        "FRONTIER"
+      ]
     },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "analogy": {
-      "type": ["object", "null"],
-      "required": ["text", "matched_aspects", "limits"],
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "text",
+        "matched_aspects",
+        "limits"
+      ],
       "additionalProperties": false,
       "properties": {
-        "text": { "type": "string" },
-        "matched_aspects": { "type": "array", "items": { "type": "string" } },
-        "limits": { "type": "array", "items": { "type": "string" } }
+        "text": {
+          "type": "string"
+        },
+        "matched_aspects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "levelItem": {
       "type": "object",
-      "required": ["explanation", "equation", "analogy"],
+      "required": [
+        "explanation",
+        "equation",
+        "analogy"
+      ],
       "additionalProperties": false,
       "properties": {
-        "explanation": { "type": "string" },
-        "equation": { "type": ["string", "null"] },
-        "analogy": { "$ref": "#/$defs/analogy" }
+        "explanation": {
+          "type": "string"
+        },
+        "equation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "analogy": {
+          "$ref": "#/$defs/analogy"
+        }
       }
     },
     "levelContent": {
       "type": "object",
-      "required": ["preschool", "elementary", "middle", "high", "university", "advanced"],
+      "required": [
+        "preschool",
+        "elementary",
+        "middle",
+        "high",
+        "university",
+        "advanced"
+      ],
       "additionalProperties": false,
       "properties": {
-        "preschool": { "$ref": "#/$defs/levelItem" },
-        "elementary": { "$ref": "#/$defs/levelItem" },
-        "middle": { "$ref": "#/$defs/levelItem" },
-        "high": { "$ref": "#/$defs/levelItem" },
-        "university": { "$ref": "#/$defs/levelItem" },
-        "advanced": { "$ref": "#/$defs/levelItem" }
+        "preschool": {
+          "$ref": "#/$defs/levelItem"
+        },
+        "elementary": {
+          "$ref": "#/$defs/levelItem"
+        },
+        "middle": {
+          "$ref": "#/$defs/levelItem"
+        },
+        "high": {
+          "$ref": "#/$defs/levelItem"
+        },
+        "university": {
+          "$ref": "#/$defs/levelItem"
+        },
+        "advanced": {
+          "$ref": "#/$defs/levelItem"
+        }
       }
     },
     "conceptIds": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^concept-[a-z0-9-]+$" },
+      "items": {
+        "type": "string",
+        "pattern": "^concept-[a-z0-9-]+$"
+      },
       "uniqueItems": true
     },
     "activityIds": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^activity-[a-z0-9-]+$" },
+      "items": {
+        "type": "string",
+        "pattern": "^activity-[a-z0-9-]+$"
+      },
       "uniqueItems": true
     },
     "sourceIds": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^source-[a-z0-9-]+$" },
+      "items": {
+        "type": "string",
+        "pattern": "^source-[a-z0-9-]+$"
+      },
       "uniqueItems": true
     },
     "nextOption": {
       "type": "object",
-      "required": ["option_id", "label", "target_id"],
+      "required": [
+        "option_id",
+        "label",
+        "target_id"
+      ],
       "additionalProperties": false,
       "properties": {
-        "option_id": { "type": "string", "pattern": "^opt-[a-z0-9-]+$" },
-        "label": { "type": "string", "minLength": 1 },
-        "target_id": { "type": "string", "pattern": "^mod-[a-z0-9-]+$" }
+        "option_id": {
+          "type": "string",
+          "pattern": "^opt-[a-z0-9-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^mod-[a-z0-9-]+$"
+        }
       }
     },
     "module": {
       "type": "object",
-      "required": ["id", "type", "principle_tag", "order", "next_ids"],
+      "required": [
+        "id",
+        "type",
+        "principle_tag",
+        "order",
+        "next_ids"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^mod-[a-z0-9-]+$" },
+        "id": {
+          "type": "string",
+          "pattern": "^mod-[a-z0-9-]+$"
+        },
         "type": {
           "type": "string",
-          "enum": ["observe", "question", "mechanism", "experiment", "deep_dive", "extension"]
+          "enum": [
+            "observe",
+            "question",
+            "mechanism",
+            "experiment",
+            "deep_dive",
+            "extension"
+          ]
         },
         "principle_tag": {
           "type": "string",
-          "enum": ["from-phenomenon", "understand-investigate", "connect-extend"]
+          "enum": [
+            "from-phenomenon",
+            "understand-investigate",
+            "connect-extend"
+          ]
         },
-        "order": { "type": "integer", "minimum": 0 },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
         "next_ids": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^mod-[a-z0-9-]+$" },
+          "items": {
+            "type": "string",
+            "pattern": "^mod-[a-z0-9-]+$"
+          },
           "uniqueItems": true
         },
         "next_options": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/nextOption" }
+          "items": {
+            "$ref": "#/$defs/nextOption"
+          }
         },
-        "title": { "type": "string" },
-        "learner_prompt": { "type": "string" },
-        "concept_ids": { "$ref": "#/$defs/conceptIds" },
-        "activity_ids": { "$ref": "#/$defs/activityIds" }
+        "title": {
+          "type": "string"
+        },
+        "learner_prompt": {
+          "type": "string"
+        },
+        "concept_ids": {
+          "$ref": "#/$defs/conceptIds"
+        },
+        "activity_ids": {
+          "$ref": "#/$defs/activityIds"
+        }
       }
     },
     "phenomenon": {
       "type": "object",
       "required": [
-        "id", "type", "title", "summary", "primary_domain", "secondary_domains",
-        "cross_principles", "start_module_id", "modules", "level_content",
-        "activity_ids", "source_ids", "review_status"
+        "id",
+        "type",
+        "title",
+        "summary",
+        "primary_domain",
+        "secondary_domains",
+        "cross_principles",
+        "start_module_id",
+        "modules",
+        "level_content",
+        "activity_ids",
+        "source_ids",
+        "review_status"
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^phen-[a-z0-9-]+$" },
-        "type": { "const": "phenomenon" },
-        "title": { "type": "string", "minLength": 1 },
-        "summary": { "type": "string" },
-        "primary_domain": { "$ref": "#/$defs/domain" },
+        "id": {
+          "type": "string",
+          "pattern": "^phen-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "phenomenon"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "primary_domain": {
+          "$ref": "#/$defs/domain"
+        },
         "secondary_domains": {
           "type": "array",
           "maxItems": 2,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/domain" }
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
         },
         "cross_principles": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^crosspr-[a-z0-9-]+$" }
+          "items": {
+            "type": "string",
+            "pattern": "^crosspr-[a-z0-9-]+$"
+          }
         },
-        "start_module_id": { "type": "string", "pattern": "^mod-[a-z0-9-]+$" },
-        "modules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/module" } },
-        "level_content": { "$ref": "#/$defs/levelContent" },
-        "activity_ids": { "$ref": "#/$defs/activityIds" },
-        "source_ids": { "$ref": "#/$defs/sourceIds" },
-        "review_status": { "$ref": "#/$defs/reviewStatus" },
-        "notes": { "type": "string" }
+        "start_module_id": {
+          "type": "string",
+          "pattern": "^mod-[a-z0-9-]+$"
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/module"
+          }
+        },
+        "level_content": {
+          "$ref": "#/$defs/levelContent"
+        },
+        "activity_ids": {
+          "$ref": "#/$defs/activityIds"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "observation_conditions": {
+          "$ref": "#/$defs/textList",
+          "description": "관측이 가능한 조건(시간·위치·날씨 등). 선택 필드. 초기에는 문자열 배열이며 추후 구조화 객체로 확장할 수 있다."
+        },
+        "safety_notes": {
+          "$ref": "#/$defs/textList",
+          "description": "탐험 시작 전에 보여줄 안전 안내. 선택 필드. 관측 조건과 의미가 다르며, 위험이 없는 현상은 빈 배열로 둔다."
+        }
       }
     },
     "misconception": {
       "type": "object",
-      "required": ["misconception", "why_wrong", "correct_explanation", "check_question"],
+      "required": [
+        "misconception",
+        "why_wrong",
+        "correct_explanation",
+        "check_question"
+      ],
       "additionalProperties": false,
       "properties": {
-        "misconception": { "type": "string", "minLength": 1 },
-        "why_wrong": { "type": "string", "minLength": 1 },
-        "correct_explanation": { "type": "string", "minLength": 1 },
-        "check_question": { "type": "string", "minLength": 1 }
+        "misconception": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_wrong": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correct_explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check_question": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "concept": {
       "type": "object",
       "required": [
-        "id", "type", "title", "definition", "category", "primary_domain",
-        "secondary_domains", "scientific_status", "level_content", "review_status"
+        "id",
+        "type",
+        "title",
+        "definition",
+        "category",
+        "primary_domain",
+        "secondary_domains",
+        "scientific_status",
+        "level_content",
+        "review_status"
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^concept-[a-z0-9-]+$" },
-        "type": { "const": "concept" },
-        "title": { "type": "string", "minLength": 1 },
-        "definition": { "type": "string", "minLength": 1 },
+        "id": {
+          "type": "string",
+          "pattern": "^concept-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "concept"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
         "category": {
           "type": "string",
-          "enum": ["OBJECT", "CONCEPT", "PRINCIPLE", "LAW", "THEORY", "MODEL"]
+          "enum": [
+            "OBJECT",
+            "CONCEPT",
+            "PRINCIPLE",
+            "LAW",
+            "THEORY",
+            "MODEL"
+          ]
         },
-        "primary_domain": { "$ref": "#/$defs/domain" },
+        "primary_domain": {
+          "$ref": "#/$defs/domain"
+        },
         "secondary_domains": {
           "type": "array",
           "maxItems": 2,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/domain" }
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
         },
         "cross_principles": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^crosspr-[a-z0-9-]+$" }
+          "items": {
+            "type": "string",
+            "pattern": "^crosspr-[a-z0-9-]+$"
+          }
         },
-        "scientific_status": { "$ref": "#/$defs/scientificStatus" },
-        "level_content": { "$ref": "#/$defs/levelContent" },
+        "scientific_status": {
+          "$ref": "#/$defs/scientificStatus"
+        },
+        "level_content": {
+          "$ref": "#/$defs/levelContent"
+        },
         "common_misconceptions": {
           "type": "array",
-          "items": { "$ref": "#/$defs/misconception" }
+          "items": {
+            "$ref": "#/$defs/misconception"
+          }
         },
-        "source_ids": { "$ref": "#/$defs/sourceIds" },
-        "review_status": { "$ref": "#/$defs/reviewStatus" },
-        "notes": { "type": "string" }
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "activity": {
       "type": "object",
       "required": [
-        "id", "type", "title", "purpose", "question", "phenomenon_ids", "concept_ids",
-        "levels", "materials", "procedure", "variables", "observation_points",
-        "interpretation", "scientific_explanation", "safety_notes", "source_ids", "review_status"
+        "id",
+        "type",
+        "title",
+        "purpose",
+        "question",
+        "phenomenon_ids",
+        "concept_ids",
+        "levels",
+        "materials",
+        "procedure",
+        "variables",
+        "observation_points",
+        "interpretation",
+        "scientific_explanation",
+        "safety_notes",
+        "source_ids",
+        "review_status"
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^activity-[a-z0-9-]+$" },
-        "type": { "const": "activity" },
-        "title": { "type": "string" },
-        "purpose": { "type": "string" },
-        "question": { "type": "string" },
+        "id": {
+          "type": "string",
+          "pattern": "^activity-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "activity"
+        },
+        "title": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
         "phenomenon_ids": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^phen-[a-z0-9-]+$" },
+          "items": {
+            "type": "string",
+            "pattern": "^phen-[a-z0-9-]+$"
+          },
           "uniqueItems": true
         },
-        "concept_ids": { "$ref": "#/$defs/conceptIds" },
-        "levels": { "type": "array", "items": { "$ref": "#/$defs/level" }, "uniqueItems": true },
-        "materials": { "type": "array", "items": { "type": "string" } },
-        "procedure": { "type": "array", "items": { "type": "string" } },
-        "variables": {
-          "type": "object",
-          "required": ["manipulated", "controlled", "measured"],
-          "additionalProperties": false,
-          "properties": {
-            "manipulated": { "type": "array", "items": { "type": "string" } },
-            "controlled": { "type": "array", "items": { "type": "string" } },
-            "measured": { "type": "array", "items": { "type": "string" } }
+        "concept_ids": {
+          "$ref": "#/$defs/conceptIds"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/level"
+          },
+          "uniqueItems": true
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         },
-        "observation_points": { "type": "array", "items": { "type": "string" } },
-        "interpretation": { "type": "string" },
-        "scientific_explanation": { "type": "string" },
-        "safety_notes": { "type": "array", "items": { "type": "string" } },
-        "source_ids": { "$ref": "#/$defs/sourceIds" },
-        "review_status": { "$ref": "#/$defs/reviewStatus" }
+        "procedure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "object",
+          "required": [
+            "manipulated",
+            "controlled",
+            "measured"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "manipulated": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "controlled": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "measured": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "observation_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "scientific_explanation": {
+          "type": "string"
+        },
+        "safety_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        }
       }
     },
     "curriculumPath": {
       "type": "object",
-      "required": ["id", "type", "title", "target_level", "curriculum_reference", "node_ids", "sequence", "review_status"],
+      "required": [
+        "id",
+        "type",
+        "title",
+        "target_level",
+        "curriculum_reference",
+        "node_ids",
+        "sequence",
+        "review_status"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^path-[a-z0-9-]+$" },
-        "type": { "const": "curriculum_path" },
-        "title": { "type": "string" },
-        "target_level": { "$ref": "#/$defs/level" },
-        "curriculum_reference": { "type": "string" },
+        "id": {
+          "type": "string",
+          "pattern": "^path-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "curriculum_path"
+        },
+        "title": {
+          "type": "string"
+        },
+        "target_level": {
+          "$ref": "#/$defs/level"
+        },
+        "curriculum_reference": {
+          "type": "string"
+        },
         "node_ids": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^(phen|concept|activity)-[a-z0-9-]+$" },
+          "items": {
+            "type": "string",
+            "pattern": "^(phen|concept|activity)-[a-z0-9-]+$"
+          },
           "uniqueItems": true
         },
-        "sequence": { "type": "string", "enum": ["ordered", "free"] },
-        "source_ids": { "$ref": "#/$defs/sourceIds" },
-        "review_status": { "$ref": "#/$defs/reviewStatus" }
+        "sequence": {
+          "type": "string",
+          "enum": [
+            "ordered",
+            "free"
+          ]
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        }
       }
     },
     "edge": {
       "type": "object",
-      "required": ["id", "type", "source_id", "target_id", "relation_type", "description", "review_status"],
+      "required": [
+        "id",
+        "type",
+        "source_id",
+        "target_id",
+        "relation_type",
+        "description",
+        "review_status"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^edge-[a-z0-9-]+$" },
-        "type": { "const": "edge" },
-        "source_id": { "type": "string" },
-        "target_id": { "type": "string" },
+        "id": {
+          "type": "string",
+          "pattern": "^edge-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "edge"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "target_id": {
+          "type": "string"
+        },
         "relation_type": {
           "type": "string",
-          "enum": ["CAUSES", "COMPOSED_OF", "EXPLAINS", "PREREQUISITE", "SHARES_MATH", "ANALOGY"]
+          "enum": [
+            "CAUSES",
+            "COMPOSED_OF",
+            "EXPLAINS",
+            "PREREQUISITE",
+            "SHARES_MATH",
+            "ANALOGY"
+          ]
         },
-        "direction": { "type": "string", "enum": ["directed", "undirected"] },
-        "description": { "type": "string" },
-        "conditions": { "type": "array", "items": { "type": "string" } },
-        "source_ids": { "$ref": "#/$defs/sourceIds" },
-        "review_status": { "$ref": "#/$defs/reviewStatus" }
-      }
+        "direction": {
+          "type": "string",
+          "enum": [
+            "directed",
+            "undirected"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "review_status": {
+          "$ref": "#/$defs/reviewStatus"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "relation_type"
+            ],
+            "properties": {
+              "relation_type": {
+                "const": "EXPLAINS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "pattern": "^concept-",
+                "description": "EXPLAINS는 concept → phenomenon 전용이다. concept → concept 설명 관계는 허용하지 않는다."
+              },
+              "target_id": {
+                "type": "string",
+                "pattern": "^phen-"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "relation_type"
+            ],
+            "properties": {
+              "relation_type": {
+                "enum": [
+                  "SHARES_MATH",
+                  "ANALOGY"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "direction": {
+                "const": "undirected"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "relation_type"
+            ],
+            "properties": {
+              "relation_type": {
+                "enum": [
+                  "CAUSES",
+                  "COMPOSED_OF",
+                  "EXPLAINS",
+                  "PREREQUISITE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "direction": {
+                "const": "directed"
+              }
+            }
+          }
+        }
+      ]
     },
     "source": {
       "type": "object",
-      "required": ["id", "type", "title", "source_type"],
+      "required": [
+        "id",
+        "type",
+        "title",
+        "source_type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^source-[a-z0-9-]+$" },
-        "type": { "const": "source" },
-        "title": { "type": "string" },
-        "author": { "type": "string" },
-        "institution": { "type": "string" },
-        "publisher": { "type": "string" },
-        "publication_year": { "type": ["integer", "null"] },
-        "doi": { "type": "string" },
-        "url": { "type": "string" },
+        "id": {
+          "type": "string",
+          "pattern": "^source-[a-z0-9-]+$"
+        },
+        "type": {
+          "const": "source"
+        },
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "institution": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "publication_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "doi": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
         "source_type": {
           "type": "string",
-          "enum": ["paper", "book", "textbook", "report", "institution-web", "curriculum", "encyclopedia", "other"]
+          "enum": [
+            "paper",
+            "book",
+            "textbook",
+            "report",
+            "institution-web",
+            "curriculum",
+            "encyclopedia",
+            "other"
+          ]
         },
-        "access_date": { "type": "string" },
-        "notes": { "type": "string" }
+        "access_date": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "textList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "crossPrinciple": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "definition",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^crosspr-[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "APPROVED"
+          ]
+        }
+      }
+    },
+    "crossPrincipleRegistry": {
+      "type": "object",
+      "required": [
+        "cross_principles"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "APPROVED"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "cross_principles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/crossPrinciple"
+          },
+          "uniqueItems": true
+        }
       }
     }
   },
   "oneOf": [
-    { "$ref": "#/$defs/phenomenon" },
-    { "$ref": "#/$defs/concept" },
-    { "$ref": "#/$defs/activity" },
-    { "$ref": "#/$defs/curriculumPath" },
-    { "$ref": "#/$defs/edge" },
-    { "$ref": "#/$defs/source" }
+    {
+      "$ref": "#/$defs/phenomenon"
+    },
+    {
+      "$ref": "#/$defs/concept"
+    },
+    {
+      "$ref": "#/$defs/activity"
+    },
+    {
+      "$ref": "#/$defs/curriculumPath"
+    },
+    {
+      "$ref": "#/$defs/edge"
+    },
+    {
+      "$ref": "#/$defs/source"
+    },
+    {
+      "$ref": "#/$defs/crossPrincipleRegistry"
+    }
   ]
 }

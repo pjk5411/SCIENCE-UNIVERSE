@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — DATA SCHEMA
 
 - **문서명**: `06_DATA_SCHEMA.md`
-- **버전**: 1.1
+- **버전**: 1.2
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -16,6 +16,8 @@
 데이터 구조를 통일하여 서로 다른 현상과 개념을 일관된 방식으로 연결하고, HTML 뷰어와 데이터가 독립적으로 작동하도록 하는 것이 목적이다.
 
 `02_MASTER_DESIGN.md` §9는 데이터 구조의 설계 의도만 설명하고, 필드·ID·파일명·폴더 구조·enum의 정본은 이 문서다. 같은 JSON 예시를 두 문서에 중복해 적지 않는다.
+
+`10_PHASE1_DATA_DESIGN.md`는 Phase 1의 설계 과정과 검증 결과를 보존하는 **설계 기록**이며 스키마 정본이 아니다. 두 문서가 어긋나면 이 문서가 우선한다(D-029).
 
 이 문서는 초기 설계안이며 실제 콘텐츠를 작성하면서 검증하고 개선한다.
 
@@ -70,7 +72,7 @@
 
 **Edge ID 규칙**: `edge-` + 출발 항목의 접두어를 뗀 이름 + `-` + 도착 항목의 접두어를 뗀 이름.
 
-예: `phen-rainbow` → `concept-refraction`의 관계는 `edge-rainbow-refraction`이다. 같은 두 항목 사이에 관계 유형이 다른 Edge가 둘 이상 필요하면 뒤에 `-2`처럼 일련번호를 붙인다.
+예: `concept-refraction` → `phen-rainbow`의 관계는 `edge-refraction-rainbow`이다. 같은 두 항목 사이에 관계 유형이 다른 Edge가 둘 이상 필요하면 뒤에 `-2`처럼 일련번호를 붙인다.
 
 ### 4-2. 대소문자 규칙
 
@@ -101,73 +103,218 @@
 
 - 이 여섯 값은 D-008(`APPROVED`, 2026-12-09)로 확정한 분류다. 영역 명칭은 `지구와 우주`로 쓴다('지구·우주와 계'가 아니다).
 - `secondary_domains`에도 같은 값을 쓴다. `primary_domain`과 같은 값을 중복해 넣지 않는다.
-- 보조 영역을 지정하는 기준(예: 물방울은 왜 `matter-microscopic`인가)은 아직 확정되지 않았다(`02` §16). 기준을 세우지 못한 항목은 `secondary_domains`를 비운다.
+- `secondary_domains`는 **실제 탐험 모듈에서 다루는 영역에 한해 최대 2개** 지정한다(D-027, 2026-12-09 확정). 필수 입력이 아니며, 모듈이 다루지 않는 영역은 넣지 않는다. 자동 검증(§17)은 현상의 보조 영역마다 그 영역을 `primary_domain`으로 하는 개념을 모듈이 최소 1개 참조하는지 확인한다.
+- 물리적 대상(OBJECT) 노드의 대표 영역 판정 기준(예: 대기 중 물방울을 `earth-space`로 두는 근거)은 아직 확정되지 않았다(§18).
 - 지구과학(대기·해양·지권·천체)은 `earth-space`로 둔다. 다만 무지개(대기광학)처럼 `field-wave-em`·`energy-thermal`에 걸치는 현상은 주·보조 영역으로 연결한다.
 - 영역은 지식을 가두는 분류가 아니라 탐색 출발점이다. 영역 간 중복·경계 규칙은 계속 검토해 본 문서에 반영한다(`02` §16).
 - 자동 검증(§17)은 이 목록에 없는 `primary_domain` 값을 오류로 보고한다.
 
+### 5-1. 교차 원리 레지스트리 (`cross_principles`)
+
+교차 원리는 여러 영역에 걸치는 사고 원리로, **영역 분류와 분리된 독립 필드**다(안건 1 규칙 4, 레지스트리 구조는 D-030). 레지스트리는 별도 파일(예: `pilot/rainbow/cross-principles.json`)에 두고 다음 구조를 쓴다.
+
+```json
+{
+  "version": "0.2",
+  "status": "PROPOSED",
+  "note": "항목 목록·개수 미확정",
+  "cross_principles": [
+    {
+      "id": "crosspr-scale-proportion",
+      "name": "규모와 비례",
+      "definition": "대상의 크기·거리·시간 규모를 비교해 어떤 근사가 성립하는지 판단하는 원리",
+      "status": "PROPOSED"
+    }
+  ]
+}
+```
+
+| 필드 | 필수 | 의미 |
+| --- | --- | --- |
+| `id` | ✔ | `crosspr-` 접두어를 쓰는 고유 ID |
+| `name` | ✔ | 이름 |
+| `definition` | ✔ | 정의 |
+| `status` | ✔ | `PROPOSED` 또는 `APPROVED` |
+
+- 교차 원리의 **목록과 개수는 확정되지 않았다.** 무지개·번개·오로라·일식 파일럿과 앞으로 추가할 역학·열·에너지·생명과학 파일럿을 검토한 뒤 공통 원리를 도출한다. 현재 항목은 모두 `PROPOSED`다(D-030).
+- 교차 원리 ID를 `primary_domain`·`secondary_domains`에 넣지 않는다. 교차 원리는 영역이 아니다.
+- 교차 원리를 개념 노드로도 중복 등록하지 않는다. 개념으로 승격해야 하면 레지스트리에서 빼고 개념 ID로 옮긴다.
+- 현상·개념의 `cross_principles`는 이 레지스트리의 ID만 참조한다. 레지스트리에 없는 ID는 검증 오류다.
+
 ## 6. Phenomenon 구조
 
-현상 데이터 예시:
+현상 데이터의 콘텐츠 구조는 **`modules` 배열 하나**다. 과거의 `observation` / `core_mechanism` / `deep_dive` 고정 3필드는 폐기했다(D-027, 2026-12-09). 현상 탐험은 현상마다 경로가 다르므로, 모듈의 추가·삭제·순서 변경·분기가 **JSON 수정만으로** 가능해야 한다.
+
+현상 데이터 예시(요약):
 
 ```json
 {
   "id": "phen-rainbow",
   "type": "phenomenon",
   "title": "무지개",
-  "summary": "비가 온 뒤 하늘에 여러 색의 띠가 나타나는 자연현상",
+  "summary": "공기 중 물방울에 햇빛이 굴절·반사·분산되어 색 띠로 보이는 현상",
   "primary_domain": "field-wave-em",
   "secondary_domains": [
-    "matter-microscopic",
-    "energy-thermal"
+    "earth-space"
   ],
-  "observation": {
-    "observable": [
-      "태양 반대편 하늘에 여러 색이 늘어선 띠가 보인다",
-      "무지개의 바깥쪽은 붉고 안쪽은 보라에 가깝다"
-    ],
-    "conditions": [
-      "비가 그친 뒤 공기 중에 물방울이 남아 있을 때",
-      "태양이 관찰자의 뒤쪽에 있을 때"
-    ]
-  },
-  "questions": [
-    "무지개는 왜 여러 색으로 보일까?",
-    "태양과 관찰자의 위치는 어떤 관계일까?"
+  "cross_principles": [
+    "crosspr-scale-proportion"
   ],
-  "core_mechanism": {
-    "explanation": "물방울에 들어간 빛이 굴절·반사·분산을 거치면서 색깔별로 다른 각도로 나온다.",
-    "concept_ids": [
-      "concept-refraction",
-      "concept-dispersion",
-      "concept-reflection"
-    ]
-  },
-  "deep_dive": {
-    "microscopic": "물 분자의 전자 분극이 파장에 따라 다른 굴절률을 만든다.",
-    "macroscopic": "관찰자마다 보이는 무지개의 위치가 다르고, 쌍무지개에서는 색 순서가 뒤집힌다.",
-    "limits": "설명은 구형 물방울과 기하광학 근사를 전제로 한다."
+  "observation_conditions": [
+    "태양이 관측자의 등 뒤에 있고 반대태양점이 지평선 위에 있을 때",
+    "관측자 앞쪽 공기 중에 물방울이 떠 있을 때(비가 그친 직후, 소나기, 폭포 물보라, 분무기)"
+  ],
+  "safety_notes": [
+    "무지개를 찾을 때 태양을 직접 바라보지 않는다."
+  ],
+  "start_module_id": "mod-rainbow-observe",
+  "modules": [
+    {
+      "id": "mod-rainbow-observe",
+      "type": "observe",
+      "principle_tag": "from-phenomenon",
+      "order": 10,
+      "next_ids": [
+        "mod-rainbow-question"
+      ],
+      "title": "무지개를 관찰하기",
+      "learner_prompt": "색은 어떤 순서로 늘어서 있나요? 해는 내 어느 쪽에 있나요?",
+      "concept_ids": [
+        "concept-atmospheric-water-droplet"
+      ],
+      "activity_ids": []
+    },
+    {
+      "id": "mod-rainbow-question",
+      "type": "question",
+      "principle_tag": "from-phenomenon",
+      "order": 20,
+      "next_ids": [
+        "mod-rainbow-sun-position",
+        "mod-rainbow-color-order"
+      ],
+      "title": "궁금한 것 고르기",
+      "concept_ids": [],
+      "activity_ids": [],
+      "next_options": [
+        {
+          "option_id": "opt-sun",
+          "label": "왜 해를 등지고 서야 무지개가 보일까?",
+          "target_id": "mod-rainbow-sun-position"
+        },
+        {
+          "option_id": "opt-color",
+          "label": "색은 왜 순서대로 늘어설까?",
+          "target_id": "mod-rainbow-color-order"
+        }
+      ]
+    }
+  ],
+  "level_content": {
+    "preschool": { "explanation": "", "equation": null, "analogy": null },
+    "elementary": { "explanation": "", "equation": null, "analogy": null },
+    "middle": { "explanation": "공기 중 물방울에 들어간 햇빛이 굴절·반사·굴절을 거치며 색마다 다른 각도로 나온다.", "equation": null, "analogy": null },
+    "high": { "explanation": "", "equation": null, "analogy": null },
+    "university": { "explanation": "", "equation": null, "analogy": null },
+    "advanced": { "explanation": "", "equation": null, "analogy": null }
   },
   "activity_ids": [],
-  "level_content": {},
   "source_ids": [],
-  "review_status": "DRAFT",
-  "notes": ""
+  "review_status": "DRAFT"
 }
 ```
 
-`07_CONTENT_STANDARDS.md` §3의 단계와 필드의 대응은 다음과 같다. **D-011 수정안 확정으로 이 3필드 고정 구조는 모듈 배열 구조로 개편할 대상이다**(Phase 1). 아래 대응은 개편 전까지의 잠정 매핑이다.
+### 6-1. 현상 필드
 
-| `07` §3 단계 | 필드 |
-| --- | --- |
-| 현상 관찰 | `observation`(관찰 내용·조건), `questions` |
-| 핵심 메커니즘 | `core_mechanism` |
-| 심층 확장 | `deep_dive`, `level_content`의 고등·대학·심화 항목 |
+| 필드 | 필수 | 형식 | 의미 |
+| --- | --- | --- | --- |
+| `id` | ✔ | `phen-` | 현상 ID |
+| `type` | ✔ | `phenomenon` | 데이터 유형 |
+| `title` | ✔ | 문자열 | 이름 |
+| `summary` | ✔ | 문자열 | 한 문장 요약 |
+| `primary_domain` | ✔ | 영역 enum | 대표 영역 하나(§5) |
+| `secondary_domains` | ✔ | 영역 enum 배열, 최대 2개 | 실제 탐험 모듈이 다루는 보조 영역 |
+| `cross_principles` | ✔ | `crosspr-` 배열 | 교차 원리 참조(§5-1). 영역 필드와 분리한다 |
+| `observation_conditions` | | 문자열 배열 | 관측이 가능한 조건(시간·위치·날씨·계절 등). **선택** |
+| `safety_notes` | | 문자열 배열 | 탐험 시작 전에 보여줄 안전 안내. **선택** |
+| `start_module_id` | ✔ | `mod-` | 탐험 시작 모듈 |
+| `modules` | ✔ | 모듈 배열(1개 이상) | 탐험 콘텐츠의 유일한 구조 |
+| `level_content` | ✔ | 6키 객체 | 수준별 설명(§14) |
+| `activity_ids` | ✔ | `activity-` 배열 | 현상 전체에 연결된 활동 |
+| `source_ids` | ✔ | `source-` 배열 | 근거 |
+| `review_status` | ✔ | 검수 상태 | §13 |
+| `notes` | | 문자열 | 작성 메모 |
 
-- `mechanisms`처럼 개념 목록을 자유 문자열로 따로 적는 필드는 두지 않는다. 개념은 반드시 `concept_ids`로 참조한다. 서술형 요약이 필요하면 `core_mechanism.explanation`을 쓴다.
-- **탐험 모듈 구조(D-011 `APPROVED` 후속)**: 현상 탐험은 현상별 맞춤 경로를 쓰므로, 개편 후에는 `observation` / `core_mechanism` / `deep_dive` 고정 필드 대신 모듈 배열을 둔다. 각 모듈은 `type`, `principle_tag`(현상에서 출발하기·이해하고 탐구하기·연결하고 확장하기), `order`, `next_ids`를 갖고, JSON만으로 모듈 추가·삭제·순서 변경·분기가 가능해야 한다. 스키마 확정은 Phase 1이다.
-- `level_content`가 빈 객체(`{}`)인 것은 해당 현상에 자체 수준별 서술을 아직 두지 않았다는 뜻이다. 채울 때는 §14의 6키 구조를 쓴다.
-- 위 예시의 과학적 내용과 영역 배정은 구조 설명용이며 별도로 검토한다.
+### 6-2. `observation_conditions`와 `safety_notes`
+
+두 필드는 이름이 비슷해 보이지만 역할이 다르다. **관계·조건을 적는 곳과 위험을 알리는 곳을 섞지 않는다.**
+
+| 필드 | 답하는 질문 | 예 | 화면에서의 쓰임 |
+| --- | --- | --- | --- |
+| `observation_conditions` | "언제, 어디서, 어떤 상태일 때 이 현상을 볼 수 있는가?" | 태양 고도, 계절, 위도, 날씨, 필요한 장비 | 검색·필터, 관측 가능 시점 안내, 같은 현상을 볼 수 있는 다른 상황 제시 |
+| `safety_notes` | "관측·탐험 전에 반드시 조심해야 할 것은 무엇인가?" | 태양 직시 금지, 번개 대피, 레이저 눈 노출 금지, 미끄럼 | 탐험 시작 전 안전 안내 표시, 활동 화면의 경고 |
+
+- 두 필드 모두 **선택**이다. 안전 위험이 없는 현상은 `safety_notes`를 빈 배열로 둔다.
+- 초기에는 문자열 배열로 시작한다. 항목이 `{ "text": ..., "applies_to": ... }` 같은 구조화 객체로 확장될 수 있도록, 검증기는 배열 항목의 문자열 여부만 검사하고 스키마는 배열 형을 유지한다. 확장 시 이 절과 스키마를 함께 고친다.
+- `observation_conditions`는 **관측 조건**이며, 활동 데이터의 `variables`나 Edge의 `conditions`(관계 적용 조건)와 다른 개념이다.
+
+### 6-3. 모듈(`modules`) 필드
+
+| 필드 | 필수 | 형식 | 의미 |
+| --- | --- | --- | --- |
+| `id` | ✔ | `mod-` | 현상 안에서 유일한 모듈 ID |
+| `type` | ✔ | 6종 enum | 모듈의 역할(§6-4) |
+| `principle_tag` | ✔ | 3종 enum | 공통 탐험 원칙(§6-5) |
+| `order` | ✔ | 정수 | 표시 기본 순서. **이동에는 쓰지 않는다** |
+| `next_ids` | ✔ | `mod-` 배열 | 다음 모듈. 빈 배열이면 종료 |
+| `next_options` | | 객체 배열 | 학생 선택지. `option_id`, `label`, `target_id` |
+| `title` | | 문자열 | 화면 제목 |
+| `learner_prompt` | | 문자열 | 학생에게 보여줄 안내·설명·질문 |
+| `concept_ids` | | `concept-` 배열 | 이 모듈이 다루는 개념(참조만) |
+| `activity_ids` | | `activity-` 배열 | 이 모듈에서 하는 활동(참조만) |
+
+- `concept_ids`와 `activity_ids`는 **ID 참조만** 한다. 개념 설명을 모듈에 복사하지 않는다.
+- 모듈 본문을 담을 별도 `body` 필드를 둘지는 미확정이다(§18). 파일럿은 `learner_prompt`에 설명을 담았다.
+- `title`의 필수 여부도 미확정이다. 파일럿은 모든 모듈에 넣었다.
+
+### 6-4. 모듈 유형 6종
+
+| `type` | 역할 | 전형적 내용 |
+| --- | --- | --- |
+| `observe` | 현상 관찰 | 관찰 포인트, 조건, 첫 질문 |
+| `question` | 질문 생성·선택 | 학생이 궁금한 갈래 고르기(분기의 시작) |
+| `mechanism` | 원리 이해 | 개념 참조, 메커니즘 설명 |
+| `experiment` | 직접 탐구 | 활동 참조, 변수와 측정 |
+| `deep_dive` | 심화 | 미시·거시, 수학적 표현, 한계 |
+| `extension` | 연결·확장 | 다른 현상·분야·활용 |
+
+### 6-5. 공통 탐험 원칙 태그
+
+`principle_tag`는 `07_CONTENT_STANDARDS.md` §3의 세 원칙과 1:1로 대응한다.
+
+| `principle_tag` | `07` §3 대응 | 권장 모듈 유형 |
+| --- | --- | --- |
+| `from-phenomenon` | 현상에서 출발하기 | `observe`, `question` |
+| `understand-investigate` | 이해하고 탐구하기 | `mechanism`, `experiment` |
+| `connect-extend` | 연결하고 확장하기 | `deep_dive`, `extension` |
+
+값 이름은 제안값이며 확정 전이다(§18). 모듈 유형과 태그는 별도 축이다. 같은 `mechanism` 모듈이라도 현상 소개에 쓰면 `from-phenomenon`이 될 수 있다.
+
+### 6-6. 탐험 이동 규칙
+
+```text
+현재 = start_module_id
+반복:
+  현재 모듈을 방문 목록에 추가
+  next_options가 있으면: 학생이 고른 option의 target_id로 이동 (선택 없으면 첫 선택지)
+  아니고 next_ids가 있으면: next_ids[0]으로 이동
+  아니면: 종료
+```
+
+- **`order`는 표시용이고, 실제 이동은 `next_ids`·`next_options`가 정한다.** `order`를 모두 뒤집어도 경로는 같아야 한다.
+- 분기는 `next_options`, 합류는 여러 모듈의 `next_ids`가 같은 모듈을 가리키는 것으로 표현한다.
+- `concept_ids`에 적힌 개념은 그 모듈이 실제로 다루는 개념이어야 한다. 현상의 `secondary_domains`도 이 참조로 근거를 확인한다(§5).
+- 분기 대상은 반드시 같은 모듈의 `next_ids` 안에 있어야 한다.
 
 ## 7. Concept 구조
 
@@ -182,6 +329,7 @@
   "category": "PRINCIPLE",
   "primary_domain": "field-wave-em",
   "secondary_domains": [],
+  "cross_principles": [],
   "scientific_status": "ESTABLISHED",
   "level_content": {
     "preschool": {
@@ -232,16 +380,32 @@
 }
 ```
 
-### 개념 분류 후보 (`category`)
+### 개념 분류 (`category`) — 6종 확정
 
-- `OBJECT`: 과학적 대상
-- `CONCEPT`: 개념
-- `PRINCIPLE`: 원리
-- `LAW`: 법칙
-- `THEORY`: 이론
-- `MODEL`: 모델
+`OBJECT`, `CONCEPT`, `PRINCIPLE`, `LAW`, `THEORY`, `MODEL` **6종을 확정한다**(D-028, 2026-12-09).
 
-현상은 별도 데이터 유형이므로 `category` 값이 아니다. 최종 분류 체계는 Phase 1에서 확정한다.
+| `category` | 정의 |
+| --- | --- |
+| `OBJECT` | 관찰·측정·이론적으로 특정할 수 있는 **물리적 실체 또는 대상** |
+| `CONCEPT` | **물리량, 성질, 상태** 등 과학적 사고의 대상이 되는 개념 |
+| `PRINCIPLE` | 자연현상의 **작동 메커니즘이나 설명 원리** |
+| `LAW` | **실험적으로 검증된 규칙적 관계** |
+| `THEORY` | 여러 현상·원리·법칙을 **통합적으로 설명하는 이론 체계** |
+| `MODEL` | 실제 대상을 특정 목적에 맞게 **단순화하거나 이상화한 표현** |
+
+**판정 기준**
+
+| 헷갈리는 쌍 | 구별 질문 | 예 |
+| --- | --- | --- |
+| `OBJECT` vs `CONCEPT` | "특정할 수 있는 실체인가" vs "측정하는 양·성질인가" | 물방울 vs 파장 |
+| `CONCEPT` vs `PRINCIPLE` | "값을 가진 양인가" vs "왜 그렇게 되는가" | 굴절률 vs 굴절 |
+| `PRINCIPLE` vs `LAW` | "메커니즘 설명인가" vs "검증된 규칙적 관계(식)인가" | 굴절 vs 스넬 법칙 |
+| `THEORY` vs `MODEL` | "여러 현상을 통합 설명하는가" vs "목적에 맞게 단순화한 표현인가" | 전자기파 이론 vs 광선 모델 |
+| `LAW` vs `MODEL` | "실험적으로 검증된 관계인가" vs "근사적 표현인가" | 스넬 법칙 vs 광선 모델 |
+
+- 현상은 별도 데이터 유형이므로 `category` 값이 아니다. 현상 데이터에 `category`가 있으면 검증 오류다.
+- **학문 분야와 `category`를 혼동하지 않는다.** "물리학", "광학", "화학"은 `category`가 아니다.
+- 검증기가 확인하는 구조 규칙: `LAW`는 어떤 수준에든 식(`equation`)이 있어야 하고 `ESTABLISHED`다. `MODEL`은 `STANDARD_MODEL`/`APPROXIMATION`이고 정의에 단순화·이상화 표현이 있다. `THEORY`는 통합 설명 문구와 `ESTABLISHED`/`FRONTIER`다. `PRINCIPLE`·`OBJECT`는 `ESTABLISHED`다. 의미 판정(예: 굴절률은 `CONCEPT`인가 `PRINCIPLE`인가)은 사람이 검토한다.
 
 ### 오개념·비유 필드 규칙
 
@@ -319,38 +483,46 @@
 
 ## 10. Edge 구조
 
-관계 데이터 예시:
+관계 데이터 예시(`concept-refraction`이 `phen-rainbow`를 설명한다 = `edge-refraction-rainbow`):
 
 ```json
 {
-  "id": "edge-rainbow-refraction",
+  "id": "edge-refraction-rainbow",
   "type": "edge",
-  "source_id": "phen-rainbow",
-  "target_id": "concept-refraction",
+  "source_id": "concept-refraction",
+  "target_id": "phen-rainbow",
   "relation_type": "EXPLAINS",
-  "direction": "directed",
-  "description": "빛의 굴절은 무지개가 형성되는 과정의 핵심 메커니즘 중 하나다.",
+  "description": "담당 역할: 입사면·출사면의 굴절이 편향각을 만들고 띠의 위치를 정한다.",
   "conditions": [],
   "source_ids": [],
   "review_status": "DRAFT"
 }
 ```
 
-### 관계 유형 후보 (`relation_type`)
+- 방향은 `source → target`이며 "**source가 target을 [관계]한다**"로 읽는다.
+- Edge ID는 `edge-` + 출발 ID의 접두어를 뗀 이름 + `-` + 도착 ID의 접두어를 뗀 이름이다. 위 예시는 `edge-refraction-rainbow`이며, 과거 §10 예시의 `edge-rainbow-refraction`(현상 → 개념)은 방향 규칙에 어긋나므로 고쳤다(C-01).
+- `EXPLAINS` Edge에는 그 개념이 현상의 어느 부분을 설명하는지 **담당 역할**을 `description`에 적는다. 여러 개념이 함께 설명하는 현상에서는 역할이 겹치지 않게 나눈다.
 
-| 관계 | 의미 | 방향 |
-| --- | --- | --- |
-| `CAUSES` | 원인과 결과 | `directed` |
-| `COMPOSED_OF` | 구성 요소 | `directed` |
-| `EXPLAINS` | 현상이나 개념을 설명 | `directed` |
-| `PREREQUISITE` | 학습 선행 관계 | `directed` |
-| `SHARES_MATH` | 수학적 구조 공유 | `undirected` |
-| `ANALOGY` | 교육적 비유 또는 유사성 | `undirected` |
+### 10-1. 관계 유형 6종
 
-- `direction`의 허용값은 `directed`와 `undirected`다. 양방향이 같은 의미인 관계는 `undirected`로 기록하고 한 번만 만든다.
-- 관계 유형은 서로 다른 의미를 혼동하지 않도록 관리한다.
-- 특히 `ANALOGY`는 실제 물리적 인과관계를 의미하지 않는다.
-- 관계 유형의 값 집합과 방향 규칙은 Phase 1에서 확정한다. 새 값이 필요하면 `03_DECISION_LOG.md`에 제안으로 기록한다.
+| `relation_type` | 읽는 법 | `direction` | 쓰는 경우 | 쓰지 않는 경우 |
+| --- | --- | --- | --- | --- |
+| `CAUSES` | source가 target을 일으킨다 | `directed` | 실제 인과관계 | 단순 설명(→ `EXPLAINS`), 교육적 비유(→ `ANALOGY`) |
+| `COMPOSED_OF` | source가 target으로 구성된다 | `directed` | 전체 → 구성 요소 | 부분 → 전체(방향을 뒤집어 쓰지 않는다) |
+| `EXPLAINS` | source가 target을 설명한다 | `directed` | **개념·법칙·이론 → 현상** | 현상 → 개념, **개념 → 개념** |
+| `PREREQUISITE` | source가 target의 선수 지식이다 | `directed` | 학습 순서의 실질적 의존 | 단순 연관, 같은 단원이라는 이유 |
+| `SHARES_MATH` | 두 항목이 수학적 구조를 공유한다 | `undirected` | 같은 변분·미분 구조 | 인과관계(→ `CAUSES`) |
+| `ANALOGY` | 두 항목이 교육적으로 유사하다 | `undirected` | 비유·대조 | 실제 물리적 인과로 오해될 관계 |
+
+### 10-2. 방향·중복 규칙
+
+- `EXPLAINS`는 **`concept → phenomenon` 전용**이다(D-027, 2026-12-09 확정). `concept → concept`(예: 이론 → 원리) 설명 관계는 허용하지 않는다. 필요해지면 새 관계 유형을 제안하고 소유자 승인을 받은 뒤 이 절을 고친다. 검증기는 방향 위반을 오류로 보고한다.
+- `SHARES_MATH`·`ANALOGY`는 `undirected`로 저장하고 **역방향 중복을 만들지 않는다.** 같은 두 항목 사이에 같은 유형의 Edge는 하나만 둔다.
+- 나머지 네 유형은 `directed`다.
+- `direction` 값은 `relation_type`에서 **시스템이 자동으로 정한다.** 파일에 적어 두었다면 자동 규칙과 같아야 하며, 다르면 검증 오류다. `direction`을 저장하지 않아도 된다.
+- **`activity`와 `curriculum_path`는 Edge의 끝점이 될 수 없다.** 이들은 `activity_ids`·`node_ids` 같은 자체 참조 필드를 쓴다.
+- 과학적 인과관계가 성립하지 않는다면 `CAUSES`를 만들지 않는다. 설명상 필요하다는 이유만으로 억지 Edge를 만들지 않는다. 예: 광선 모델은 실제로 인과 작용을 하는 대상이 아니므로 다른 개념을 `CAUSES`하는 출발점으로 쓰지 않는다.
+- 관계 유형을 새로 추가하려면 기존 6종으로 표현할 수 없는 사례를 근거와 함께 `03_DECISION_LOG.md`에 제안한다(D-027).
 
 ## 11. Source 구조
 
@@ -433,7 +605,7 @@
 
 ### 14-2. `level_content` 구조
 
-- `level_content`는 여섯 키를 모두 가진 객체다. 사용하지 않는 수준도 키를 두고 `explanation`을 빈 문자열로 둔다.
+- `level_content`는 여섯 키를 모두 가진 객체다(6키 구조 확정, D-028). 사용하지 않는 수준도 키를 두고 `explanation`을 빈 문자열로 둔다.
 - 모든 수준의 하위 키 집합을 같게 맞춘다: `explanation`(필수, 문자열), `equation`(선택, 문자열 또는 `null`), `analogy`(선택, 객체 또는 `null`).
 - `analogy`의 하위 키는 `text`, `matched_aspects`, `limits`다(§7).
 
@@ -533,7 +705,7 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 
 ## 17. 자동 검증 규칙
 
-자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`).
+자동 검증 시스템은 다음을 검사한다(D-026 `APPROVED`, D-027~D-030 반영).
 
 - JSON 문법 오류
 - 필수 필드 누락
@@ -542,8 +714,17 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 - 존재하지 않는 참조 ID
 - 허용되지 않은 `type` 값
 - 허용되지 않은 `relation_type`과 `direction` 값
-- 허용되지 않은 `primary_domain`·`secondary_domains` 값
+- `direction`과 `relation_type`의 자동 규칙 불일치
+- `SHARES_MATH`·`ANALOGY`의 역방향 중복
+- **`EXPLAINS`가 `concept → phenomenon`이 아닌 경우(특히 `concept → concept`)**
+- 허용되지 않은 `primary_domain`·`secondary_domains` 값, 보조 영역 3개 이상, `primary_domain` 중복
+- 현상의 `secondary_domains`가 어떤 탐험 모듈에서도 다뤄지지 않는 경우
+- **교차 원리 레지스트리 구조(`id`·`name`·`definition`·`status`) 위반, 영역 필드 혼입, 개념 노드와의 중복 등록**
+- **`observation_conditions`·`safety_notes`가 문자열 배열이 아니거나 빈 항목·중복 항목이 있는 경우**
+- `modules` 필수 5필드 누락, `start_module_id` 불일치, `next_ids`·`next_options` 대상 오류, 도달 불가능한 모듈, 종료 모듈 없음
+- **어떤 모듈·활동·경로·Edge에서도 참조되지 않는 고아 노드**
 - 허용되지 않은 수준 ID와 `level_content`의 키 집합 불일치
+- `category` 6종 위반, 현상에 `category`가 들어간 경우, `category` 정의에 어긋나는 구조(`LAW`의 식 누락 등)
 - 잘못된 검수 상태·과학적 지위 값
 - 파일 경로 오류
 
@@ -556,13 +737,20 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 | 항목 | 상태 | 관련 결정 |
 | --- | --- | --- |
 | 6대 영역 간 중복·경계 정리 규칙 (§5) | `NEEDS_REVIEW` | D-008 후속 (6대 영역·`earth-space`는 확정) |
-| 관계 유형·방향 값 집합 (§10) | `NEEDS_REVIEW` | D-007 후속 (구조는 `APPROVED`) |
-| 개념 분류 `category` 목록 (§7) | `NEEDS_REVIEW` | D-007 후속 |
-| 탐험 모듈 구조와 현상 필드 (§6) | `NEEDS_REVIEW` | D-011 후속 (원칙은 `APPROVED`) |
-| 6수준 `level_content` 세부 필드 (§14) | `NEEDS_REVIEW` | D-012 후속 (6키 구조는 `APPROVED`) |
-| 사용자 화면 모드와 수준 선택 (§14) | `NEEDS_REVIEW` | D-013 (③ 유력 후보) |
+| 물리적 대상(OBJECT) 노드의 대표 영역 판정 기준 (§5) | `NEEDS_REVIEW` | D-027 후속 |
+| 교차 원리의 최종 목록·개수 (§5-1) | `PROPOSED` | D-030 (구조만 확정) |
+| `title` 필수 여부 (§6-3) | `NEEDS_REVIEW` | D-027 후속 |
+| 모듈 본문을 담을 `body` 필드 신설 여부 (§6-3) | `NEEDS_REVIEW` | D-027 후속 |
+| `principle_tag` 값 이름 (§6-5) | `NEEDS_REVIEW` | D-011 후속 |
+| 쌍무지개·부현상을 별도 현상으로 둘지 (§6) | `NEEDS_REVIEW` | D-027 후속 |
+| 교육과정 경로 폴더 이름(`curricula/` vs `paths/`) (§15) | `NEEDS_REVIEW` | D-007 후속 |
+| 사용자 화면 모드와 수준 선택 (§14) | `NEEDS_REVIEW` | D-013 |
+| 현상의 `scientific_status` 관리 여부 | `NEEDS_REVIEW` | D-012 후속 |
+| 근거 등록 범위(초안 단계에서 출처 필수 여부) | `NEEDS_REVIEW` | D-015 후속 |
 | `content-links/` 스키마 (§15) | `NEEDS_REVIEW` | D-005 후속 |
-| 학습 경로 독립 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 후속 |
+| 학습 경로의 독립 데이터 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 후속 |
+
+2026-12-09 확정으로 해소된 항목: 관계 유형·방향 값 집합(§10, D-027), 개념 `category` 목록(§7, D-028), 현상 `modules` 구조와 고정 3필드 폐기(§6, D-027), `EXPLAINS` 방향과 §10 예시 ID(C-01), `observation_conditions`·`safety_notes` 도입(D-027).
 
 ## 19. 변경 관리
 

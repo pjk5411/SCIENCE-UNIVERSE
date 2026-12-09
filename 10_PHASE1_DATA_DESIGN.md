@@ -1,16 +1,18 @@
 # SCIENCE UNIVERSE — PHASE 1 통합 데이터 설계
 
 - **문서명**: `10_PHASE1_DATA_DESIGN.md`
-- **버전**: 0.1
-- **문서 상태**: `REVIEW_PENDING`
+- **버전**: 0.2
+- **문서 상태**: `REVIEW_PENDING` (설계 기록 자체의 검수 상태. 기록된 결정 D-027~D-030은 소유자 승인으로 `APPROVED`다)
 - **작성일**: 2026-12-09
 - **작성자**: 피클(Pickle)
 - **프로젝트 소유자**: pjk5411
 - **근거**: 소유자가 2026-12-09 제시·확정한 Phase 1 안건 1~4 확정안, 그리고 같은 날의 최종 작업 지시(통합 설계 문서·무지개 파일럿·5대 자동 검증·과학적 정확성 검토)
 - **대상 데이터**: `pilot/rainbow/`(무지개), `pilot/reusability/`(번개·오로라·일식·소리·자석)
 
-> **이 문서의 지위**
-> 이 문서는 Phase 1 안건 1~4의 확정 규칙을 한곳에 통합한 **신규 설계 문서**다. 기존 `00`~`09` 문서는 이번 단계에서 수정하지 않았으므로, `06_DATA_SCHEMA.md`의 정본 지위와 문서 간 충돌은 그대로 남아 있다. 충돌·미결정 목록은 `pilot/reports/04_open_issues_and_proposals.md`에 따로 기록했다. 소유자 승인 후 `03_DECISION_LOG.md`(D-027~D-030)와 `06_DATA_SCHEMA.md`(v1.2)에 반영하는 절차가 필요하다.
+> **이 문서의 지위 (2026-12-09 갱신)**
+> 이 문서는 Phase 1의 **설계 과정과 검증 결과를 보존하는 설계 기록**이다. **스키마 정본은 `06_DATA_SCHEMA.md`(v1.2)**이며, 필드·ID·enum·검증 규칙이 어긋나면 `06`이 우선한다(D-029). 확정 규칙은 `06` v1.2와 `03_DECISION_LOG.md`(D-027~D-030)로 흡수했다. 이 문서는 "왜 그렇게 정했는가"와 파일럿 검증 이력을 남기는 역할을 한다.
+>
+> 아래 본문 중 §2·§8의 "기존 `00`~`09`를 수정하지 않았다"는 서술과 §11 충돌표의 '처리' 열은 **작성 시점(승인 전)의 기록**이다. 이후 반영 결과는 §11의 갱신 표시와 §12·§13, `pilot/reports/`를 따른다. `00`·`05`의 기준 문서 10종 목록은 그대로 유지하며, 이 문서는 그 10종에 포함하지 않는다.
 >
 > 표기: **[확정]** = 소유자가 확정한 규칙, **[제안]** = 이번 파일럿에서 제안한 값·운용 방식(승인 전), **[미결정]** = 아직 정하지 않은 항목.
 
@@ -54,7 +56,7 @@
 - ID는 소문자·숫자·하이픈만 쓴다(기존 `06` §4). **[확정]**
 - Edge ID는 `edge-` + 출발 ID의 접두어를 뗀 이름 + `-` + 도착 ID의 접두어를 뗀 이름이다. **[확정]** 방향 규칙(§4)과 함께 쓰면 ID만 보고도 관계의 주체와 대상이 드러난다.
   - 예: `concept-refraction` → `phen-rainbow` = `edge-refraction-rainbow`
-  - 기존 `06` §10의 예시 ID `edge-rainbow-refraction`은 방향 표기와 어긋난다(§12 충돌 C-01).
+  - 기존 `06` §10의 예시 ID `edge-rainbow-refraction`은 방향 표기와 어긋난다(§11 충돌 C-01). 2026-12-09 확정으로 `06` 예시를 `edge-refraction-rainbow`로 고쳤다.
 - 모듈 ID는 `mod-`, 분기 선택지는 `opt-` 접두어를 쓴다. **[제안]** (모듈은 데이터 유형이 아니라 현상 내부 요소이므로 별도 접두어가 필요하다.)
 - 교차 원리 ID는 `crosspr-`를 쓴다. **[제안 · 미결정]** (§10-1)
 
@@ -91,7 +93,7 @@
 3. 보조 영역은 2개를 넘기지 않는다. 3개가 후보라면 2개를 고르고 나머지는 Edge로 잇는다.
 4. 교차 원리는 영역이 아니므로 `cross_principles`에만 쓴다. 영역 필드에 교차 원리 ID를 넣지 않는다.
 
-**탐험 모듈 기준을 자동 검증하는 방법 [제안]**: 현상의 `secondary_domains`에 든 영역마다, 그 현상의 모듈이 참조하는 개념 중 `primary_domain`이 그 영역인 개념이 **최소 1개** 있어야 한다(`validate_pilot.py` 검사 ①). 무지개는 대기·기상 대상 `concept-rain-shower`(earth-space)를 `mod-rainbow-observe`에서 참조해 이 조건을 만족한다.
+**탐험 모듈 기준을 자동 검증하는 방법 [제안]**: 현상의 `secondary_domains`에 든 영역마다, 그 현상의 모듈이 참조하는 개념 중 `primary_domain`이 그 영역인 개념이 **최소 1개** 있어야 한다(`validate_pilot.py` 검사 ①). 무지개는 대기 중 물방울 `concept-atmospheric-water-droplet`(earth-space)을 `mod-rainbow-observe`에서 참조해 이 조건을 만족한다.
 
 ### 3-4. 경계 사례 판정 (무지개)
 
@@ -141,22 +143,25 @@
 
 파일럿 검증기는 `EXPLAINS`를 **`concept → phenomenon`으로 제한**했다(소유자 지시 "EXPLAINS 방향 `concept -> phen` 준수"). 그러나 "이론이 원리를 설명한다", "법칙이 개념을 설명한다" 같은 concept → concept 설명 관계가 필요해질 수 있다. 이 경우 `EXPLAINS`를 concept 사이에도 허용할지, 아니면 `THEORY → PRINCIPLE`용 관계를 따로 둘지 정해야 한다. **현재는 파일럿 범위에서 concept → phenomenon만 허용한다.**
 
-### 4-5. 무지개 파일럿 Edge 목록 (12건)
+### 4-5. 무지개 파일럿 Edge 목록 (최종 8건)
 
-| Edge ID | source → target | 유형 | 의미 |
-| --- | --- | --- | --- |
-| `edge-refraction-rainbow` | 굴절 → 무지개 | `EXPLAINS` | 물방울 경계의 굴절이 띠의 방향을 만든다 |
-| `edge-dispersion-rainbow` | 분산 → 무지개 | `EXPLAINS` | 굴절률의 파장 의존이 색 띠와 순서를 만든다 |
-| `edge-wave-theory-rainbow` | 전자기파 이론 → 무지개 | `EXPLAINS` | 띠 폭·부현상 등 기하광학 너머를 설명 |
-| `edge-wavelength-refractive-index` | 파장 → 굴절률 | `CAUSES` | 파장이 달라지면 매질 응답이 달라져 굴절률이 달라진다 |
-| `edge-droplet-ray-path-angular-radius` | 물방울 속 경로 → 각반경 | `CAUSES` | 편향각 극값이 띠의 각반경을 정한다 |
-| `edge-droplet-ray-path-refraction` | 물방울 속 경로 → 굴절 | `COMPOSED_OF` | 경로는 입사·출사 굴절로 구성된다 |
-| `edge-droplet-ray-path-reflection` | 물방울 속 경로 → 반사 | `COMPOSED_OF` | 경로는 내부 반사로 구성된다 |
-| `edge-wavelength-dispersion` | 파장 → 분산 | `PREREQUISITE` | 분산 이해에 파장 개념이 선수 |
-| `edge-refraction-droplet-ray-path` | 굴절 → 물방울 속 경로 | `PREREQUISITE` | 경로 추적에 굴절 원리가 선수 |
-| `edge-snell-law-fermat-principle` | 스넬 법칙 ↔ 페르마 원리 | `SHARES_MATH` | 같은 변분 구조 |
-| `edge-prism-water-droplet` | 프리즘 ↔ 물방울 | `ANALOGY` | 둘 다 색을 나누지만 방식이 다르다 |
-| `edge-reflection-total-internal-reflection` | 반사 ↔ 전반사 | `ANALOGY` | 둘 다 되돌아오지만 조건이 다르다 |
+2026-12-09 최종 결정으로 5건을 삭제하고 1건을 추가했다.
+
+| Edge ID | source → target | 유형 | 의미·담당 역할 | 상태 |
+| --- | --- | --- | --- | --- |
+| `edge-refraction-rainbow` | 굴절 → 무지개 | `EXPLAINS` | 입사·출사 굴절이 편향각을 만들고 띠의 위치를 정한다 | 유지(역할 명시) |
+| `edge-reflection-rainbow` | 반사 → 무지개 | `EXPLAINS` | 물방울 뒷면의 **부분 반사**가 빛을 관측자 쪽으로 되돌리고 차수(1회·2회)를 정한다 | **추가** |
+| `edge-dispersion-rainbow` | 분산 → 무지개 | `EXPLAINS` | 굴절률의 파장 의존이 색 띠와 순서를 만든다 | 유지(역할 명시) |
+| `edge-wave-theory-rainbow` | 전자기파 이론 → 무지개 | `EXPLAINS` | 과잉무지개의 간섭 무늬를 설명. 띠 폭을 단순 회절로 환원하지 않는다 | 유지(범위 축소) |
+| `edge-wavelength-dispersion` | 파장 → 분산 | `PREREQUISITE` | 분산 이해에 파장 개념이 선수 | 유지 |
+| `edge-snell-law-fermat-principle` | 스넬 법칙 ↔ 페르마 원리 | `SHARES_MATH` | 같은 변분 구조 | 유지 |
+| `edge-prism-water-droplet` | 프리즘 ↔ 물방울 | `ANALOGY` | 둘 다 색을 나누지만 방식이 다르다 | 유지 |
+| `edge-reflection-total-internal-reflection` | 반사 ↔ 전반사 | `ANALOGY` | 둘 다 되돌아오지만 조건이 다르다(부분 반사 vs 임계각) | 유지 |
+
+삭제(5건): `edge-droplet-ray-path-angular-radius`, `edge-droplet-ray-path-refraction`, `edge-droplet-ray-path-reflection`, `edge-refraction-droplet-ray-path`(모두 은퇴 노드 `concept-droplet-ray-path`의 연결), `edge-wavelength-refractive-index`(단순 `CAUSES` 보류).
+
+- `concept-angular-radius`는 삭제된 `CAUSES` Edge를 대체하는 억지 Edge를 만들지 않았다. 편향각 극값과 기하 조건이 관측 각도를 정한다는 설명은 `mod-rainbow-droplet-path`·`mod-rainbow-angle-measure`의 `learner_prompt`에 있다(미결정).
+- `edge-wavelength-refractive-index`의 원문 정의는 `pilot/reports/04_open_issues_and_proposals.md`에 보존하고, 내용은 `concept-dispersion`에 흡수했다. `DEPENDS_ON`은 도입하지 않았다.
 
 재사용성 데이터의 Edge 9건은 `pilot/reusability/edges/reusability-edges.json`에 있으며, 같은 6종·같은 방향 규칙으로 검증를 통과했다. 특히 `edge-reflection-echo`는 무지개 폴더의 `concept-reflection`을 소리 현상에서 재사용한 사례다.
 
@@ -193,7 +198,7 @@
 | `concept-water-droplet` | `OBJECT` | 공기 중 물의 실체, 측정 가능한 크기 |
 | `concept-photon` | `OBJECT` | 에너지·운동량을 주고받는 입자적 실체 |
 | `concept-prism` | `OBJECT` | 유리 광학 소자 |
-| `concept-rain-shower` | `OBJECT` | 대기 중 강수·구름이라는 실체 |
+| `concept-atmospheric-water-droplet` | `OBJECT` | 대기 중 수증기가 응결한 물방울의 존재 형태. 특정 가능한 실체이며 강수 '사건'이 아니다 |
 | `concept-wavelength` | `CONCEPT` | 거리로 정의되는 물리량 |
 | `concept-refractive-index` | `CONCEPT` | 물질의 성질을 나타내는 무차원 양 |
 | `concept-angular-radius` | `CONCEPT` | 관측 각도라는 물리량 |
@@ -202,7 +207,7 @@
 | `concept-dispersion` | `PRINCIPLE` | 파장별로 갈라지는 메커니즘 |
 | `concept-total-internal-reflection` | `PRINCIPLE` | 임계각 조건에서 일어나는 메커니즘 |
 | `concept-fermat-principle` | `PRINCIPLE` | 경로 선택의 변분 원리 |
-| `concept-droplet-ray-path` | `PRINCIPLE` | 굴절–반사–굴절 경로의 작동 원리 |
+| ~~`concept-droplet-ray-path`~~ | (은퇴) | 독립 개념에서 제외(2026-12-09). 설명은 `mod-rainbow-droplet-path`·`mod-rainbow-secondary-bow`로 이관 |
 | `concept-snell-law` | `LAW` | 실험적으로 검증된 규칙적 관계(식) |
 | `concept-wave-theory` | `THEORY` | 간섭·회절·편광을 통합 설명하는 체계 |
 | `concept-ray-model` | `MODEL` | 목적에 맞게 단순화한 근사 표현 (`APPROXIMATION`) |
@@ -359,10 +364,10 @@ SCIENCE-UNIVERSE/
     rainbow/
       phen-rainbow.json                 (모듈 10개, 분기·합류)
       cross-principles.json             (교차 원리 임시 레지스트리, 제안)
-      concepts/  concept-*.json         (16개)
+      concepts/  concept-*.json         (15개, 은퇴 2건은 archive/에 기록)
       activities/ activity-*.json       (3개)
       paths/     path-*.json            (4개)
-      edges/     rainbow-edges.json     (12건)
+      edges/     rainbow-edges.json     (8건)
       sources/   sources.json           (3건)
     reusability/
       phen-lightning.json  phen-aurora.json  phen-solar-eclipse.json
@@ -392,13 +397,15 @@ SCIENCE-UNIVERSE/
 
 ## 10. 미결정 항목
 
-아래는 **확정 규칙이 아니다.** 파일럿은 임시값으로 운용했으며, 소유자 결정이 필요하다.
+아래는 작성 시점(승인 전)의 미결정 목록이다. 2026-12-09 최종 결정으로 **10-1(레지스트리 구조), 10-4(본문 필드), 10-5(관측·안전 필드), 10-10(`EXPLAINS` 범위)**이 해소되었다. 해소된 항목은 원문을 지우지 않고 `→ 확정:` 줄을 덧붙였다. 남은 항목의 최신 목록은 `06_DATA_SCHEMA.md` §18이다.
 
 ### 10-1. 교차 원리 ID 체계와 소속
 
 - 현행 `06` §3의 데이터 유형에 교차 원리가 없다. `cross_principles`가 참조할 ID를 (a) `concept-*` 원리 노드로 만들지, (b) 별도 `crosspr-*` 레지스트리로 둘지, (c) 별도 데이터 유형으로 승격할지 정해야 한다.
 - 교차 원리는 여러 영역에 걸치므로 `primary_domain`을 강제하면 "영역 간 중복 금지"와 충돌한다.
 - 파일럿은 (b) 임시 레지스트리(`crosspr-*`, `status: PROPOSED`)를 썼고, 무지개에는 `crosspr-scale-proportion` 하나만 붙였다.
+
+**→ 확정(2026-12-09, D-030)**: (b)를 채택한다. 레지스트리 항목은 `{id, name, definition, status}` 구조를 쓰고 `status`는 `PROPOSED`/`APPROVED`다. **항목의 최종 목록과 개수는 확정하지 않으며**, 추가 파일럿을 검토한 뒤 도출한다. 현재 4개 항목은 모두 `PROPOSED`다.
 
 ### 10-2. `title` 필수 여부
 
@@ -412,9 +419,13 @@ SCIENCE-UNIVERSE/
 
 현재 모듈은 `title`·`learner_prompt`와 개념 참조만 가진다. 화면에서 보여줄 설명 본문(2~4문장)을 어디에 둘지 정해야 한다. 후보: (a) `learner_prompt` 확장, (b) `body` 필드 추가, (c) 개념 `level_content`만 렌더링. 파일럿은 (c)에 가깝게 두었다.
 
+**→ 확정(2026-12-09, 임시)**: 은퇴한 `concept-droplet-ray-path`의 설명을 `mod-rainbow-droplet-path`·`mod-rainbow-secondary-bow`의 `learner_prompt`로 이관했다. `body` 필드 신설 여부는 확정하지 않고 `06` §18에 남긴다.
+
 ### 10-5. 구조화된 관측 조건·안전 필드
 
 `observation`/`core_mechanism`/`deep_dive` 고정 필드를 폐기하면서, **관측 조건(태양 고도, 위도, 시간)과 안전 주의(일식 직시 금지, 번개 대피)** 를 담을 구조화 필드가 사라졌다. 일식·번개 파일럿은 `learner_prompt`에 문장으로 넣었지만, 검색·필터·안전 알림에는 부족하다. 후보: 현상 수준 `observation_conditions`(배열), `safety_notes`(배열), 또는 `observe` 모듈 전용 필드.
+
+**→ 확정(2026-12-09, D-027)**: 현상 최상위 **선택 필드** `observation_conditions`·`safety_notes`로 두고, 초기 형식은 문자열 배열이다. 관측 조건은 '언제·어디서 볼 수 있는가', 안전 안내는 '탐험 전에 조심할 것'으로 의미를 분리했다(`06` §6-2). 추후 구조화 객체로 확장할 수 있다. 일식·번개·오로라·메아리·자석 파일럿에도 적용해 재사용성을 확인했다.
 
 ### 10-6. 쌍무지개·부현상의 데이터 표현
 
@@ -436,6 +447,8 @@ SCIENCE-UNIVERSE/
 
 §4-4 참조.
 
+**→ 확정(2026-12-09, D-027)**: 허용하지 않는다. `EXPLAINS`는 `concept → phenomenon` 전용이며, 검증기가 `concept → concept`을 오류로 잡는다.
+
 ### 10-11. 현상의 `scientific_status`
 
 파일럿 현상 데이터에는 `scientific_status`가 없다(기존 `06` §6 예시도 없음). 현상은 관측 사실이므로 `ESTABLISHED`로 두는 것이 자연스럽지만, "현상 자체의 지위"를 관리할지 정해야 한다.
@@ -450,17 +463,18 @@ SCIENCE-UNIVERSE/
 
 상세 내용과 수정 제안은 `pilot/reports/04_open_issues_and_proposals.md`에 있다. 요지만 적는다.
 
-| 번호 | 충돌 | 위치 | 처리 |
+| 번호 | 충돌 | 위치 | 처리 (2026-12-09 갱신) |
 | --- | --- | --- | --- |
-| C-01 | `EXPLAINS` 예시의 방향·ID가 뒤집혀 있음 | `06` §10 예시 | 기존 문서 수정 금지 → 리포트 기록 |
-| C-02 | `secondary_domains` 예시가 "실제 모듈에서 다루는 영역" 기준과 불일치 | `06` §6 예시 | 파일럿은 재계산해 사용 |
-| C-03 | 현상 고정 필드(`observation`·`core_mechanism`·`deep_dive`) 예시·매핑표가 남아 있음 | `06` §6 | 모듈 구조로 대체 예정, 문서 개정 필요 |
-| C-04 | `category` 목록이 "후보"로 남아 있음 | `06` §7, `02` §3-3 | 확정안 반영 필요 |
-| C-05 | 관계 유형·방향이 "Phase 1에서 확정"으로 남아 있음 | `06` §10, `02` §4-2 | 확정안 반영 필요 |
-| C-06 | 교육과정 경로 폴더 이름 불일치(`curricula/` vs `paths/`) | `06` §15, `00` §8, `02` §9-3 | 이름 확정 필요 |
-| C-07 | Phase 1 작업 상태가 실제와 다름 | `09` §6·§14 | 소유자 승인 후 갱신 |
-| C-08 | 변경 이력 미기록 | `08` | 승인 후 LOG-007 추가 필요 |
-| C-09 | `02` §5-2의 "기본 모듈 묶음 8가지"와 모듈 유형 6종의 대응표 없음 | `02` §5-2 | 대응표 제안(리포트 04) |
+| C-01 | `EXPLAINS` 예시의 방향·ID가 뒤집혀 있음 | `06` §10 예시 | **해소** — 예시를 `edge-refraction-rainbow`(`concept → phenomenon`)로 고치고, 검증기가 `concept → concept`을 오류로 잡는다 |
+| C-02 | `secondary_domains` 예시가 "실제 모듈에서 다루는 영역" 기준과 불일치 | `06` §6 예시 | **해소** — 예시의 보조 영역을 `["earth-space"]` 하나로 바꾸고, 검증기가 모듈 참조로 근거를 확인한다 |
+| C-03 | 현상 고정 필드(`observation`·`core_mechanism`·`deep_dive`) 예시·매핑표가 남아 있음 | `06` §6 | **해소** — `06` §6을 `modules` 구조로 교체하고 고정 3필드를 폐기했다(D-027) |
+| C-04 | `category` 목록이 "후보"로 남아 있음 | `06` §7, `02` §3-3 | **`06` 해소** — 6종 확정(D-028). `02` §3-3은 아직 후보 표기다(후속) |
+| C-05 | 관계 유형·방향이 "Phase 1에서 확정"으로 남아 있음 | `06` §10, `02` §4-2 | **`06` 해소** — 6종·방향 자동 규칙 확정(D-027). `02` §4-2는 후속 |
+| C-06 | 교육과정 경로 폴더 이름 불일치(`curricula/` vs `paths/`) | `06` §15, `00` §8, `02` §9-3 | **미해결** — 파일럿은 `paths/` 유지, `06` §18에 남김 |
+| C-07 | Phase 1 작업 상태가 실제와 다름 | `09` §6·§14 | **해소** — `09` 갱신 |
+| C-08 | 변경 이력 미기록 | `08` | **해소** — `LOG-007` 추가 |
+| C-09 | `02` §5-2의 "기본 모듈 묶음 8가지"와 모듈 유형 6종의 대응표 없음 | `02` §5-2 | **부분 해소** — `07` §3-4에 `principle_tag`·모듈 유형 대응표를 넣었다. `02` 본문은 미수정(후속) |
+| C-10 | `10_PHASE1_DATA_DESIGN.md`의 지위가 정해지지 않음 | `00` §11, `05` §2 | **해소** — `06`을 스키마 정본으로 유지하고 이 문서는 설계 기록으로 보존(D-029). `00`·`05`에는 기록 성격만 짧게 안내하고 10종 목록은 그대로 둔다 |
 
 ---
 
@@ -472,26 +486,28 @@ python3 pilot/validate_pilot.py
 
 | 검사 | 내용 | 결과 |
 | --- | --- | --- |
-| ① | 6대 영역 enum, secondary 최대 2개·primary 중복 금지, `cross_principles` 독립 필드, 모듈 기반 보조 영역 근거 | PASS |
-| ② | Edge 방향 자동 규칙, undirected 역방향 중복, 참조 ID, 모듈 그래프(도달 불가·고립·종료) | PASS |
+| ① | 6대 영역 enum, secondary 최대 2개·primary 중복 금지, `cross_principles` 독립 필드와 레지스트리(`id`·`name`·`definition`·`status`), 모듈 기반 보조 영역 근거 | PASS |
+| ② | Edge 방향 자동 규칙, `EXPLAINS` `concept → phenomenon` 전용, undirected 역방향 중복, 참조 ID, `observation_conditions`·`safety_notes` 형식, 모듈 그래프(도달 불가·종료), 고아 노드 | PASS |
 | ③ | category 6종 사용·정의 부합, 현상에 category 누출 없음 | PASS |
 | ④ | `modules`만 수정한 4가지 변형 + 선택지 분기 시뮬레이션 | PASS |
 | ⑤ | 타 현상 5종 재사용성, 무지개 전용 예외 필드 없음 | PASS |
 
-- 총 41개 노드(현상 6·개념 28·활동 3·경로 4), Edge 21건, 모듈 33개, category 6종 전부 사용.
-- 검증기 자체의 탐지력은 음성 테스트 7종(영역 enum 위반, secondary 3개, undirected 중복, 분기 대상 불일치, 도달 불가 모듈, EXPLAINS 방향 위반, LAW 식 누락)으로 확인했다.
+- 2026-12-09 최종 반영 후: **노드 40개**(현상 6·개념 27·활동 3·경로 4), **Edge 17건**(무지개 8 + 재사용성 9), **모듈 33개**, category 6종 전부 사용.
+- 검증기 자체의 탐지력은 음성 테스트 **17종**으로 확인했다(`python3 pilot/negative_tests.py`). 영역 enum 위반, secondary 3개, undirected 역방향 중복, 분기 대상 불일치, 도달 불가 모듈, `EXPLAINS` 역방향, `EXPLAINS` concept → concept, LAW 식 누락, `observation_conditions` 형식, `safety_notes` 빈 항목, 교차 원리 definition 누락·status 오류·`primary_domain` 혼입·ID 중복·레지스트리 status 오류, 고아 개념, `level_content` 키 누락이 모두 검출되었다.
 - 실행 결과·수정 이력은 `pilot/reports/01_validation_report.md`, 과학 검토는 `02`, 재사용성은 `03`에 있다.
 
 ---
 
 ## 13. 다음 단계
 
-1. 소유자가 이 문서와 리포트 4종을 검토하고 안건 1~4를 최종 확정한다.
-2. `03_DECISION_LOG.md`에 D-027~D-030(영역 규칙, Edge 규칙, category 확정, modules 확정)을 기록한다. 교차 원리 ID·title 필수 여부 등 §10 항목은 별도 결정으로 남긴다.
-3. `06_DATA_SCHEMA.md`를 v1.2로 개정해 모듈 구조·확정 enum을 반영하고, C-01~C-06을 해소한다.
-4. `09_TASK_BOARD.md` Phase 1 상태와 `08_CHANGELOG.md`(LOG-007)를 갱신한다.
-5. 파일럿 데이터를 `data/`로 승격할지, `pilot/`에 유지할지 정한다.
-6. Phase 2(무지개 콘텐츠)에서 모듈 본문·수준별 설명·활동을 채운다.
+1. ~~소유자가 리포트 4종을 검토하고 안건 1~4를 최종 확정한다.~~ (2026-12-09 완료)
+2. ~~`03_DECISION_LOG.md`에 D-027~D-030을 기록한다.~~ (2026-12-09 완료)
+3. ~~`06_DATA_SCHEMA.md`를 v1.2로 개정한다.~~ (2026-12-09 완료)
+4. ~~`09`·`08`(LOG-007) 갱신.~~ (2026-12-09 완료)
+5. **다음 검증 단계**: 무지개 구조를 확정하는 데 더 머물지 않고, **역학(자유낙하·힘과 운동)·열·에너지(끓음·열평형·열팽창)·생명과학(광합성·세포 호흡)** 3분야 파일럿을 추가해 `category`(OBJECT·CONCEPT·PRINCIPLE·LAW·THEORY·MODEL)와 Edge 규칙이 그대로 성립하는지 확인한다. 소유자 지시(2026-12-09)에 따른다.
+6. 남은 미결정: 대상(OBJECT) 영역 판정 기준, `body` 필드, `title` 필수 여부, 폴더 이름, 교차 원리 최종 목록.
+7. 파일럿을 `data/`로 승격할지 `pilot/`에 유지할지 정한다.
+8. Phase 2(무지개 콘텐츠)에서 수준별 설명·활동을 채운다.
 
 ---
 

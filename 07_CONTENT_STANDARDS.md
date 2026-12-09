@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — CONTENT STANDARDS
 
 - **문서명**: `07_CONTENT_STANDARDS.md`
-- **버전**: 1.1
+- **버전**: 1.2
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -53,7 +53,20 @@
 
 모든 현상이 동일한 분량과 구조를 가질 필요는 없다. 현상 소개와 핵심 질문(현상에서 출발하기)은 모든 현상에 공통으로 두어, 경로가 달라도 사용자가 길을 잃지 않게 한다.
 
-개편 전에는 위 모듈이 `06_DATA_SCHEMA.md` §6의 `observation` / `core_mechanism` / `deep_dive` 필드에 대응했고, 지금은 같은 문서의 탐험 모듈 구조(D-011 후속)로 개편할 대상이다. 오개념 4요소와 비유의 범위·한계는 같은 문서 §7의 구조로 기록한다.
+### 3-4. 모듈 구조와의 대응
+
+위 세 원칙은 `06_DATA_SCHEMA.md` §6의 **`modules` 배열**로 구현한다. 과거의 고정 3필드(`observation` / `core_mechanism` / `deep_dive`)는 폐기했다(D-027, 2026-12-09).
+
+| `07` §3 단계 | `principle_tag` | 주로 쓰는 모듈 `type` | 담는 내용 |
+| --- | --- | --- | --- |
+| 현상에서 출발하기(3-1) | `from-phenomenon` | `observe`, `question` | 관찰 포인트, 첫 질문, 분기 선택지. 관측 조건은 현상 최상위 `observation_conditions`에 둔다 |
+| 이해하고 탐구하기(3-2) | `understand-investigate` | `mechanism`, `experiment` | 원리 설명(`learner_prompt`), 개념 참조(`concept_ids`), 활동 참조(`activity_ids`) |
+| 연결하고 확장하기(3-3) | `connect-extend` | `deep_dive`, `extension` | 미시·거시 관점, 다른 분야 연결, 설명의 한계 |
+
+- **모든 현상은 `from-phenomenon` 태그의 모듈을 최소 하나 둔다.** 경로가 달라도 사용자가 출발점을 잃지 않게 하기 위해서다.
+- 관측 조건(`observation_conditions`)과 안전 안내(`safety_notes`)는 현상 최상위 선택 필드다. 안전 안내가 있는 현상은 탐험을 시작하기 전에 먼저 보여준다.
+- 오개념 4요소와 비유의 범위·한계는 `06` §7의 구조로 기록한다.
+- 모듈에 개념 설명을 복사하지 않는다. 설명은 개념 데이터에 두고 모듈은 `concept_ids`로 참조한다.
 
 ## 4. 수준별 설명 기준
 

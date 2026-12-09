@@ -9,6 +9,15 @@
     "matter-microscopic"
   ],
   "cross_principles": [],
+  "observation_conditions": [
+    "밤하늘에 태양이 지평선 아래로 충분히 내려가 어두울 때",
+    "고위도(오로라 오벌) 지역이나 그보다 낮은 위도에서 지자기 폭풍이 강할 때",
+    "하늘이 맑고 달빛이 약할 때"
+  ],
+  "safety_notes": [
+    "야외에서 밤에 관측할 때는 방한과 발밑을 확인한다.",
+    "혹한에는 장비와 손이 얼지 않도록 주의한다."
+  ],
   "start_module_id": "mod-aurora-observe",
   "modules": [
     {

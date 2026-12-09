@@ -1,7 +1,7 @@
 # SCIENCE UNIVERSE — CHANGELOG
 
 - **문서명**: `08_CHANGELOG.md`
-- **버전**: 1.1
+- **버전**: 1.2
 - **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
@@ -301,6 +301,58 @@ Phase 1에서 6대 영역 간 중복·경계 규칙, 관계 유형·방향 값 �
 #### 후속 작업
 
 Phase 1 선행 확정 4건(6대 영역 간 경계·중복 규칙, 관계 유형·방향 값 집합, 개념 `category` 목록, `modules` 배열 스키마·JSON Schema)을 순서대로 논의해 확정하고 `06_DATA_SCHEMA.md`·`03_DECISION_LOG.md`에 반영한다.
+
+### 2026-12-09 — Phase 1 최종 결정 반영 및 회귀 검증 (`06` v1.2)
+
+- **변경 ID**: `LOG-007`
+- **유형**: `DESIGN`, `DATA`, `CONTENT`, `DOCS`
+- **상태**: `CHG-VERIFIED`
+- **작성자**: 피클
+- **승인자**: pjk5411 (Phase 1 미결정 4건 및 과학적 수정 최종 결정, 2026-12-09)
+- **관련 결정 ID**: D-027, D-028, D-029, D-030, D-031 (`APPROVED`)
+
+#### 변경 내용
+
+**문서**
+
+- `06_DATA_SCHEMA.md` **v1.2**: 현상 구조를 `modules` 배열로 교체하고 고정 3필드(`observation`·`core_mechanism`·`deep_dive`)를 폐기했다(§6). 현상 선택 필드 `observation_conditions`·`safety_notes`를 신설하고 의미 차이를 표로 분리했다(§6-2). 교차 원리 레지스트리 구조(`id`·`name`·`definition`·`status`)를 §5-1에 추가했다. `category` 6종을 정의·판정 기준표와 함께 확정했다(§7). Edge 6종·방향 자동 규칙·`EXPLAINS` `concept → phenomenon` 전용·`activity`/`curriculum_path` 끝점 금지를 확정하고, §10 예시를 `edge-refraction-rainbow`로 고쳤다(C-01). §17 자동 검증 목록과 §18 미확정 항목도 갱신했다.
+- `07_CONTENT_STANDARDS.md` **v1.2**: §3-4에 `07` §3 세 원칙 ↔ `principle_tag`·모듈 유형 대응표를 추가하고, 고정 3필드 대응 서술을 폐기했다.
+- `10_PHASE1_DATA_DESIGN.md` **v0.2**: 머리말에 "스키마 정본은 `06`, 이 문서는 설계 기록"을 명시했다(D-029). Edge 목록(12→8건), `category` 판정표(은퇴·대체 노드 표시), 미결정 10-1·10-4·10-5·10-10의 확정 결과, 충돌 처리표(C-01~C-10), 검증 결과, 다음 단계를 실제 반영 결과로 갱신했다.
+- `03_DECISION_LOG.md`: D-027~D-031을 추가하고 요약표·승인 집계를 `APPROVED` 29건/31건으로 갱신했다.
+- `09_TASK_BOARD.md`: Phase 1 항목 상태와 최우선 작업을 반영 결과에 맞췄다.
+- `00_START_HERE.md` §11, `05_AI_WORK_RULES.md` §2: 10종 기준 문서 목록은 유지하고, `10`번 문서가 설계 기록이며 스키마 정본이 아님을 짧게 안내했다.
+
+**데이터·검증**
+
+- `pilot/rainbow/phen-rainbow.json`: `observation_conditions`(태양 고도·물방울 존재·소나기/폭포/분무기)와 `safety_notes` 추가. `mod-rainbow-observe`가 `concept-atmospheric-water-droplet`을 참조하도록 교체. `mod-rainbow-droplet-path`·`mod-rainbow-secondary-bow`의 `learner_prompt`에 은퇴 개념의 설명을 이관하고, `mod-rainbow-droplet-path`의 `concept_ids`에서 `concept-droplet-ray-path`·`concept-total-internal-reflection`을 제거. `mod-rainbow-secondary-bow`에서 `concept-droplet-ray-path` 제거.
+- 노드: `concept-droplet-ray-path`·`concept-rain-shower` 파일 삭제, `concept-atmospheric-water-droplet` 추가. 삭제 사유와 이관 위치는 `pilot/rainbow/archive/ARCHIVE.md`에 기록.
+- Edge: 5건 삭제(`edge-droplet-ray-path-angular-radius`, `edge-droplet-ray-path-refraction`, `edge-droplet-ray-path-reflection`, `edge-refraction-droplet-ray-path`, `edge-wavelength-refractive-index`), 1건 추가(`edge-reflection-rainbow`), `edge-refraction-rainbow`·`edge-dispersion-rainbow`·`edge-wave-theory-rainbow`에 담당 역할 명시.
+- 개념: `concept-dispersion`에 매질의 전자기적 응답과 파장 의존성을 명시하고 오개념 1건 추가. `concept-wave-theory`를 과잉무지개 간섭 중심으로 고치고 "띠 폭 = 회절" 단정을 제거. `concept-total-internal-reflection`·`concept-reflection`에 역할·분리 메모 추가.
+- 활동·경로: `activity-droplet-path-model`·`activity-rainbow-angle-measure`에서 은퇴 개념 참조 제거(각도 활동에는 `concept-dispersion` 추가), `path-university-optics`의 노드를 `concept-snell-law`·`concept-reflection`으로 교체.
+- `pilot/rainbow/cross-principles.json`: `{id, name, definition, status}` 구조로 공식화, 4개 항목 `PROPOSED` 유지.
+- `pilot/reusability/`: 5개 현상 모두에 `observation_conditions`·`safety_notes` 추가(일식·번개는 안전 안내 3건).
+- `pilot/schema/phase1.schema.json` v0.2: 새 필드, `crossPrinciple`/`crossPrincipleRegistry`, `EXPLAINS`·방향 조건부(`if/then`) 규칙 추가.
+- `pilot/validate_pilot.py`: 교차 원리 레지스트리, `observation_conditions`·`safety_notes`, `EXPLAINS` `concept → concept` 차단, 고아 노드 검사를 추가.
+- `pilot/negative_tests.py` 신규: 검증기 탐지력 음성 테스트 17종.
+- `pilot/reports/01~04`: 이번 수정·재검증 결과로 최신화.
+
+#### 변경 이유
+
+소유자가 2026-12-09 미결정 4건(파장→굴절률, 각반경 연결, 소나기 대체, 교차 원리)과 과학적 수정(전반사 분리, 과잉무지개 간섭, 파동 이론 범위)을 최종 결정했다. 파일럿에만 있던 규칙을 `06` 정본으로 흡수하고, JSON Schema·검증기를 같은 규칙으로 맞춰 회귀를 확인하기 위해서다.
+
+#### 영향 파일
+
+`06_DATA_SCHEMA.md`, `07_CONTENT_STANDARDS.md`, `10_PHASE1_DATA_DESIGN.md`, `03_DECISION_LOG.md`, `08_CHANGELOG.md`, `09_TASK_BOARD.md`, `00_START_HERE.md`, `05_AI_WORK_RULES.md`, `pilot/**`.
+
+#### 검증 결과
+
+- `python3 pilot/validate_pilot.py`: 5대 검사 전부 **PASS**, 오류 0건(노드 40 · Edge 17 · 모듈 33 · category 6종).
+- `python3 pilot/negative_tests.py`: 음성 테스트 **17/17 검출**, 미검출 0건.
+- 기존 5종 재사용성 파일럿(번개·오로라·일식·메아리·자석) 회귀 **PASS**, 무지개 전용 예외 필드 0건.
+
+#### 후속 작업
+
+역학(자유낙하·힘과 운동)·열·에너지(끓음·열평형·열팽창)·생명과학(광합성·세포 호흡) 파일럿을 추가해 `category`·Edge 규칙이 다른 분야에서도 성립하는지 검증한다. 교차 원리 최종 목록, 대상(OBJECT) 영역 판정 기준, `body` 필드, 폴더 이름은 미결정으로 남긴다.
 
 ## 7. 실제 변경 기록 관리
 

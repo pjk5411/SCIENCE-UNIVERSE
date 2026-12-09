@@ -6,6 +6,14 @@
   "primary_domain": "field-wave-em",
   "secondary_domains": [],
   "cross_principles": [],
+  "observation_conditions": [
+    "자석과 자성 물질(철, 니켈 등)이 가까이 있을 때",
+    "강자성 물질이 자기장 안에서 자화될 수 있는 온도(퀴리 온도 이하)일 때"
+  ],
+  "safety_notes": [
+    "소형 자석을 삼키지 않도록 어린아이 손이 닿지 않게 한다.",
+    "자석을 전자기기나 신용카드에 붙이지 않는다."
+  ],
   "start_module_id": "mod-magnet-observe",
   "modules": [
     {

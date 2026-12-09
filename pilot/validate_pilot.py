@@ -4,9 +4,10 @@
 표준 라이브러리만 사용한다(외부 의존성 없음). 검사 5종:
 
   ① 6대 영역 enum 유효성, secondary_domains 최대 2개·primary 중복 금지,
-     cross_principles 독립 필드 검사
-  ② Edge direction 자동 규칙 일치, undirected 역방향 중복, 존재하지 않는 참조 ID,
-     modules의 start_module_id·next_ids·next_options 일치, 도달 불가능한 모듈·고립 노드 검사
+     cross_principles 독립 필드·레지스트리(id·name·definition·status) 검사
+  ② Edge direction 자동 규칙 일치, EXPLAINS concept→phenomenon 전용, undirected 역방향 중복,
+     존재하지 않는 참조 ID, observation_conditions·safety_notes 형식,
+     modules의 start_module_id·next_ids·next_options 일치, 도달 불가능한 모듈·고아 노드 검사
   ③ concept category 6종이 실제 데이터에서 모두 사용되고 정의와 부합하는지 검사
   ④ modules 배열만 수정했을 때 탐험 순서·분기 경로가 코드 수정 없이 바뀌는지 시뮬레이션
   ⑤ 타 현상 재사용성 스모크 테스트(번개·오로라·일식·소리·자석)
@@ -66,8 +67,15 @@ SEQUENCE = ("ordered", "free")
 
 PHEN_KEYS = {
     "id", "type", "title", "summary", "primary_domain", "secondary_domains", "cross_principles",
+    "observation_conditions", "safety_notes",
     "start_module_id", "modules", "level_content", "activity_ids", "source_ids", "review_status", "notes",
 }
+PHEN_REQUIRED = {
+    "id", "type", "title", "summary", "primary_domain", "secondary_domains", "cross_principles",
+    "start_module_id", "modules", "level_content", "activity_ids", "source_ids", "review_status",
+}
+CROSS_KEYS = {"id", "name", "definition", "status"}
+CROSS_STATUS = ("PROPOSED", "APPROVED")
 CONCEPT_KEYS = {
     "id", "type", "title", "definition", "category", "primary_domain", "secondary_domains",
     "cross_principles", "scientific_status", "level_content", "common_misconceptions",
@@ -104,6 +112,7 @@ ID_PATTERNS = {
     "source": re.compile(r"^source-[a-z0-9]+(?:-[a-z0-9]+)*$"),
     "module": re.compile(r"^mod-[a-z0-9]+(?:-[a-z0-9]+)*$"),
     "option": re.compile(r"^opt-[a-z0-9]+(?:-[a-z0-9]+)*$"),
+    "cross_principle": re.compile(r"^crosspr-[a-z0-9]+(?:-[a-z0-9]+)*$"),
 }
 PREFIXES = {
     "phenomenon": "phen-",
@@ -147,6 +156,7 @@ class Data:
         self.edges: list[dict] = []
         self.sources: list[dict] = []
         self.cross_principles: list[dict] = []
+        self.cross_registry: dict | None = None
         self.index: dict[str, dict] = {}
         self.duplicates: list[str] = []
         self.edge_files: list[Path] = []
@@ -231,6 +241,7 @@ def load_data() -> Data:
     cross_path = RAINBOW / "cross-principles.json"
     cross = load_json(cross_path, errors)
     if isinstance(cross, dict) and isinstance(cross.get("cross_principles"), list):
+        data.cross_registry = cross
         data.cross_principles = [c for c in cross["cross_principles"] if isinstance(c, dict)]
         for item in data.cross_principles:
             if isinstance(item, dict) and isinstance(item.get("id"), str):
@@ -330,6 +341,23 @@ def check_ref_list(values, label: str, kind_expected: tuple[str, ...], data: Dat
             check.fail(f"{label}: '{value}'의 유형이 {found['kind']}다 (기대: {kind_expected})")
 
 
+def check_text_list(obj: dict, key: str, label: str, check: Check) -> None:
+    """선택 필드 observation_conditions · safety_notes의 형식 검사(문자열 배열, 빈 항목·중복 금지)."""
+    if key not in obj:
+        return
+    value = obj[key]
+    if not isinstance(value, list):
+        check.fail(f"{label}: {key}가 배열이 아니다")
+        return
+    for item in value:
+        if not isinstance(item, str):
+            check.fail(f"{label}: {key}에 문자열이 아닌 항목 {item!r}")
+        elif not item.strip():
+            check.fail(f"{label}: {key}에 빈 항목이 있다")
+    if len(set(value)) != len(value):
+        check.fail(f"{label}: {key}에 중복 항목이 있다")
+
+
 # ------------------------------------------------------------------ ① 영역
 def check_domains(data: Data) -> Check:
     check = Check(1, "6대 영역 분류 · secondary 최대 2개 · cross_principles 독립 필드")
@@ -368,6 +396,38 @@ def check_domains(data: Data) -> Check:
 
         if "primary_domains" in obj or "secondary_domain" in obj:
             check.fail(f"{label}: 영역 필드 이름 오류(단수/복수 혼동)")
+
+    # 교차 원리 레지스트리 구조(id·name·definition·status)와 중복 등록 금지
+    registry = data.cross_registry
+    if registry is None:
+        check.fail("교차 원리 레지스트리(cross-principles.json)를 읽지 못했다")
+    else:
+        if registry.get("status") not in CROSS_STATUS:
+            check.fail(f"cross-principles.json: 레지스트리 status 허용값 아님 {registry.get('status')!r}")
+        if not data.cross_principles:
+            check.fail("cross-principles.json: 교차 원리 항목이 하나도 없다")
+        seen_cross: set[str] = set()
+        for item in data.cross_principles:
+            cid = item.get("id")
+            label = f"교차 원리 '{cid}'"
+            if set(item) != CROSS_KEYS:
+                check.fail(f"{label}: 키 집합이 id·name·definition·status가 아니다 {sorted(item)}")
+            if "primary_domain" in item:
+                check.fail(f"{label}: primary_domain을 가진다 — 교차 원리는 영역 분류와 중복 등록하지 않는다")
+            if not isinstance(cid, str) or not ID_PATTERNS["cross_principle"].match(cid):
+                check.fail(f"{label}: ID 형식 오류(기대: crosspr- 접두어)")
+            elif cid in seen_cross:
+                check.fail(f"{label}: 교차 원리 ID 중복")
+            else:
+                seen_cross.add(cid)
+                existing = data.index.get(cid)
+                if existing and existing["kind"] != "cross_principle":
+                    check.fail(f"{label}: 같은 ID가 {existing['kind']} 노드로도 등록되어 있다(중복 등록 금지)")
+            if item.get("status") not in CROSS_STATUS:
+                check.fail(f"{label}: status 허용값 아님 {item.get('status')!r}")
+            for key in ("name", "definition"):
+                if not isinstance(item.get(key), str) or not item.get(key, "").strip():
+                    check.fail(f"{label}: {key}이 비었다")
 
     # 현상의 secondary 도메인은 실제 탐험 모듈에서 다루는 영역이어야 한다(안건 1-2).
     for path, obj in data.phenomena:
@@ -528,8 +588,10 @@ def check_edges_and_refs(data: Data) -> Check:
         if src_kind in ("activity", "curriculum_path") or tgt_kind in ("activity", "curriculum_path"):
             check.fail(f"{label}: activity·curriculum_path는 Edge의 끝점이 될 수 없다(자체 참조 필드 사용)")
         if relation == "EXPLAINS":
-            if src_kind != "concept" or tgt_kind != "phenomenon":
-                check.fail(f"{label}: EXPLAINS는 concept → phenomenon 방향이어야 한다 ({src_kind} → {tgt_kind})")
+            if src_kind == "concept" and tgt_kind == "concept":
+                check.fail(f"{label}: EXPLAINS는 concept → phenomenon 전용이다 — concept → concept 설명 관계는 허용하지 않는다")
+            elif src_kind != "concept" or tgt_kind != "phenomenon":
+                check.fail(f"{label}: EXPLAINS는 concept → phenomenon 전용이다 ({src_kind} → {tgt_kind})")
         if isinstance(eid, str) and src and tgt:
             expected_id = "edge-" + src.split("-", 1)[1] + "-" + tgt.split("-", 1)[1]
             if eid != expected_id:
@@ -551,14 +613,15 @@ def check_edges_and_refs(data: Data) -> Check:
     for path, obj in data.phenomena:
         label = rel(path)
         check_unknown_keys(obj, PHEN_KEYS, label, check)
-        for key in ("id", "type", "title", "summary", "primary_domain", "secondary_domains",
-                    "start_module_id", "modules", "level_content", "activity_ids", "source_ids", "review_status"):
+        for key in sorted(PHEN_REQUIRED):
             if key not in obj:
                 check.fail(f"{label}: 필수 필드 '{key}' 누락")
         check_id("phenomenon", obj, path, check)
         if not isinstance(obj.get("title"), str) or not obj.get("title", "").strip():
             check.fail(f"{label}: title이 비었다")
         check_level_content(obj, label, check)
+        check_text_list(obj, "observation_conditions", label, check)
+        check_text_list(obj, "safety_notes", label, check)
         check_ref_list(obj.get("activity_ids", []), f"{label}.activity_ids", ("activity",), data, check)
         check_ref_list(obj.get("source_ids", []), f"{label}.source_ids", ("source",), data, check)
         if obj.get("review_status") not in REVIEW_STATES:
@@ -619,6 +682,27 @@ def check_edges_and_refs(data: Data) -> Check:
         year = source.get("publication_year")
         if year is not None and not isinstance(year, int):
             check.fail(f"{label}: publication_year가 정수/null이 아니다")
+
+    # 고아 노드: 모듈·활동·경로·Edge 어디에서도 참조되지 않는 현상·개념·활동
+    referenced: set[str] = set()
+    for _, phenomenon in data.phenomena:
+        referenced.update(phenomenon.get("activity_ids", []))
+        for module in phenomenon.get("modules", []):
+            if isinstance(module, dict):
+                referenced.update(module.get("concept_ids", []))
+                referenced.update(module.get("activity_ids", []))
+    for _, activity in data.activities:
+        referenced.update(activity.get("phenomenon_ids", []))
+        referenced.update(activity.get("concept_ids", []))
+    for _, path_obj in data.paths:
+        referenced.update(path_obj.get("node_ids", []))
+    for edge in data.edges:
+        referenced.add(edge.get("source_id"))
+        referenced.add(edge.get("target_id"))
+    for collection, name in ((data.phenomena, "현상"), (data.concepts, "개념"), (data.activities, "활동")):
+        for path, obj in collection:
+            if obj.get("id") not in referenced:
+                check.fail(f"{rel(path)}: 고아 노드 — 어떤 모듈·활동·경로·Edge에서도 참조되지 않는 {name}이다")
 
     for message in data.duplicates:
         check.fail(message)
@@ -843,7 +927,7 @@ def check_reusability(data: Data) -> Check:
         extra = set(obj) - PHEN_KEYS
         if extra:
             check.fail(f"{label}: 무지개 스키마 밖의 필드를 요구한다 {sorted(extra)}")
-        missing = PHEN_KEYS - set(obj) - {"notes"}
+        missing = PHEN_REQUIRED - set(obj)
         if missing:
             check.fail(f"{label}: 무지개 파일럿과 달리 필수 필드가 빠졌다 {sorted(missing)}")
         for module in obj.get("modules", []):

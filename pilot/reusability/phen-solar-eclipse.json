@@ -6,6 +6,16 @@
   "primary_domain": "earth-space",
   "secondary_domains": [],
   "cross_principles": [],
+  "observation_conditions": [
+    "삭(朔) 무렵 달이 태양과 지구 사이를 지나고, 달의 궤도가 황도면과 충분히 겹칠 때",
+    "관측지가 본그림자(개기) 또는 반그림자(부분) 경로 안에 있을 때",
+    "낮에 하늘이 맑아 태양이 보일 때"
+  ],
+  "safety_notes": [
+    "태양을 맨눈으로 직접 보지 않는다. 일반 선글라스·필름·유리로는 안전하지 않다.",
+    "부분일식은 인증된 태양 관측 안경이나 핀홀 투영으로만 관찰한다.",
+    "망원경·쌍안경으로 태양을 보면 즉시 시력을 잃을 수 있으므로 사용하지 않는다."
+  ],
   "start_module_id": "mod-eclipse-observe",
   "modules": [
     {

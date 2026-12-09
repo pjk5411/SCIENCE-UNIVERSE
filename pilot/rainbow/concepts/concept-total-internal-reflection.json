@@ -52,5 +52,5 @@
     "source-openstax-college-physics-2e"
   ],
   "review_status": "DRAFT",
-  "notes": "무지개 설명에서 전반사를 과대평가하는 오개념을 막기 위한 노드. 주무지개의 내부 반사는 부분 반사다."
+  "notes": "무지개 설명에서 전반사를 과대평가하는 오개념을 막기 위한 노드. 주무지개의 내부 반사는 부분 반사다. 2026-12-09 결정에 따라 mod-rainbow-droplet-path의 concept_ids에서 제외했고, 내부 반사와의 구분은 모듈 learner_prompt와 edge-reflection-total-internal-reflection의 ANALOGY 설명이 맡는다."
 }

@@ -8,6 +8,15 @@
     "field-wave-em"
   ],
   "cross_principles": [],
+  "observation_conditions": [
+    "적란운이 발달해 구름 안과 구름 사이에 전하가 분리되었을 때",
+    "비·번개가 동반된 뇌우가 관측 범위에 있을 때"
+  ],
+  "safety_notes": [
+    "번개가 칠 때는 실내로 들어가고, 야외에서는 높은 곳·물가·단독 나무 아래를 피한다.",
+    "천둥이 들리면 이미 번개가 가까이 있다는 뜻이므로 즉시 대피한다.",
+    "번개를 직접 보려고 하늘을 오래 올려다보지 않는다."
+  ],
   "start_module_id": "mod-lightning-observe",
   "modules": [
     {

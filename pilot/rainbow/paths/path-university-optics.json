@@ -7,8 +7,9 @@
   "node_ids": [
     "concept-fermat-principle",
     "concept-refractive-index",
-    "concept-wave-theory",
-    "concept-droplet-ray-path"
+    "concept-snell-law",
+    "concept-reflection",
+    "concept-wave-theory"
   ],
   "sequence": "ordered",
   "review_status": "DRAFT"

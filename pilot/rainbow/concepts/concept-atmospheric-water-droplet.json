@@ -1,0 +1,54 @@
+{
+  "id": "concept-atmospheric-water-droplet",
+  "type": "concept",
+  "title": "대기 중 물방울",
+  "definition": "구름·안개·비·물보라처럼 대기 중에 부유하거나 낙하하는 작은 물방울. 지름은 대략 1 µm에서 수 mm 범위이며, 이 물방울들이 햇빛을 굴절·반사·분산시켜 무지개를 만든다.",
+  "category": "OBJECT",
+  "primary_domain": "earth-space",
+  "secondary_domains": [],
+  "cross_principles": [],
+  "scientific_status": "ESTABLISHED",
+  "level_content": {
+    "preschool": {
+      "explanation": "비가 오거나 안개가 낄 때 공기 중에 아주 작은 물방울이 떠 있어요. 햇빛을 받으면 반짝이고, 무지개를 만들기도 해요.",
+      "equation": null,
+      "analogy": null
+    },
+    "elementary": {
+      "explanation": "구름과 비, 물보라는 모두 작은 물방울로 이루어져 있어요. 공기 중에 물방울이 많이 떠 있을 때 해를 등지고 서면 무지개가 보여요.",
+      "equation": null,
+      "analogy": null
+    },
+    "middle": {
+      "explanation": "대기 중 물방울은 구름·안개·비·물보라의 형태로 존재한다. 무지개는 태양과 관측자 사이가 아니라, 관측자 앞쪽 공기 중의 물방울이 햇빛을 굴절·반사·분산시켜 보이는 현상이다.",
+      "equation": null,
+      "analogy": null
+    },
+    "high": {
+      "explanation": "대기 중 물방울의 크기 분포와 밀도는 구름의 종류와 강수에 따라 달라지며, 무지개의 밝기와 띠의 선명도에 영향을 준다.",
+      "equation": null,
+      "analogy": null
+    },
+    "university": {
+      "explanation": "강수 입자는 응결·병합·충돌 성장으로 크기 분포를 이루고, 그 분포가 산란 위상 함수와 무지개의 세부 구조를 바꾼다. 대기 중의 물은 지구 복사 수지와 물 순환의 핵심 요소이기도 하다.",
+      "equation": null,
+      "analogy": null
+    },
+    "advanced": {
+      "explanation": "구름 입자의 크기 분포, 비구형 변형, 혼합 상태는 Mie 산란과 무지개의 편광에 영향을 준다. 수증기·에어로졸과 구름 미세물리의 상호작용은 현재도 연구가 진행되는 분야다.",
+      "equation": null,
+      "analogy": null
+    }
+  },
+  "common_misconceptions": [
+    {
+      "misconception": "물방울은 비가 내릴 때만 공기 중에 있다.",
+      "why_wrong": "구름과 안개, 폭포의 물보라, 분무기의 물안개처럼 비가 오지 않아도 공기 중에는 물방울이 떠 있을 수 있다.",
+      "correct_explanation": "무지개에 필요한 조건은 관측자 앞쪽 공기 중의 물방울과 뒤쪽의 태양이며, 비가 내리는 중이 아니어도 된다.",
+      "check_question": "맑은 날 폭포 근처나 분무기 앞에서도 무지개가 보이는 까닭은?"
+    }
+  ],
+  "source_ids": [],
+  "review_status": "DRAFT",
+  "notes": "기존 concept-rain-shower를 OBJECT 분류에서 제외하고 대체한 노드(2026-12-09 확정). 소나기·폭포·분무기는 phen-rainbow의 observation_conditions로 옮겼다. concept-water-droplet이 개별 물방울의 광학적 근사(구형·투명 매질)를 다루는 것과 달리, 이 노드는 대기 중 수분의 존재 형태와 분포를 다룬다. 대기 현상이므로 primary_domain은 earth-space이고, 광학적 역할은 phen-rainbow의 모듈과 개념이 맡는다."
+}

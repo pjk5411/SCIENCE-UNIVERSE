@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "updated_at": "2026-12-09",
   "edges": [
     {
@@ -8,7 +8,20 @@
       "source_id": "concept-refraction",
       "target_id": "phen-rainbow",
       "relation_type": "EXPLAINS",
-      "description": "빛이 물방울의 경계에서 굴절하는 원리가 무지개 띠의 방향을 만든다.",
+      "description": "담당 역할: 물방울의 입사면과 출사면에서 빛이 굴절해 진행 방향이 바뀐다. 이 두 번의 굴절이 물방울을 지난 빛의 총 편향각을 만들고, 편향각이 극값을 갖는 방향이 띠의 위치를 정한다.",
+      "conditions": [],
+      "source_ids": [
+        "source-adam-2002"
+      ],
+      "review_status": "DRAFT"
+    },
+    {
+      "id": "edge-reflection-rainbow",
+      "type": "edge",
+      "source_id": "concept-reflection",
+      "target_id": "phen-rainbow",
+      "relation_type": "EXPLAINS",
+      "description": "담당 역할: 물방울 뒷면에서 빛의 일부가 내부 반사되어 관측자 쪽으로 되돌아온다. 이 반사가 없으면 빛은 물방울을 그대로 통과해 무지개가 생기지 않는다. 반사 횟수가 무지개의 차수를 정한다(주무지개 1회, 쌍무지개 2회). 여기서 반사는 전반사가 아니라 부분 반사이며, 반사되지 않은 빛은 물방울 뒤로 빠져나간다.",
       "conditions": [],
       "source_ids": [
         "source-adam-2002"
@@ -21,7 +34,7 @@
       "source_id": "concept-dispersion",
       "target_id": "phen-rainbow",
       "relation_type": "EXPLAINS",
-      "description": "굴절률의 파장 의존(분산)이 무지개의 색 띠와 색 순서를 만든다.",
+      "description": "담당 역할: 굴절률이 파장에 따라 달라지므로 색마다 편향각이 조금씩 다르고, 그 차이가 색 띠와 색 순서를 만든다. 주무지개는 바깥이 붉고 안쪽이 보라이며, 내부 반사 2회인 쌍무지개는 순서가 반대다.",
       "conditions": [],
       "source_ids": [
         "source-adam-2002"
@@ -34,62 +47,11 @@
       "source_id": "concept-wave-theory",
       "target_id": "phen-rainbow",
       "relation_type": "EXPLAINS",
-      "description": "파동광학은 띠의 폭과 부현상처럼 기하광학이 설명하지 못하는 부분을 설명한다.",
+      "description": "담당 역할: 주무지개·쌍무지개의 기본 위치와 색 순서는 기하광학(굴절·반사·분산)이 설명하고, 파동광학은 과잉무지개(주무지개 안쪽의 가는 여러 겹 띠)의 간섭 무늬처럼 기하광학이 다루지 못하는 구조를 설명한다. 띠 폭을 단순한 회절 하나로 환원해 설명하지 않으며, 회절의 정량적 역할은 별도 근거 확인이 필요하다.",
       "conditions": [],
       "source_ids": [
-        "source-adam-2002"
-      ],
-      "review_status": "DRAFT"
-    },
-    {
-      "id": "edge-wavelength-refractive-index",
-      "type": "edge",
-      "source_id": "concept-wavelength",
-      "target_id": "concept-refractive-index",
-      "relation_type": "CAUSES",
-      "description": "빛의 파장이 달라지면 매질의 전자기 응답이 달라져 굴절률이 달라진다.",
-      "conditions": [],
-      "source_ids": [
-        "source-adam-2002"
-      ],
-      "review_status": "DRAFT"
-    },
-    {
-      "id": "edge-droplet-ray-path-angular-radius",
-      "type": "edge",
-      "source_id": "concept-droplet-ray-path",
-      "target_id": "concept-angular-radius",
-      "relation_type": "CAUSES",
-      "description": "물방울 속 광선 경로의 편향각 극값이 무지개 띠의 각반경을 정한다.",
-      "conditions": [],
-      "source_ids": [
-        "source-adam-2002"
-      ],
-      "review_status": "DRAFT"
-    },
-    {
-      "id": "edge-droplet-ray-path-refraction",
-      "type": "edge",
-      "source_id": "concept-droplet-ray-path",
-      "target_id": "concept-refraction",
-      "relation_type": "COMPOSED_OF",
-      "description": "물방울 속 빛의 경로는 입사와 출사에서 일어나는 굴절로 구성된다.",
-      "conditions": [],
-      "source_ids": [
-        "source-adam-2002"
-      ],
-      "review_status": "DRAFT"
-    },
-    {
-      "id": "edge-droplet-ray-path-reflection",
-      "type": "edge",
-      "source_id": "concept-droplet-ray-path",
-      "target_id": "concept-reflection",
-      "relation_type": "COMPOSED_OF",
-      "description": "물방울 속 빛의 경로는 뒷면에서 일어나는 내부 반사로 구성된다.",
-      "conditions": [],
-      "source_ids": [
-        "source-adam-2002"
+        "source-adam-2002",
+        "source-nussenzveig-1977"
       ],
       "review_status": "DRAFT"
     },
@@ -100,19 +62,6 @@
       "target_id": "concept-dispersion",
       "relation_type": "PREREQUISITE",
       "description": "분산을 이해하려면 파장이 무엇이고 파장에 따라 성질이 달라진다는 것을 먼저 알아야 한다.",
-      "conditions": [],
-      "source_ids": [
-        "source-adam-2002"
-      ],
-      "review_status": "DRAFT"
-    },
-    {
-      "id": "edge-refraction-droplet-ray-path",
-      "type": "edge",
-      "source_id": "concept-refraction",
-      "target_id": "concept-droplet-ray-path",
-      "relation_type": "PREREQUISITE",
-      "description": "물방울 속 경로를 따라가려면 굴절의 원리를 먼저 이해해야 한다.",
       "conditions": [],
       "source_ids": [
         "source-adam-2002"
@@ -151,7 +100,7 @@
       "source_id": "concept-reflection",
       "target_id": "concept-total-internal-reflection",
       "relation_type": "ANALOGY",
-      "description": "둘 다 경계에서 빛이 되돌아오는 현상이지만, 전반사는 임계각을 넘을 때만 일어나고 주무지개의 내부 반사는 부분 반사다.",
+      "description": "둘 다 경계에서 빛이 되돌아오는 현상이지만, 전반사는 임계각을 넘을 때만 일어나고 주무지개의 내부 반사는 임계각보다 작은 각도에서의 부분 반사다. 무지개 설명에서 두 개념을 섞지 않기 위한 대조 관계다.",
       "conditions": [],
       "source_ids": [
         "source-adam-2002"

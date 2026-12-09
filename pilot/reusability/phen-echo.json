@@ -6,6 +6,11 @@
   "primary_domain": "field-wave-em",
   "secondary_domains": [],
   "cross_principles": [],
+  "observation_conditions": [
+    "소리를 반사할 큰 물체(건물 벽, 절벽, 산)가 17 m 이상 떨어져 있을 때(왕복 시간이 사람의 귀가 구분할 만큼 길 때)",
+    "주변 소음이 적을 때"
+  ],
+  "safety_notes": [],
   "start_module_id": "mod-echo-observe",
   "modules": [
     {
