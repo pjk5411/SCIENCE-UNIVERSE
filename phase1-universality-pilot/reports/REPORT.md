@@ -124,7 +124,7 @@ $ python3 phase1-universality-pilot/check_domains.py
 | 수준 ID·`level_content` 6키 | ✔ | 6키 정규화 후 0 |
 | `category` 6종·현상 `category` 금지·구조 규칙(LAW 식, MODEL 지위·정의, THEORY) | ✔ | LAW 5·MODEL 2·THEORY 1 |
 | 검수 상태·과학적 지위 값 | ✔ | |
-| 파일 경로·파일명=ID | ✔ | 59개 JSON |
+| 파일 경로·파일명=ID | ✔ | 64개 JSON |
 
 ### 2-4. 검증의 한계
 
