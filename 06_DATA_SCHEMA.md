@@ -88,7 +88,7 @@
 
 ## 5. 과학 영역 enum (`primary_domain`)
 
-`primary_domain`과 `secondary_domains`는 다음 다섯 값 중에서 쓴다.
+`primary_domain`과 `secondary_domains`는 다음 여섯 값 중에서 쓴다(D-008 `APPROVED`).
 
 | 영역 ID | 영역 이름 |
 | --- | --- |
@@ -97,12 +97,13 @@
 | `field-wave-em` | 장·파동과 전자기 |
 | `energy-thermal` | 에너지·열과 평형 |
 | `life-complex-system` | 생명·정보와 복잡계 |
+| `earth-space` | 지구와 우주 |
 
-**이 목록은 후보다.** 5대 과학 영역은 D-008이 `NEEDS_REVIEW`이므로, 승인 전에는 확정 enum이 아니며 데이터 작성 중에 변경될 수 있다.
-
+- 이 여섯 값은 D-008(`APPROVED`, 2026-12-09)로 확정한 분류다. 영역 명칭은 `지구와 우주`로 쓴다('지구·우주와 계'가 아니다).
 - `secondary_domains`에도 같은 값을 쓴다. `primary_domain`과 같은 값을 중복해 넣지 않는다.
-- 보조 영역을 지정하는 기준(예: 물방울은 왜 `matter-microscopic`인가)은 아직 확정되지 않았다. 기준을 세우지 못한 항목은 `secondary_domains`를 비운다.
-- **지구과학(대기·해양·지권·천체)은 아직 어느 영역에도 확정 배정되지 않았다.** D-008 검토 사항이다. 대기광학·조석·판 구조·천체 운동처럼 기존 영역에 자연스럽게 들어가지 않는 항목은 D-008 결정 전까지 잠정 배정하고 `notes`에 "영역 배정 검토 필요"를 남긴다. 무지개가 첫 사례다.
+- 보조 영역을 지정하는 기준(예: 물방울은 왜 `matter-microscopic`인가)은 아직 확정되지 않았다(`02` §16). 기준을 세우지 못한 항목은 `secondary_domains`를 비운다.
+- 지구과학(대기·해양·지권·천체)은 `earth-space`로 둔다. 다만 무지개(대기광학)처럼 `field-wave-em`·`energy-thermal`에 걸치는 현상은 주·보조 영역으로 연결한다.
+- 영역은 지식을 가두는 분류가 아니라 탐색 출발점이다. 영역 간 중복·경계 규칙은 계속 검토해 본 문서에 반영한다(`02` §16).
 - 자동 검증(§17)은 이 목록에 없는 `primary_domain` 값을 오류로 보고한다.
 
 ## 6. Phenomenon 구조
@@ -155,7 +156,7 @@
 }
 ```
 
-`07_CONTENT_STANDARDS.md` §3의 3단계와 필드의 대응은 다음과 같다.
+`07_CONTENT_STANDARDS.md` §3의 단계와 필드의 대응은 다음과 같다. **D-011 수정안 확정으로 이 3필드 고정 구조는 모듈 배열 구조로 개편할 대상이다**(Phase 1). 아래 대응은 개편 전까지의 잠정 매핑이다.
 
 | `07` §3 단계 | 필드 |
 | --- | --- |
@@ -164,6 +165,7 @@
 | 심층 확장 | `deep_dive`, `level_content`의 고등·대학·심화 항목 |
 
 - `mechanisms`처럼 개념 목록을 자유 문자열로 따로 적는 필드는 두지 않는다. 개념은 반드시 `concept_ids`로 참조한다. 서술형 요약이 필요하면 `core_mechanism.explanation`을 쓴다.
+- **탐험 모듈 구조(D-011 `APPROVED` 후속)**: 현상 탐험은 현상별 맞춤 경로를 쓰므로, 개편 후에는 `observation` / `core_mechanism` / `deep_dive` 고정 필드 대신 모듈 배열을 둔다. 각 모듈은 `type`, `principle_tag`(현상에서 출발하기·이해하고 탐구하기·연결하고 확장하기), `order`, `next_ids`를 갖고, JSON만으로 모듈 추가·삭제·순서 변경·분기가 가능해야 한다. 스키마 확정은 Phase 1이다.
 - `level_content`가 빈 객체(`{}`)인 것은 해당 현상에 자체 수준별 서술을 아직 두지 않았다는 뜻이다. 채울 때는 §14의 6키 구조를 쓴다.
 - 위 예시의 과학적 내용과 영역 배정은 구조 설명용이며 별도로 검토한다.
 
@@ -418,7 +420,9 @@
 
 ### 14-1. 수준 ID
 
-여섯 수준을 쓴다(D-012 `NEEDS_REVIEW`).
+여섯 수준을 쓴다(D-012 `APPROVED`, 보강안).
+
+6수준은 설명 깊이를 구분하는 데이터 구조이며, 모든 현상에 6수준 콘텐츠를 반드시 제작하지 않는다(필요한 수준부터 순차 제작). 같은 개념을 수준별로 다르게 설명하고, 학습 수준과 실제 나이를 고정해 일치시키지 않는다.
 
 - `preschool`
 - `elementary`
@@ -551,12 +555,14 @@ Manifest는 전체 데이터 파일을 찾기 위한 경량 인덱스다. 여섯
 
 | 항목 | 상태 | 관련 결정 |
 | --- | --- | --- |
-| 5대 과학 영역 ID·경계, 지구과학 배정 (§5) | `NEEDS_REVIEW` | D-008 |
-| 관계 유형·방향 값 집합 (§10) | `NEEDS_REVIEW` | D-007(구조 `APPROVED`) |
-| 개념 분류 `category` 목록 (§7) | `NEEDS_REVIEW` | D-007 |
-| 6수준과 `level_content` 확정 (§14) | `NEEDS_REVIEW` | D-012 |
-| `content-links/` 스키마 (§15) | `NEEDS_REVIEW` | D-005 |
-| 학습 경로 독립 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 |
+| 6대 영역 간 중복·경계 정리 규칙 (§5) | `NEEDS_REVIEW` | D-008 후속 (6대 영역·`earth-space`는 확정) |
+| 관계 유형·방향 값 집합 (§10) | `NEEDS_REVIEW` | D-007 후속 (구조는 `APPROVED`) |
+| 개념 분류 `category` 목록 (§7) | `NEEDS_REVIEW` | D-007 후속 |
+| 탐험 모듈 구조와 현상 필드 (§6) | `NEEDS_REVIEW` | D-011 후속 (원칙은 `APPROVED`) |
+| 6수준 `level_content` 세부 필드 (§14) | `NEEDS_REVIEW` | D-012 후속 (6키 구조는 `APPROVED`) |
+| 사용자 화면 모드와 수준 선택 (§14) | `NEEDS_REVIEW` | D-013 (③ 유력 후보) |
+| `content-links/` 스키마 (§15) | `NEEDS_REVIEW` | D-005 후속 |
+| 학습 경로 독립 유형 여부 (§15, §9) | `NEEDS_REVIEW` | D-007 후속 |
 
 ## 19. 변경 관리
 
