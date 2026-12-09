@@ -2,7 +2,7 @@
 
 - **문서명**: `01_PROJECT_CHARTER.md`
 - **버전**: 1.1
-- **문서 상태**: `REVIEW_PENDING`
+- **문서 상태**: `REVIEWED`
 - **작성일**: 2026-12-08
 - **최종 수정일**: 2026-12-09
 - **프로젝트 소유자**: pjk5411
@@ -295,23 +295,24 @@ AI가 제안한 아이디어는 승인 전까지 확정된 프로젝트 기준�
 
 ## 11. 현재 프로젝트 상태
 
-2026-12-09 기준, 기준 문서 10종이 모두 저장소에 반영되어 있고 문서 간 교차 검토와 1차 정비를 마쳤다. 문서 내용의 최종 승인은 소유자 확인을 기다린다. 작업 상태의 정본은 `09_TASK_BOARD.md` §5다.
+2026-12-09 기준, 기준 문서 10종이 모두 저장소에 반영되어 있고 문서 간 교차 검토와 1차 정비를 마쳤으며, 소유자(`pjk5411`)가 문서 내용을 최종 승인해 10종 모두 `REVIEWED`가 되었다. Phase 0은 완료되었고 프로젝트는 Phase 1(지식 구조 설계)에 착수했다. 작업 상태의 정본은 `09_TASK_BOARD.md` §5다.
 
 | 문서 | 저장소 반영 | 문서 상태 |
 | --- | --- | --- |
-| `00_START_HERE.md` | 반영 완료 | `REVIEW_PENDING` |
-| `01_PROJECT_CHARTER.md` | 반영 완료 | `REVIEW_PENDING` |
-| `02_MASTER_DESIGN.md` | 반영 완료 | `REVIEW_PENDING` |
-| `03_DECISION_LOG.md` | 반영 완료 | `REVIEW_PENDING` |
-| `04_ROADMAP.md` | 반영 완료 | `REVIEW_PENDING` |
-| `05_AI_WORK_RULES.md` | 반영 완료 | `REVIEW_PENDING` |
-| `06_DATA_SCHEMA.md` | 반영 완료 | `REVIEW_PENDING` |
-| `07_CONTENT_STANDARDS.md` | 반영 완료 | `REVIEW_PENDING` |
-| `08_CHANGELOG.md` | 반영 완료 | `REVIEW_PENDING` |
-| `09_TASK_BOARD.md` | 반영 완료 | `REVIEW_PENDING` |
+| `00_START_HERE.md` | 반영 완료 | `REVIEWED` |
+| `01_PROJECT_CHARTER.md` | 반영 완료 | `REVIEWED` |
+| `02_MASTER_DESIGN.md` | 반영 완료 | `REVIEWED` |
+| `03_DECISION_LOG.md` | 반영 완료 | `REVIEWED` |
+| `04_ROADMAP.md` | 반영 완료 | `REVIEWED` |
+| `05_AI_WORK_RULES.md` | 반영 완료 | `REVIEWED` |
+| `06_DATA_SCHEMA.md` | 반영 완료 | `REVIEWED` |
+| `07_CONTENT_STANDARDS.md` | 반영 완료 | `REVIEWED` |
+| `08_CHANGELOG.md` | 반영 완료 | `REVIEWED` |
+| `09_TASK_BOARD.md` | 반영 완료 | `REVIEWED` |
 
 - 문서 간 교차 검토와 ① 충돌 15건 1차 정비: 완료(`08_CHANGELOG.md` `LOG-002`)
-- 핵심 기준 최종 승인: 소유자(`pjk5411`) 확인 대기
+- 핵심 기준 최종 승인: 완료. 소유자(`pjk5411`)가 2026-12-09 승인했고 10종 문서가 `REVIEWED`가 되었다(`LOG-006`)
+- Phase 0: 완료(2026-12-09). 현재 단계는 Phase 1(지식 구조 설계)다
 
 문서 상태는 검수 상태 어휘(`DRAFT` / `REVIEW_PENDING` / `REVIEWED`)만 쓴다. 결정 항목의 상태(`APPROVED` 등)는 `03_DECISION_LOG.md`에 기록한다.
 
