@@ -1,0 +1,386 @@
+{
+  "version": "1.0",
+  "base": "../",
+  "note": "SCIENCE-UNIVERSE MVP 화면이 읽는 데이터 파일 목록. file 경로는 base 기준 저장소 루트 상대 경로다. scope=reference 항목은 화면의 현상에 포함되지 않고, 분야를 넘는 Edge의 끝점을 해석하기 위해 읽기 전용으로만 싣는다.",
+  "phenomena": [
+    {
+      "id": "phen-cellular-respiration",
+      "file": "phase1-universality-pilot/life-science/phen-cellular-respiration.json"
+    },
+    {
+      "id": "phen-rainbow",
+      "file": "pilot/rainbow/phen-rainbow.json"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept-activation-energy",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-activation-energy.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-anaerobic-respiration",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-anaerobic-respiration.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-atp",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-atp.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-calvin-cycle",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-calvin-cycle.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-carbon-cycle",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-carbon-cycle.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-cell",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-cell.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-chloroplast",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-chloroplast.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-citric-acid-cycle",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-citric-acid-cycle.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-electron-transport-chain",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-electron-transport-chain.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-enzyme",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-enzyme.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-fermentation",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-fermentation.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-glycolysis",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-glycolysis.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-homeostasis",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-homeostasis.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-light-absorption",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-light-absorption.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-light-reaction",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-light-reaction.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-mitochondrion",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-mitochondrion.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-pyruvate-oxidation",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-pyruvate-oxidation.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-trophic-energy-flow",
+      "file": "phase1-universality-pilot/life-science/concepts/concept-trophic-energy-flow.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-carbon-dioxide",
+      "file": "phase1-universality-pilot/shared/concepts/concept-carbon-dioxide.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-diffusion",
+      "file": "phase1-universality-pilot/shared/concepts/concept-diffusion.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-glucose",
+      "file": "phase1-universality-pilot/shared/concepts/concept-glucose.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-oxygen",
+      "file": "phase1-universality-pilot/shared/concepts/concept-oxygen.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-particle-model",
+      "file": "phase1-universality-pilot/shared/concepts/concept-particle-model.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-water",
+      "file": "phase1-universality-pilot/shared/concepts/concept-water.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-boiling-point",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-boiling-point.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-boiling",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-boiling.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-energy-conservation",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-energy-conservation.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-evaporation",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-evaporation.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-heat",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-heat.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-kinetic-molecular-theory",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-kinetic-molecular-theory.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-latent-heat",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-latent-heat.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-linear-expansion-law",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-linear-expansion-law.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-second-law",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-second-law.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-temperature",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-temperature.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-thermal-conduction",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-thermal-conduction.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-thermal-equilibrium",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-thermal-equilibrium.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-thermal-expansion",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-thermal-expansion.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-vapor-pressure",
+      "file": "phase1-universality-pilot/thermal-energy/concepts/concept-vapor-pressure.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-angular-radius",
+      "file": "pilot/rainbow/concepts/concept-angular-radius.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-atmospheric-water-droplet",
+      "file": "pilot/rainbow/concepts/concept-atmospheric-water-droplet.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-dispersion",
+      "file": "pilot/rainbow/concepts/concept-dispersion.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-fermat-principle",
+      "file": "pilot/rainbow/concepts/concept-fermat-principle.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-photon",
+      "file": "pilot/rainbow/concepts/concept-photon.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-prism",
+      "file": "pilot/rainbow/concepts/concept-prism.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-ray-model",
+      "file": "pilot/rainbow/concepts/concept-ray-model.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-reflection",
+      "file": "pilot/rainbow/concepts/concept-reflection.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-refraction",
+      "file": "pilot/rainbow/concepts/concept-refraction.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-refractive-index",
+      "file": "pilot/rainbow/concepts/concept-refractive-index.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-snell-law",
+      "file": "pilot/rainbow/concepts/concept-snell-law.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-total-internal-reflection",
+      "file": "pilot/rainbow/concepts/concept-total-internal-reflection.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-water-droplet",
+      "file": "pilot/rainbow/concepts/concept-water-droplet.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-wave-theory",
+      "file": "pilot/rainbow/concepts/concept-wave-theory.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-wavelength",
+      "file": "pilot/rainbow/concepts/concept-wavelength.json",
+      "scope": "core"
+    },
+    {
+      "id": "concept-acceleration",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-acceleration.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-air-resistance",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-air-resistance.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-equivalence-principle",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-equivalence-principle.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-force",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-force.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-free-fall-model",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-free-fall-model.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-gravitational-acceleration",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-gravitational-acceleration.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-gravity",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-gravity.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-inertia",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-inertia.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-mass",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-mass.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-newton-second-law",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-newton-second-law.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-newton-third-law",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-newton-third-law.json",
+      "scope": "reference"
+    },
+    {
+      "id": "concept-velocity",
+      "file": "phase1-universality-pilot/mechanics/concepts/concept-velocity.json",
+      "scope": "reference"
+    }
+  ],
+  "activities": [
+    {
+      "id": "activity-dispersion-observe",
+      "file": "pilot/rainbow/activities/activity-dispersion-observe.json"
+    },
+    {
+      "id": "activity-droplet-path-model",
+      "file": "pilot/rainbow/activities/activity-droplet-path-model.json"
+    },
+    {
+      "id": "activity-rainbow-angle-measure",
+      "file": "pilot/rainbow/activities/activity-rainbow-angle-measure.json"
+    }
+  ],
+  "edges": [
+    {
+      "id": "rainbow-edges",
+      "file": "pilot/rainbow/edges/rainbow-edges.json"
+    },
+    {
+      "id": "life-science-edges",
+      "file": "phase1-universality-pilot/life-science/edges/life-science-edges.json"
+    },
+    {
+      "id": "cross-domain-edges",
+      "file": "phase1-universality-pilot/shared/edges/cross-domain-edges.json"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rainbow-sources",
+      "file": "pilot/rainbow/sources/sources.json"
+    },
+    {
+      "id": "phase1-shared-sources",
+      "file": "phase1-universality-pilot/shared/sources/sources.json"
+    }
+  ],
+  "crossPrinciples": [
+    {
+      "id": "rainbow-cross-principles",
+      "file": "pilot/rainbow/cross-principles.json"
+    }
+  ]
+}
